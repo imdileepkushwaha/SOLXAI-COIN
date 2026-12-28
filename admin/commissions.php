@@ -1,0 +1,151 @@
+<?php
+require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../includes/wallet.php';
+$pageTitle = 'Commissions';
+
+$manualTypes = ['other'];
+if (feature_enabled('feature_binary_income') && plan_uses_binary()) {
+    $manualTypes[] = 'binary';
+}
+if (feature_enabled('feature_referral_income')) {
+    $manualTypes[] = 'referral';
+}
+if (feature_enabled('feature_matching_income') && plan_uses_binary()) {
+    $manualTypes[] = 'matching';
+}
+if (feature_enabled('feature_level_income') && plan_uses_level()) {
+    $manualTypes[] = 'level';
+}
+$filterTypes = $manualTypes;
+if (feature_enabled('feature_roi_income', true)) {
+    $filterTypes[] = 'roi';
+}
+
+// Mark paid
+if (isset($_GET['pay'])) {
+    $id = (int) $_GET['pay'];
+    $stmt = $pdo->prepare('SELECT * FROM commissions WHERE id = ? AND status = ?');
+    $stmt->execute([$id, 'pending']);
+    $c = $stmt->fetch();
+    if ($c) {
+        $pdo->prepare("UPDATE commissions SET status = 'paid' WHERE id = ?")->execute([$id]);
+        wallet_credit(
+            $pdo,
+            (int) $c['member_id'],
+            'income',
+            (float) $c['amount'],
+            'commission',
+            $id,
+            (string) ($c['description'] ?? 'Commission paid')
+        );
+        flash('success', 'Commission marked as paid and credited to Withdrawal Wallet.');
+    }
+    header('Location: commissions.php');
+    exit;
+}
+
+$typeFilter = $_GET['type'] ?? '';
+$statusFilter = $_GET['status'] ?? '';
+$page = max(1, (int) ($_GET['page'] ?? 1));
+$perPage = list_per_page();
+$offset = ($page - 1) * $perPage;
+
+$where = ['1=1'];
+$params = [];
+if (in_array($typeFilter, $filterTypes, true)) {
+    $where[] = 'c.type = ?';
+    $params[] = $typeFilter;
+}
+if (in_array($statusFilter, ['pending', 'paid', 'cancelled'], true)) {
+    $where[] = 'c.status = ?';
+    $params[] = $statusFilter;
+}
+$whereSql = implode(' AND ', $where);
+
+$countStmt = $pdo->prepare("SELECT COUNT(*) FROM commissions c WHERE $whereSql");
+$countStmt->execute($params);
+$total = (int) $countStmt->fetchColumn();
+$totalPages = max(1, (int) ceil($total / $perPage));
+
+$stmt = $pdo->prepare("
+    SELECT c.*, m.full_name, m.member_id AS mid
+    FROM commissions c
+    JOIN members m ON m.id = c.member_id
+    WHERE $whereSql
+    ORDER BY c.id DESC
+    LIMIT $perPage OFFSET $offset
+");
+$stmt->execute($params);
+$rows = $stmt->fetchAll();
+
+$sumPaid = (float) $pdo->query("SELECT COALESCE(SUM(amount),0) FROM commissions WHERE status = 'paid'")->fetchColumn();
+$sumPending = (float) $pdo->query("SELECT COALESCE(SUM(amount),0) FROM commissions WHERE status = 'pending'")->fetchColumn();
+
+require_once __DIR__ . '/../includes/header.php';
+?>
+
+<div class="stats-grid">
+    <div class="stat-card accent"><div class="label">Paid Total</div><div class="value"><?= currency($sumPaid) ?></div></div>
+    <div class="stat-card"><div class="label">Pending Total</div><div class="value"><?= currency($sumPending) ?></div></div>
+</div>
+
+<div class="panel">
+    <div class="panel-header"><h2>Commission List (<?= $total ?>)</h2></div>
+    <div class="panel-body">
+        <form class="filters" method="get">
+            <div class="form-group">
+                <label>Type</label>
+                <select name="type">
+                    <option value="">All</option>
+                    <?php foreach ($filterTypes as $t): ?>
+                    <option value="<?= $t ?>" <?= $typeFilter === $t ? 'selected' : '' ?>><?= ucfirst($t) ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Status</label>
+                <select name="status">
+                    <option value="">All</option>
+                    <?php foreach (['pending','paid','cancelled'] as $s): ?>
+                    <option value="<?= $s ?>" <?= $statusFilter === $s ? 'selected' : '' ?>><?= ucfirst($s) ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+            <div class="tpin-filter-actions">
+                <button type="submit" class="btn btn-primary">Filter</button>
+            </div>
+        </form>
+    </div>
+    <div class="table-wrap">
+        <table class="data">
+            <thead>
+                <tr><th>ID</th><th>Member</th><th>Type</th><th>Amount</th><th>Description</th><th>Status</th><th>Date</th><th></th></tr>
+            </thead>
+            <tbody>
+            <?php if (!$rows): ?>
+                <tr><td colspan="8">No commissions found.</td></tr>
+            <?php else: foreach ($rows as $r): ?>
+                <tr>
+                    <td>#<?= (int)$r['id'] ?></td>
+                    <td><?= e($r['full_name']) ?><br><small><?= e($r['mid']) ?></small></td>
+                    <td><?= e(ucfirst($r['type'])) ?></td>
+                    <td><?= currency((float)$r['amount']) ?></td>
+                    <td><?= e($r['description'] ?? '') ?></td>
+                    <td><?= status_badge((string) $r['status']) ?></td>
+                    <td><?= app_datetime($r['created_at'], 'd M Y H:i') ?></td>
+                    <td>
+                        <div class="action-icons">
+                        <?php if ($r['status'] === 'pending'): ?>
+                        <a href="?pay=<?= (int)$r['id'] ?>" class="btn-icon btn-icon-paid" title="Pay" aria-label="Pay" data-confirm="Mark as paid and credit wallet?"><?= icon_svg('paid') ?></a>
+                        <?php endif; ?>
+                        </div>
+                    </td>
+                </tr>
+            <?php endforeach; endif; ?>
+            </tbody>
+        </table>
+    </div>
+    <?php list_pager($page, $totalPages); ?>
+</div>
+
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>
