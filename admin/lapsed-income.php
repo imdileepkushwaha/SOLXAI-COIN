@@ -57,7 +57,7 @@ require_once __DIR__ . '/../includes/header.php';
 
 <div class="stats-grid">
     <div class="stat-card"><div class="label">Lapsed Entries</div><div class="value"><?= number_format($total) ?></div></div>
-    <div class="stat-card"><div class="label">Lapsed Amount</div><div class="value"><?= currency((float) $sum['total']) ?></div></div>
+    <div class="stat-card"><div class="label">Lapsed Amount</div><div class="value"><?= income_money((float) $sum['total']) ?></div></div>
 </div>
 
 <div class="panel members-panel">
@@ -125,7 +125,7 @@ require_once __DIR__ . '/../includes/header.php';
                             <span><?= e((string) ($r['from_code'] ?? '')) ?></span>
                         </div>
                     </td>
-                    <td><?= currency((float) $r['amount']) ?></td>
+                    <td><?= income_money((float) $r['amount']) ?></td>
                     <td><span class="badge badge-cancelled"><?= e(income_lapse_reason_label((string) $r['reason'])) ?></span></td>
                 </tr>
             <?php endforeach; endif; ?>

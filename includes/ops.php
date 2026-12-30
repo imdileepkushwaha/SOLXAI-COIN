@@ -503,7 +503,6 @@ function ops_clock_shift_targets(string $scope): array
         'wallet_p2p' => ['created_at', 'reversed_at'],
         'commissions' => ['created_at'],
         'activation_requests' => ['created_at', 'processed_at'],
-        'franchisee_wallet_topups' => ['created_at', 'reviewed_at'],
     ];
     $withdrawals = [
         'withdrawals' => ['requested_at', 'processed_at'],

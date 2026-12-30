@@ -233,7 +233,7 @@ require_once __DIR__ . '/../includes/header.php';
             <div class="form-grid">
                 <div class="form-group">
                     <label>Member ID *</label>
-                    <input type="text" name="member_code" value="<?= e($_POST['member_code'] ?? '') ?>" placeholder="YCT00001" required>
+                    <input type="text" name="member_code" value="<?= e($_POST['member_code'] ?? '') ?>" placeholder="Member ID" required>
                 </div>
                 <div class="form-group">
                     <label>Award *</label>

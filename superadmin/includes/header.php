@@ -81,8 +81,8 @@ $favUrl = company_favicon_url();
                 <a href="features.php" class="nav-link <?= $currentPage === 'features' ? 'active' : '' ?>">
                     <span class="nav-link-left"><?= $icoFeat ?><span class="nav-label">Plan &amp; Features</span></span>
                 </a>
-                <a href="yuvan-plan.php" class="nav-link <?= $currentPage === 'yuvan-plan' ? 'active' : '' ?>">
-                    <span class="nav-link-left"><?= $icoMoney ?><span class="nav-label">Yuvan Plan</span></span>
+                <a href="solxai-plan.php" class="nav-link <?= $currentPage === 'solxai-plan' ? 'active' : '' ?>">
+                    <span class="nav-link-left"><?= $icoMoney ?><span class="nav-label">SOLXAI Plan</span></span>
                 </a>
                 <a href="commission.php" class="nav-link <?= $currentPage === 'commission' ? 'active' : '' ?>">
                     <span class="nav-link-left"><?= $icoMoney ?><span class="nav-label">Commission Rates</span></span>

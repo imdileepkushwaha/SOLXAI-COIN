@@ -442,8 +442,8 @@ $flash = get_flash();
 .pkg-product-row select:focus,
 .pkg-product-row input[type="number"]:focus,
 .pkg-product-row input[type="text"]:focus {
-    border-color: #fda4af;
-    box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.12);
+    border-color: #f2bf3c;
+    box-shadow: 0 0 0 3px rgba(201, 138, 18, 0.12);
 }
 .pkg-product-row input.tpin-readonly,
 .pkg-product-row input.pkg-price-view,

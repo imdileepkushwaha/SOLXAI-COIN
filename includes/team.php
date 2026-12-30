@@ -91,7 +91,7 @@ function team_collect_sponsor_downline(PDO $pdo, int $rootId, int $maxLevel = 50
     $maxLevel = max(1, min(100, $maxLevel));
     $stmtKids = $pdo->prepare("
         SELECT m.id, m.member_id, m.full_name, m.username, m.phone, m.email, m.status, m.position,
-               m.left_count, m.right_count, m.join_date, m.wallet_balance, m.photo, m.package_id,
+               m.left_count, m.right_count, m.join_date, m.wallet_balance, m.photo, m.package_id, m.sponsor_id,
                p.name AS package_name,
                s.member_id AS sponsor_mid, s.full_name AS sponsor_name
         FROM members m

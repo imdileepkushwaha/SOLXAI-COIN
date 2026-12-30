@@ -611,7 +611,7 @@ function messaging_send_phone(string $phone, string $message): array
         return messaging_send_sms($digits, $message, $cfg);
     }
 
-    return ['ok' => false, 'error' => 'Enable WhatsApp or SMS API in Super Admin messaging settings to send phone OTP.'];
+    return ['ok' => false, 'error' => 'Phone OTP is not available right now. Please contact support.'];
 }
 
 /**

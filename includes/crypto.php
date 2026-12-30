@@ -134,7 +134,6 @@ function crypto_apply_defaults(PDO $pdo): void
         'wallet_name_income' => 'Withdrawal Wallet',
         'member_id_prefix' => 'YCT',
         'feature_product_shop_enabled' => '0',
-        'feature_franchise_enabled' => '0',
         'feature_roi_income' => '1',
         'min_withdrawal' => '10',
     ];
@@ -165,6 +164,9 @@ function roi_run(PDO $pdo, int $adminId, bool $commit, ?string $date = null): ar
     require_once __DIR__ . '/wallet.php';
 
     $roiDate = $date && preg_match('/^\d{4}-\d{2}-\d{2}$/', $date) ? $date : date('Y-m-d');
+    if (function_exists('solxai_installed') && solxai_installed()) {
+        return solxai_run_mining($pdo, $adminId, $commit, $roiDate);
+    }
     $empty = [
         'ok' => false,
         'message' => '',
@@ -275,6 +277,9 @@ function roi_run(PDO $pdo, int $adminId, bool $commit, ?string $date = null): ar
 function roi_preview_rows(PDO $pdo, string $roiDate): array
 {
     crypto_ensure_schema($pdo);
+    if (function_exists('solxai_installed') && solxai_installed()) {
+        return solxai_mining_rows($pdo, $roiDate);
+    }
     $out = [];
     try {
         $stmt = $pdo->query("

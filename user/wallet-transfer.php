@@ -106,7 +106,7 @@ $flash = get_flash();
         </span>
         <div class="wal-stat-copy">
             <span class="wal-stat-label"><?= e($meta['short']) ?></span>
-            <strong><?= currency($balances[$key] ?? 0) ?></strong>
+            <strong><?= wallet_money((string) $key, (float) ($balances[$key] ?? 0)) ?></strong>
         </div>
     </article>
     <?php endforeach; ?>

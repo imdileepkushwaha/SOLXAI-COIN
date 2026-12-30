@@ -86,7 +86,7 @@ require_once __DIR__ . '/../includes/header.php';
         ?>
         <div class="stats-grid tpin-stats">
             <div class="stat-card accent"><div class="label">Rows</div><div class="value"><?= (int) $listTotal ?></div></div>
-            <div class="stat-card"><div class="label">Total amount</div><div class="value" style="font-size:1.2rem"><?= currency($totalAmt) ?></div></div>
+            <div class="stat-card"><div class="label">Total amount</div><div class="value" style="font-size:1.2rem"><?= income_money($totalAmt) ?></div></div>
         </div>
     </div>
     <div class="table-wrap">
@@ -114,7 +114,7 @@ require_once __DIR__ . '/../includes/header.php';
                     </td>
                     <td><?= e(ucfirst((string) $r['type'])) ?></td>
                     <td><?= !empty($r['from_code']) ? e($r['from_name'] . ' · ' . $r['from_code']) : '—' ?></td>
-                    <td><strong><?= currency((float) $r['amount']) ?></strong></td>
+                    <td><strong><?= income_money((float) $r['amount']) ?></strong></td>
                     <td><?= status_badge((string) $r['status']) ?></td>
                     <td><?= e((string) ($r['description'] ?? '')) ?></td>
                 </tr>

@@ -1,5 +1,5 @@
 /**
- * Light / Dark theme switcher (user + admin + franchise panels).
+ * Light / Dark theme switcher (user + admin panels).
  * Admin default is dark and stores its own key so User panel stays light.
  */
 (function () {

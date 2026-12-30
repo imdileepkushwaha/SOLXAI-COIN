@@ -61,7 +61,11 @@ $quickTone = ['income' => 'green', 'topup' => 'blue', 'shopping' => 'purple'];
     </div>
     <div class="up-head-actions">
         <a href="wallet.php" class="up-btn up-btn-outline">All Wallets</a>
-        <a href="wallet-transfer.php" class="up-btn up-btn-primary">Transfer</a>
+        <?php if ($walletKey === 'solx'): ?>
+            <a href="mining.php" class="up-btn up-btn-primary">Mining &amp; Rewards</a>
+        <?php elseif (wallet_coin_symbol($walletKey) === null): ?>
+            <a href="wallet-transfer.php" class="up-btn up-btn-primary">Transfer</a>
+        <?php endif; ?>
         <?php if ($walletKey === 'income' && $showWithdrawUi): ?>
             <a href="withdrawal-fund.php" class="up-btn up-btn-outline">Withdraw</a>
         <?php endif; ?>
@@ -75,7 +79,7 @@ $quickTone = ['income' => 'green', 'topup' => 'blue', 'shopping' => 'purple'];
         </span>
         <div class="wal-stat-copy">
             <span class="wal-stat-label">Current Balance</span>
-            <strong><?= currency($balance) ?></strong>
+            <strong><?= wallet_money($walletKey, $balance) ?></strong>
             <small><?= e($meta['label']) ?></small>
         </div>
     </article>
@@ -109,7 +113,7 @@ $quickTone = ['income' => 'green', 'topup' => 'blue', 'shopping' => 'purple'];
             <span class="wal-quick-ico" aria-hidden="true"><?= $quickIcons[$key] ?? $quickIcons['topup'] ?></span>
             <span class="wal-quick-meta">
                 <span class="wal-quick-label"><?= e($t['label']) ?></span>
-                <strong><?= currency($balances[$key] ?? 0) ?></strong>
+                <strong><?= wallet_money((string) $key, (float) ($balances[$key] ?? 0)) ?></strong>
             </span>
             <span class="wal-quick-go" aria-hidden="true">→</span>
         </a>
@@ -151,9 +155,9 @@ $quickTone = ['income' => 'green', 'topup' => 'blue', 'shopping' => 'purple'];
                     <td><?= e(app_datetime($r['created_at'], 'd M Y, h:i A')) ?></td>
                     <td><?= e(wallet_ledger_particular($r)) ?></td>
                     <td><?= e($r['note'] ?: '—') ?></td>
-                    <td class="is-in"><?= $isCredit ? currency((float) $r['amount']) : '—' ?></td>
-                    <td class="is-out"><?= !$isCredit ? currency((float) $r['amount']) : '—' ?></td>
-                    <td><?= currency((float) $r['balance_after']) ?></td>
+                    <td class="is-in"><?= $isCredit ? wallet_money($walletKey, (float) $r['amount']) : '—' ?></td>
+                    <td class="is-out"><?= !$isCredit ? wallet_money($walletKey, (float) $r['amount']) : '—' ?></td>
+                    <td><?= wallet_money($walletKey, (float) $r['balance_after']) ?></td>
                 </tr>
             <?php endforeach; endif; ?>
             </tbody>

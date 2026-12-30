@@ -32,13 +32,16 @@ if (isset($_GET['pay'])) {
         wallet_credit(
             $pdo,
             (int) $c['member_id'],
-            'income',
+            solxai_installed() ? SOLXAI_WALLET : 'income',
             (float) $c['amount'],
             'commission',
             $id,
             (string) ($c['description'] ?? 'Commission paid')
         );
-        flash('success', 'Commission marked as paid and credited to Withdrawal Wallet.');
+        if (solxai_installed()) {
+            $pdo->prepare('UPDATE members SET total_earnings = total_earnings + ? WHERE id = ?')->execute([(float) $c['amount'], (int) $c['member_id']]);
+        }
+        flash('success', 'Commission marked as paid and credited to ' . wallet_label(solxai_installed() ? SOLXAI_WALLET : 'income') . '.');
     }
     header('Location: commissions.php');
     exit;
@@ -85,8 +88,8 @@ require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <div class="stats-grid">
-    <div class="stat-card accent"><div class="label">Paid Total</div><div class="value"><?= currency($sumPaid) ?></div></div>
-    <div class="stat-card"><div class="label">Pending Total</div><div class="value"><?= currency($sumPending) ?></div></div>
+    <div class="stat-card accent"><div class="label">Paid Total</div><div class="value"><?= income_money($sumPaid) ?></div></div>
+    <div class="stat-card"><div class="label">Pending Total</div><div class="value"><?= income_money($sumPending) ?></div></div>
 </div>
 
 <div class="panel">
@@ -129,7 +132,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <td>#<?= (int)$r['id'] ?></td>
                     <td><?= e($r['full_name']) ?><br><small><?= e($r['mid']) ?></small></td>
                     <td><?= e(ucfirst($r['type'])) ?></td>
-                    <td><?= currency((float)$r['amount']) ?></td>
+                    <td><?= income_money((float)$r['amount']) ?></td>
                     <td><?= e($r['description'] ?? '') ?></td>
                     <td><?= status_badge((string) $r['status']) ?></td>
                     <td><?= app_datetime($r['created_at'], 'd M Y H:i') ?></td>

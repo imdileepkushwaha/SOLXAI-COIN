@@ -19,7 +19,44 @@
     btn.addEventListener('click', function () {
         var nextDark = !isDark();
         root.classList.toggle('theme-dark', nextDark);
-        try { localStorage.setItem('yuvan-public-theme', nextDark ? 'dark' : 'light'); } catch (e) {}
+        var key = document.body.getAttribute('data-theme-key') || 'yuvan-public-theme';
+        try { localStorage.setItem(key, nextDark ? 'dark' : 'light'); } catch (e) {}
         sync();
     });
+})();
+
+(function () {
+    var meter = document.querySelector('[data-strength]');
+    var pw = document.getElementById('password');
+    var confirm = document.getElementById('password_confirm');
+    var match = document.querySelector('[data-match]');
+    if (!meter || !pw) return;
+    var label = meter.querySelector('small');
+    var names = ['Strength', 'Weak', 'Fair', 'Good', 'Strong'];
+
+    function update() {
+        var v = pw.value;
+        var score = 0;
+        if (v.length >= 6) {
+            score = 1;
+            if (v.length >= 10) score++;
+            if (/[a-z]/.test(v) && /[A-Z]/.test(v)) score++;
+            if (/\d/.test(v) && /[^A-Za-z0-9]/.test(v)) score++;
+            else if (/\d/.test(v) || /[^A-Za-z0-9]/.test(v)) score = Math.min(4, score + 1);
+        } else if (v.length) {
+            score = 1;
+        }
+        meter.setAttribute('data-level', String(score));
+        label.textContent = v.length && v.length < 6 ? 'Too short' : names[score];
+
+        if (match && confirm) {
+            var same = confirm.value === v;
+            match.textContent = confirm.value ? (same ? 'Passwords match' : 'Passwords do not match') : '';
+            match.classList.toggle('is-ok', !!confirm.value && same);
+            match.classList.toggle('is-bad', !!confirm.value && !same);
+        }
+    }
+    pw.addEventListener('input', update);
+    if (confirm) confirm.addEventListener('input', update);
+    update();
 })();

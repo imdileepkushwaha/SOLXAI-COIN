@@ -1,0 +1,28 @@
+# Serve pages without the .php extension.
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^ - [E=CLEAN_URLS:1]
+
+    # /index.php and /user/index.php -> / and /user/
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{THE_REQUEST} \s/+((?:[^?\s]*/)?)index\.php[?\s]
+    RewriteRule ^((admin|user|superadmin|member)/)?index\.php$ /%1 [R=301,L,NE]
+
+    # /contact.php -> /contact
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{THE_REQUEST} \s/+([^?\s]+?)\.php[?\s]
+    RewriteRule ^((admin|user|superadmin|member)/)?(?!ajax-)[A-Za-z0-9_-]+\.php$ /%1 [R=301,L,NE]
+
+    # /user/login/ -> /user/login so relative asset paths keep working
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{THE_REQUEST} \s/+([^?\s]+?)/[?\s]
+    RewriteRule ^((admin|user|superadmin|member)/)?[A-Za-z0-9_-]+/$ /%1 [R=301,L,NE]
+
+    # /contact -> contact.php internally
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME}.php -f
+    RewriteRule ^((admin|user|superadmin|member)/)?([A-Za-z0-9_-]+)$ $1$3.php [L]
+</IfModule>

@@ -247,7 +247,7 @@ require_once __DIR__ . '/../includes/header.php';
                 <?php else: ?>
                 <div class="form-group">
                     <label>Package</label>
-                    <input type="text" value="Via product purchase (Super Admin)" readonly class="tpin-readonly" tabindex="-1">
+                    <input type="text" value="Via product purchase" readonly class="tpin-readonly" tabindex="-1">
                     <small class="field-hint">Product activation is ON — member activates after buying a product.</small>
                 </div>
                 <?php endif; ?>

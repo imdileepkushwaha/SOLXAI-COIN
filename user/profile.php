@@ -52,7 +52,7 @@ $earnings = (float) $user['total_earnings'];
 $xpTarget = $packageAmount > 0 ? $packageAmount : 10000;
 $xpPct = min(100, $xpTarget > 0 ? round(($wallet / $xpTarget) * 100) : 0);
 
-$refBase = rtrim(APP_URL, '/') . '/user/register.php';
+$refBase = rtrim(APP_URL, '/') . clean_app_path('/user/register.php');
 $referralSponsor = $refBase . '?ref=' . rawurlencode($memberCode);
 $referralLeft = $referralSponsor . '&pos=left';
 $referralRight = $referralSponsor . '&pos=right';
@@ -456,7 +456,7 @@ $transactions = array_slice($transactions, 0, 8);
                         <span class="pp-chip up">↑ Income</span>
                     </div>
                     <small>Total Earnings</small>
-                    <strong><?= currency($earnings) ?></strong>
+                    <strong><?= income_money($earnings) ?></strong>
                 </div>
                 <div class="pp-stat-card">
                     <div class="pp-stat-top">
@@ -535,11 +535,11 @@ $transactions = array_slice($transactions, 0, 8);
                         <div class="pp-chart-meta">
                             <div>
                                 <small>This week</small>
-                                <strong><?= currency($weekSum) ?></strong>
+                                <strong><?= income_money((float) $weekSum) ?></strong>
                             </div>
                             <div>
                                 <small>Peak day</small>
-                                <strong><?= currency($weekMax > 1 || $weekSum > 0 ? max($weekly) : 0) ?></strong>
+                                <strong><?= income_money((float) ($weekMax > 1 || $weekSum > 0 ? max($weekly) : 0)) ?></strong>
                             </div>
                         </div>
                         <div class="pp-chart" aria-hidden="true">
@@ -710,7 +710,7 @@ $transactions = array_slice($transactions, 0, 8);
                 <div class="pp-txn-summary">
                     <div class="pp-txn-sum in">
                         <small>Credits</small>
-                        <strong>+<?= currency($txnIn) ?></strong>
+                        <strong>+<?= income_money((float) $txnIn) ?></strong>
                     </div>
                     <div class="pp-txn-sum out">
                         <small>Debits</small>
@@ -762,7 +762,7 @@ $transactions = array_slice($transactions, 0, 8);
                             </small>
                         </div>
                         <div class="pp-txn-right">
-                            <strong class="<?= $isOut ? 'neg' : 'pos' ?>"><?= $isOut ? '−' : '+' ?><?= currency($amt) ?></strong>
+                            <strong class="<?= $isOut ? 'neg' : 'pos' ?>"><?= $isOut ? '−' : '+' ?><?= $isOut ? currency($amt) : income_money((float) $amt) ?></strong>
                             <span class="pp-txn-status <?= e($st) ?>"><?= e(ucfirst($st ?: '—')) ?></span>
                         </div>
                     </li>

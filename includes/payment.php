@@ -213,7 +213,7 @@ function payment_utr_is_trackable(string $normalized): bool
  * Find an existing pending/approved use of this UTR across payment rails.
  *
  * @param array{exclude_source?:string,exclude_id?:int} $opts
- *   exclude_source: wallet_topup|activation|franchise_wallet
+ *   exclude_source: wallet_topup|activation
  * @return array{found:bool,source:?string,id:?int,label:?string}
  */
 function payment_utr_find_duplicate(PDO $pdo, string $utr, array $opts = []): array
@@ -239,14 +239,6 @@ function payment_utr_find_duplicate(PDO $pdo, string $utr, array $opts = []): ar
             'source' => 'activation',
             'label' => 'activation / upgrade',
             'sql' => "SELECT id FROM activation_requests
-                      WHERE status IN ('pending','approved')
-                        AND UPPER(REPLACE(TRIM(utr_reference), ' ', '')) = ?
-                      LIMIT 1",
-        ],
-        [
-            'source' => 'franchise_wallet',
-            'label' => 'franchise wallet top-up',
-            'sql' => "SELECT id FROM franchisee_wallet_topups
                       WHERE status IN ('pending','approved')
                         AND UPPER(REPLACE(TRIM(utr_reference), ' ', '')) = ?
                       LIMIT 1",

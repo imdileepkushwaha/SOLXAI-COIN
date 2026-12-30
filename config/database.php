@@ -61,12 +61,35 @@ unset($__dbCreds, $__dbAttempts, $__dbLastError, $__dbActive, $__attempt, $__try
 
 $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
 define('APP_NAME', 'Yuvan Crypto Trading');
-define('APP_URL', $scheme . '://' . $hostName);
 define('BASE_PATH', dirname(__DIR__));
+
+// Keep links working when the app is served from a subfolder (e.g. /solxai-coin).
+$appBasePath = '';
+if (PHP_SAPI !== 'cli') {
+    $scriptUrl = str_replace('\\', '/', (string) ($_SERVER['SCRIPT_NAME'] ?? ''));
+    $scriptFile = realpath((string) ($_SERVER['SCRIPT_FILENAME'] ?? ''));
+    $appRoot = realpath(BASE_PATH);
+    if ($scriptUrl !== '' && $scriptFile && $appRoot) {
+        $scriptFile = str_replace('\\', '/', $scriptFile);
+        $appRoot = rtrim(str_replace('\\', '/', $appRoot), '/');
+        if (strncasecmp($scriptFile, $appRoot . '/', strlen($appRoot) + 1) === 0) {
+            $relative = substr($scriptFile, strlen($appRoot));
+            if (strcasecmp(substr($scriptUrl, -strlen($relative)), $relative) === 0) {
+                $appBasePath = rtrim(substr($scriptUrl, 0, -strlen($relative)), '/');
+            }
+        }
+    }
+    unset($scriptUrl, $scriptFile, $appRoot, $relative);
+}
+define('APP_URL', $scheme . '://' . $hostName . $appBasePath);
+unset($appBasePath);
 
 if (!headers_sent()) {
     header('Content-Type: text/html; charset=utf-8');
 }
+
+require_once BASE_PATH . '/includes/clean_urls.php';
+clean_urls_boot();
 
 if (session_status() === PHP_SESSION_NONE) {
     // Keep PHP session data alive past the longest idle timeout (admin / superadmin: 2 hours).
@@ -128,10 +151,6 @@ function session_clear_scope(string $scope): void
         'member' => [
             'member_id', 'member_code', 'member_name',
             'member_login_by_admin', 'member_login_admin_id', 'member_last_activity',
-        ],
-        'franchise' => [
-            'franchise_id', 'franchise_code', 'franchise_name', 'franchise_type',
-            'franchise_login_by_admin', 'franchise_last_activity',
         ],
     ];
     foreach ($map[$scope] ?? [] as $key) {
@@ -443,6 +462,7 @@ require_once __DIR__ . '/../includes/features.php';
 require_once __DIR__ . '/../includes/crypto.php';
 require_once __DIR__ . '/../includes/closing.php';
 require_once __DIR__ . '/../includes/yuvan_plan.php';
+require_once __DIR__ . '/../includes/solxai_plan.php';
 require_once __DIR__ . '/../includes/awards.php';
 require_once __DIR__ . '/../includes/matrix.php';
 require_once __DIR__ . '/../includes/login_throttle.php';
@@ -464,7 +484,7 @@ try {
     app_apply_timezone($pdo, app_timezone_default());
 }
 
-const APP_SCHEMA_VERSION = '2026.12.24-mainwallet1';
+const APP_SCHEMA_VERSION = '2026.12.28-solxai2';
 
 /**
  * Create every table/column used inside money transactions once, outside any
@@ -477,7 +497,7 @@ function app_schema_bootstrap(PDO $pdo, bool $force = false): void
     }
     $inc = __DIR__ . '/../includes/';
     foreach (['wallet', 'closing', 'activation', 'tpin', 'withdrawal', 'txn_password', 'product_orders',
-              'package_products', 'franchise', 'wallet_topup', 'registration', 'password-reset', 'kyc', 'support', 'website', 'crypto', 'yuvan_plan',
+              'package_products', 'wallet_topup', 'registration', 'password-reset', 'kyc', 'support', 'website', 'crypto', 'yuvan_plan',
               'usdt_wallet', 'kyc_otp', 'messaging', 'payment'] as $f) {
         require_once $inc . $f . '.php';
     }
@@ -485,10 +505,10 @@ function app_schema_bootstrap(PDO $pdo, bool $force = false): void
         'wallet_ensure_schema', 'closing_ensure_tables', 'income_lapse_ensure_table', 'activation_ensure_requests_table',
         'tpin_ensure_tables', 'wd_ensure_columns', 'wd_ensure_payout_log_table', 'txn_pwd_ensure_schema',
         'product_orders_ensure_tables', 'product_orders_ensure_fulfillment_columns', 'product_orders_ensure_gst_columns', 'product_shipping_ensure_table',
-        'package_products_ensure_table', 'franchise_ensure_tables', 'wallet_topup_ensure_requests_table',
+        'package_products_ensure_table', 'wallet_topup_ensure_requests_table',
         'ensure_member_registration_columns', 'ensure_password_resets_table', 'ensure_kyc_documents_table',
         'login_throttle_ensure', 'login_event_ensure', 'support_ensure_tables', 'admin_roles_ensure_schema', 'website_ensure_tables',
-        'app_ensure_wide_money_columns', 'crypto_ensure_schema', 'yuvan_ensure_schema',
+        'app_ensure_wide_money_columns', 'crypto_ensure_schema', 'yuvan_ensure_schema', 'solxai_ensure_schema',
         'company_usdt_wallets_ensure', 'member_usdt_payout_ensure', 'kyc_otp_ensure', 'ops_clock_ensure_repair_table',
         'ops_ensure_defaults', 'messaging_ensure_defaults', 'payment_ensure_defaults',
     ] as $fn) {
@@ -511,7 +531,7 @@ try {
 }
 
 try {
-    yuvan_boot($pdo);
+    solxai_boot($pdo);
 } catch (Throwable $e) {
     // ignore during early install
 }
@@ -642,7 +662,7 @@ function panel_auth_guard(): void
     $root = strtolower(str_replace('\\', '/', (string) (realpath(BASE_PATH) ?: BASE_PATH)));
     $public = ['login.php', 'logout.php'];
 
-    $panelDirs = ['/admin', '/superadmin', '/user', '/franchise', '/member'];
+    $panelDirs = ['/admin', '/superadmin', '/user', '/member'];
     foreach ($panelDirs as $panel) {
         if ($dir === $root . $panel && request_changes_state() && request_is_cross_site()) {
             http_response_code(403);

@@ -146,7 +146,6 @@ function admin_access_page_available(string $page): bool
         'package-assign-products' => static fn () => feature_module_allowed('products'),
         'report-package-sales' => static fn () => feature_module_allowed('packages'),
         'lapsed-income' => static fn () => feature_enabled('feature_referral_income'),
-        'direct-franchise-login' => static fn () => false,
     ];
     $ok = true;
     try {
@@ -231,6 +230,7 @@ function admin_roles_ensure_schema(PDO $pdo): void
     if (!isset($cols['created_by'])) {
         $pdo->exec('ALTER TABLE admins ADD COLUMN created_by INT NULL DEFAULT NULL');
     }
+    $pdo->exec("UPDATE admins SET full_name = 'Admin' WHERE LOWER(TRIM(full_name)) IN ('super admin', 'superadmin')");
 }
 
 /** Decode a role's permissions column into a clean page list. */

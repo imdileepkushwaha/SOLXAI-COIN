@@ -95,5 +95,5 @@ CREATE TABLE IF NOT EXISTS package_plans (
     UNIQUE KEY uk_plan_package (plan_id, package_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- Geo stub only. Banks / deductions / plans / packages / franchise types are NOT seeded.
+-- Geo stub only. Banks / deductions / plans / packages are NOT seeded.
 INSERT IGNORE INTO countries (id, name, code) VALUES (1, 'India', 'IN');

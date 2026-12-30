@@ -26,7 +26,7 @@ $teamCount = $showBinaryUi
     ? ((int) ($user['left_count'] ?? 0) + (int) ($user['right_count'] ?? 0))
     : $directCount;
 
-$refBase = rtrim(APP_URL, '/') . '/user/register.php';
+$refBase = rtrim(APP_URL, '/') . clean_app_path('/user/register.php');
 $memberCode = (string) ($user['member_id'] ?? '');
 $referralSponsor = $refBase . '?ref=' . rawurlencode($memberCode);
 $referralLeft = $referralSponsor . '&pos=left';
@@ -90,8 +90,8 @@ try {
 ?>
 <div class="up-page-head">
     <div>
-        <h1>Trading Dashboard</h1>
-        <p>Overview of your USDT wallets, trading plan, team and account status.</p>
+        <h1><?= solxai_installed() ? 'Mining Dashboard' : 'Trading Dashboard' ?></h1>
+        <p><?= solxai_installed() ? 'Overview of your SOLX income, mining package, team and account status.' : 'Overview of your USDT wallets, trading plan, team and account status.' ?></p>
     </div>
     <?php if ($showActivateCta): ?>
         <a href="activate.php" class="up-btn up-btn-primary"><?= $actPending ? 'View Request' : 'Activate Account' ?></a>
@@ -193,7 +193,7 @@ try {
             </span>
             <div class="up-stat-copy">
                 <div class="up-stat-label">Total Earnings</div>
-                <div class="up-stat-value"><?= currency((float) $user['total_earnings']) ?></div>
+                <div class="up-stat-value"><?= income_money((float) $user['total_earnings']) ?></div>
                 <div class="up-stat-foot"><span>+ income</span> Lifetime total</div>
             </div>
         </div>
@@ -286,9 +286,15 @@ try {
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M6 6L5 3H2"/></svg>
             </span>
             <div class="up-stat-copy">
+                <?php if (solxai_installed()): ?>
+                <div class="up-stat-label">SOLX Wallet</div>
+                <div class="up-stat-value"><?= solxai_coin_text((float) ($dashBals[SOLXAI_WALLET] ?? 0)) ?></div>
+                <div class="up-stat-foot"><a href="mining.php">Mining &amp; Rewards</a> · SOLX</div>
+                <?php else: ?>
                 <div class="up-stat-label"><?= e((string) ($walletLabels['shopping']['label'] ?? 'Trading Wallet')) ?></div>
                 <div class="up-stat-value"><?= currency($tradingBal) ?></div>
                 <div class="up-stat-foot"><a href="wallet-shopping.php">Open</a> · Plan / shop use</div>
+                <?php endif; ?>
             </div>
         </div>
     </article>

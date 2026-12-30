@@ -23,8 +23,8 @@
     min-height: 100vh;
     margin: 0;
     font-family: 'Manrope', system-ui, sans-serif;
-    color: #e8eef6;
-    background: #071018;
+    color: #eef3fc;
+    background: #03060d;
     overflow-x: hidden;
 }
 .sa-login-bg {
@@ -37,8 +37,8 @@
     position: absolute;
     inset: 0;
     background-image:
-        linear-gradient(rgba(45, 212, 191, .07) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(45, 212, 191, .07) 1px, transparent 1px);
+        linear-gradient(rgba(120, 170, 255, .08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(120, 170, 255, .08) 1px, transparent 1px);
     background-size: 48px 48px;
     mask-image: radial-gradient(ellipse 70% 60% at 30% 40%, #000 10%, transparent 75%);
 }
@@ -52,21 +52,21 @@
     height: 420px;
     top: -140px;
     left: -80px;
-    background: radial-gradient(circle, rgba(20, 184, 166, .28), transparent 68%);
+    background: radial-gradient(circle, rgba(242, 180, 50, .26), transparent 68%);
 }
 .sa-login-glow-b {
     width: 360px;
     height: 360px;
     right: -90px;
     bottom: -80px;
-    background: radial-gradient(circle, rgba(245, 158, 11, .18), transparent 70%);
+    background: radial-gradient(circle, rgba(20, 120, 255, .32), transparent 70%);
 }
 .sa-login-glow-c {
     width: 220px;
     height: 220px;
     top: 42%;
     left: 38%;
-    background: radial-gradient(circle, rgba(56, 189, 248, .12), transparent 70%);
+    background: radial-gradient(circle, rgba(51, 209, 255, .14), transparent 70%);
 }
 .sa-login-shell {
     position: relative;
@@ -89,20 +89,31 @@
     border-radius: 18px;
     display: grid;
     place-items: center;
-    color: #5eead4;
-    background: rgba(20, 184, 166, .12);
-    border: 1px solid rgba(94, 234, 212, .28);
-    box-shadow: 0 0 0 8px rgba(20, 184, 166, .06);
+    color: #f2c14e;
+    background: rgba(242, 193, 78, .1);
+    border: 1px solid rgba(242, 193, 78, .4);
+    box-shadow: 0 0 0 8px rgba(242, 193, 78, .07);
     margin-bottom: 1.5rem;
 }
 .sa-login-mark svg { width: 30px; height: 30px; }
+.sa-login-mark.has-logo {
+    position: relative;
+    width: 76px;
+    height: 76px;
+    overflow: hidden;
+    border-radius: 50%;
+    background: #000;
+    border-color: rgba(242, 193, 78, .55);
+    box-shadow: 0 0 0 6px rgba(242, 193, 78, .08), 0 0 32px rgba(47, 155, 255, .35);
+}
+.sa-login-mark img { position: absolute; width: 140%; max-width: none; left: -20%; top: -5%; }
 .sa-login-kicker {
     margin: 0 0 .55rem;
     font-size: .72rem;
     font-weight: 800;
     letter-spacing: .18em;
     text-transform: uppercase;
-    color: #5eead4;
+    color: #f2c14e;
 }
 .sa-login-brand h1 {
     margin: 0 0 .9rem;
@@ -111,13 +122,19 @@
     line-height: 1.08;
     letter-spacing: -.04em;
     color: #f8fafc;
+    width: fit-content;
+    background: linear-gradient(90deg, #ffe08a, #f0b232 38%, #33c4ff 75%, #2f8bff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    padding-bottom: .06em;
 }
 .sa-login-lead {
     margin: 0 0 1.6rem;
     max-width: 36ch;
     font-size: 1.02rem;
     line-height: 1.65;
-    color: #94a3b8;
+    color: #97a5bf;
 }
 .sa-login-points {
     list-style: none;
@@ -142,9 +159,9 @@
     place-items: center;
     font-size: .72rem;
     font-weight: 800;
-    color: #fbbf24;
-    background: rgba(245, 158, 11, .1);
-    border: 1px solid rgba(251, 191, 36, .22);
+    color: #33d1ff;
+    background: rgba(47, 155, 255, .12);
+    border: 1px solid rgba(47, 155, 255, .3);
 }
 .sa-login-panel {
     display: flex;
@@ -157,8 +174,8 @@
     max-width: 430px;
     padding: 2rem 1.8rem 1.6rem;
     border-radius: 28px;
-    background: rgba(10, 18, 28, .78);
-    border: 1px solid rgba(148, 163, 184, .16);
+    background: rgba(10, 17, 32, .82);
+    border: 1px solid rgba(120, 170, 255, .2);
     box-shadow:
         0 30px 80px rgba(0, 0, 0, .38),
         inset 0 1px 0 rgba(255, 255, 255, .04);
@@ -174,9 +191,9 @@
     font-weight: 800;
     letter-spacing: .12em;
     text-transform: uppercase;
-    color: #5eead4;
-    background: rgba(20, 184, 166, .12);
-    border: 1px solid rgba(94, 234, 212, .22);
+    color: #f2c14e;
+    background: rgba(242, 193, 78, .1);
+    border: 1px solid rgba(242, 193, 78, .32);
     margin-bottom: .85rem;
 }
 .sa-login-card-head h2 {
@@ -188,7 +205,7 @@
 }
 .sa-login-card-head p {
     margin: 0;
-    color: #94a3b8;
+    color: #97a5bf;
     font-size: .92rem;
 }
 .sa-login-alert { margin-bottom: 1rem; }
@@ -210,7 +227,7 @@
     font-weight: 800;
     letter-spacing: .04em;
     text-transform: uppercase;
-    color: #94a3b8;
+    color: #97a5bf;
 }
 .sa-login-input { position: relative; display: flex; align-items: center; }
 .sa-login-ico {
@@ -225,21 +242,23 @@
 .sa-login-card input {
     width: 100%;
     padding: .92rem 1rem .92rem 2.75rem;
-    border: 1.5px solid rgba(148, 163, 184, .18);
+    border: 1.5px solid rgba(120, 170, 255, .18);
     border-radius: 14px;
     font: inherit;
     font-size: .95rem;
-    background: rgba(15, 23, 42, .72);
+    background: rgba(3, 7, 15, .75);
     color: #f8fafc;
     transition: border-color .15s, box-shadow .15s, background .15s;
 }
 .sa-login-card .password-field input { padding-right: 2.9rem; }
+.sa-login-input:focus-within .sa-login-ico { color: #f2c14e; }
+.sa-login-card input:-webkit-autofill { -webkit-box-shadow: 0 0 0 100px #060b17 inset; -webkit-text-fill-color: #f8fafc; }
 .sa-login-card input::placeholder { color: #64748b; }
 .sa-login-card input:focus {
     outline: none;
-    border-color: rgba(45, 212, 191, .7);
-    background: rgba(15, 23, 42, .95);
-    box-shadow: 0 0 0 4px rgba(20, 184, 166, .16);
+    border-color: #f2c14e;
+    background: rgba(3, 7, 15, .95);
+    box-shadow: 0 0 0 4px rgba(242, 193, 78, .14);
 }
 .sa-login-card .password-toggle {
     position: absolute;
@@ -250,15 +269,15 @@
     height: 36px;
     border: 0;
     background: transparent;
-    color: #94a3b8;
+    color: #97a5bf;
     border-radius: 10px;
     cursor: pointer;
     display: grid;
     place-items: center;
 }
 .sa-login-card .password-toggle:hover {
-    color: #5eead4;
-    background: rgba(20, 184, 166, .12);
+    color: #33d1ff;
+    background: rgba(47, 155, 255, .12);
 }
 .sa-login-card .password-toggle svg { width: 18px; height: 18px; }
 .sa-login-submit {
@@ -274,17 +293,17 @@
     font: inherit;
     font-size: .98rem;
     font-weight: 800;
-    color: #042f2e;
+    color: #1a1203;
     cursor: pointer;
-    background: linear-gradient(135deg, #5eead4, #14b8a6 55%, #0f766e);
-    box-shadow: 0 12px 28px rgba(20, 184, 166, .28);
+    background: linear-gradient(135deg, #ffe08a 0%, #f2bf3c 45%, #c98a12 100%);
+    box-shadow: 0 12px 28px rgba(242, 180, 50, .3);
     transition: transform .15s ease, filter .15s ease, box-shadow .15s ease;
 }
 .sa-login-submit svg { width: 18px; height: 18px; }
 .sa-login-submit:hover {
     transform: translateY(-1px);
     filter: brightness(1.05);
-    box-shadow: 0 16px 32px rgba(20, 184, 166, .34);
+    box-shadow: 0 16px 32px rgba(242, 180, 50, .4);
 }
 .sa-login-foot {
     margin: 1.2rem 0 0;
@@ -296,14 +315,14 @@
     color: #64748b;
 }
 .sa-login-foot a {
-    color: #5eead4;
+    color: #33d1ff;
     font-weight: 700;
     text-decoration: none;
 }
-.sa-login-foot a:hover { color: #99f6e4; }
+.sa-login-foot a:hover { color: #f2c14e; }
 .sa-setup-box {
-    background: rgba(245, 158, 11, .08);
-    border: 1px solid rgba(251, 191, 36, .22);
+    background: rgba(242, 193, 78, .08);
+    border: 1px solid rgba(242, 193, 78, .28);
     border-radius: 14px;
     padding: .9rem 1rem 1rem;
     margin-bottom: 1rem;

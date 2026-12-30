@@ -266,7 +266,7 @@ $iconOut = '<svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d=
     </div>
     <div class="stat-card g-mint">
         <div class="bg-icon"><?= $iconMoney ?></div>
-        <div class="value"><?= currency($totalCommissions) ?></div>
+        <div class="value"><?= income_money($totalCommissions) ?></div>
         <div class="label">Total Commissions</div>
         <a class="more" href="commissions.php">More info →</a>
     </div>
@@ -457,7 +457,7 @@ $iconOut = '<svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d=
                 <tr>
                     <td><?= e($c['full_name']) ?> <small>(<?= e($c['mid']) ?>)</small></td>
                     <td><?= e(ucfirst($c['type'])) ?></td>
-                    <td><?= currency((float) $c['amount']) ?></td>
+                    <td><?= income_money((float) $c['amount']) ?></td>
                     <td><?= status_badge((string) $c['status']) ?></td>
                     <td><?= app_datetime($c['created_at'], 'd M Y H:i') ?></td>
                 </tr>

@@ -121,7 +121,7 @@ $flash = get_flash();
             <span class="wal-quick-ico" aria-hidden="true"><?= $quickIcons[$key] ?? $quickIcons['topup'] ?></span>
             <span class="wal-quick-meta">
                 <span class="wal-quick-label"><?= e($t['label']) ?></span>
-                <strong><?= currency($balances[$key] ?? 0) ?></strong>
+                <strong><?= wallet_money((string) $key, (float) ($balances[$key] ?? 0)) ?></strong>
             </span>
             <span class="wal-quick-go" aria-hidden="true">→</span>
         </a>

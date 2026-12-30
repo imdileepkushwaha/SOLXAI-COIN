@@ -146,7 +146,7 @@ $joinDate = !empty($member['join_date']) ? app_datetime($member['join_date'], 'd
                 </span>
                 <div>
                     <span class="mp-stat-label">Total Earnings</span>
-                    <strong class="is-sm"><?= currency((float) $member['total_earnings']) ?></strong>
+                    <strong class="is-sm"><?= income_money((float) $member['total_earnings']) ?></strong>
                     <small>Lifetime income</small>
                 </div>
             </article>

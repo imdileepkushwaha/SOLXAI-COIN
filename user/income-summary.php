@@ -48,21 +48,21 @@ if (!$needsActivation) {
         <span class="inc-stat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
         <div>
             <span class="inc-stat-label">Paid Total</span>
-            <strong class="is-sm"><?= currency($paidTotal) ?></strong>
+            <strong class="is-sm"><?= income_money($paidTotal) ?></strong>
         </div>
     </article>
     <article class="inc-stat g-orange">
         <span class="inc-stat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
         <div>
             <span class="inc-stat-label">Pending</span>
-            <strong class="is-sm"><?= currency($pendingTotal) ?></strong>
+            <strong class="is-sm"><?= income_money($pendingTotal) ?></strong>
         </div>
     </article>
     <article class="inc-stat g-blue">
         <span class="inc-stat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12"/><path d="M6 8h12"/><path d="m6 13 8.5 8"/><path d="M6 13h3"/><path d="M9 13c6.667 0 6.667-10 0-10"/></svg></span>
         <div>
             <span class="inc-stat-label">All Income</span>
-            <strong class="is-sm"><?= currency($grand) ?></strong>
+            <strong class="is-sm"><?= income_money($grand) ?></strong>
             <small><?= $allCount ?> entries</small>
         </div>
     </article>
@@ -70,7 +70,7 @@ if (!$needsActivation) {
         <span class="inc-stat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span>
         <div>
             <span class="inc-stat-label">Wallet</span>
-            <strong class="is-sm"><?= currency((float) $user['wallet_balance']) ?></strong>
+            <strong class="is-sm"><?= income_money(solxai_installed() ? wallet_balance($pdo, $uid, SOLXAI_WALLET) : (float) $user['wallet_balance']) ?></strong>
         </div>
     </article>
 </div>
@@ -100,9 +100,9 @@ if (!$needsActivation) {
                 </span>
                 <span class="inc-type-kicker"><?= e($m['kicker']) ?></span>
                 <strong><?= e($m['label']) ?></strong>
-                <span class="inc-type-amt"><?= currency($totalType) ?></span>
+                <span class="inc-type-amt"><?= income_money($totalType) ?></span>
                 <span class="inc-type-meta">
-                    <span><em>Paid</em><?= currency($card['paid']) ?></span>
+                    <span><em>Paid</em><?= income_money($card['paid']) ?></span>
                     <span><em>Rows</em><?= (int) $card['count'] ?></span>
                 </span>
             </a>
@@ -164,7 +164,7 @@ if (!$needsActivation) {
                             <?= e($tMeta['short'] ?? ucfirst((string) $r['type'])) ?>
                         </a>
                     </td>
-                    <td><strong class="inc-amt"><?= currency((float) $r['amount']) ?></strong></td>
+                    <td><strong class="inc-amt"><?= income_money((float) $r['amount']) ?></strong></td>
                     <td>
                         <?php if (!empty($r['from_mid'])): ?>
                             <div class="inc-from">

@@ -110,7 +110,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             flash('success', 'Admin ' . $username . ' updated.');
         } else {
             if (!ops_can_create_sub_admin($pdo)) {
-                $errors[] = 'Sub-admin limit reached (max ' . ops_max_sub_admins() . '). Ask Super Admin to raise the limit in Ops Center.';
+                $errors[] = 'Sub-admin limit reached (max ' . ops_max_sub_admins() . '). Please contact support to raise the limit.';
             } else {
                 $pdo->prepare("INSERT INTO admins (username, email, password, full_name, role, role_id, status, created_by) VALUES (?, ?, ?, ?, 'sub', ?, ?, ?)")
                     ->execute([$username, $email, password_hash($password, PASSWORD_DEFAULT), $fullName, $roleId, $status, $meId]);

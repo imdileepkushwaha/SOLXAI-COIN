@@ -54,8 +54,11 @@ $pageTitle = 'Forgot password';
 $authBackHref = 'login.php';
 $authBackLabel = 'Back to sign in';
 $authEyebrow = 'Account recovery';
-$authHeading = 'Forgot password';
-$authLead = 'Enter your member ID, username, or email to continue.';
+$authHeading = $done ? 'Check your inbox' : 'Forgot password?';
+$authLead = $done
+    ? 'Follow the link in your email to set a new password.'
+    : 'Enter your member ID, username, or email and we will send you a reset link.';
+$authIcon = 'forgot';
 require __DIR__ . '/includes/auth_frame_start.php';
 ?>
                 <?php if ($error): ?>
@@ -87,7 +90,7 @@ require __DIR__ . '/includes/auth_frame_start.php';
                                 <span class="uauth-ico" aria-hidden="true">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                                 </span>
-                                <input type="text" id="login" name="login" value="<?= e($_POST['login'] ?? '') ?>" placeholder="Enter username, email, or member ID" required autofocus>
+                                <input type="text" id="login" name="login" value="<?= e($_POST['login'] ?? '') ?>" placeholder="Your account details" required autofocus>
                             </div>
                         </div>
                         <button type="submit" class="uauth-submit">

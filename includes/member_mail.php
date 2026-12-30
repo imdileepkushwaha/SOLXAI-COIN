@@ -20,7 +20,7 @@ function member_mail_base_url(): string
 function member_mail_login_url(): string
 {
     $base = member_mail_base_url();
-    return $base !== '' ? $base . '/user/login.php' : '';
+    return $base !== '' ? $base . clean_app_path('/user/login.php') : '';
 }
 
 /** @return array<string,mixed>|null */

@@ -160,7 +160,7 @@ require_once __DIR__ . '/../includes/header.php';
             </span>
             <div>
                 <span class="mw-stat-label"><?= e($emeta['label']) ?></span>
-                <strong><?= currency((float) ($sumByKey[$ek] ?? 0)) ?></strong>
+                <strong><?= wallet_money((string) $ek, (float) ($sumByKey[$ek] ?? 0)) ?></strong>
             </div>
         </article>
         <?php endforeach; ?>
@@ -232,7 +232,7 @@ require_once __DIR__ . '/../includes/header.php';
                     $balMap = wallet_get_balances($pdo, (int) $r['id']);
                     $totalBal = 0.0;
                     foreach (array_keys($enabledTypes) as $ek) {
-                        $totalBal += (float) ($balMap[$ek] ?? 0);
+                        $totalBal += wallet_base_value((string) $ek, (float) ($balMap[$ek] ?? 0));
                     }
                     $toneClass = [
                         'green' => 'is-income',
@@ -289,7 +289,7 @@ require_once __DIR__ . '/../includes/header.php';
                         ?>
                         <div class="mw-bal <?= e($toneClass[$tone] ?? 'is-slate') ?>">
                             <span title="<?= e($walletLabel) ?>"><?= e($walletLabel) ?></span>
-                            <strong><?= currency((float) ($balMap[$ek] ?? 0)) ?></strong>
+                            <strong><?= wallet_money((string) $ek, (float) ($balMap[$ek] ?? 0)) ?></strong>
                         </div>
                         <?php endforeach; ?>
                     </div>

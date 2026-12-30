@@ -15,7 +15,7 @@ $totalPages = $data['total_pages'];
 $page = $data['page'];
 $creditSum = $data['credit_sum'];
 $debitSum = $data['debit_sum'];
-$net = $creditSum - $debitSum;
+$net = (solxai_installed() ? solxai_to_usd((float) $creditSum) : $creditSum) - $debitSum;
 $showWithdrawUi = feature_module_allowed('withdrawals');
 
 $queryBase = http_build_query(array_filter([
@@ -38,7 +38,7 @@ $queryBase = http_build_query(array_filter([
         <span class="txn-stat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span>
         <div>
             <span class="txn-stat-label">Total Credit</span>
-            <strong class="is-sm"><?= currency($creditSum) ?></strong>
+            <strong class="is-sm"><?= income_money((float) $creditSum) ?></strong>
             <small>Income in</small>
         </div>
     </article>
@@ -134,7 +134,7 @@ $queryBase = http_build_query(array_filter([
                     </td>
                     <td>
                         <strong class="txn-amt <?= $isOut ? 'is-out' : 'is-in' ?>">
-                            <?= $isOut ? '−' : '+' ?><?= currency((float) $r['amount']) ?>
+                            <?= $isOut ? '−' : '+' ?><?= $r['source'] === 'commission' ? income_money((float) $r['amount']) : currency((float) $r['amount']) ?>
                         </strong>
                     </td>
                     <td><div class="txn-desc"><?= e($r['description'] ?: '—') ?></div></td>

@@ -9,7 +9,7 @@ $balances = wallet_get_balances($pdo, $uid);
 $types = wallet_user_types();
 $totalAll = 0.0;
 foreach (array_keys($types) as $wk) {
-    $totalAll += (float) ($balances[$wk] ?? 0);
+    $totalAll += wallet_base_value((string) $wk, (float) ($balances[$wk] ?? 0));
 }
 $recent = wallet_ledger_rows($pdo, $uid, null, 8);
 $transfers = wallet_transfer_rows($pdo, $uid, 5);
@@ -71,7 +71,7 @@ $toneGrad = ['green' => 'g-green', 'blue' => 'g-blue', 'purple' => 'g-purple'];
                 <span class="wal-card-kicker"><?= e($meta['short']) ?></span>
                 <span class="wal-card-ico" aria-hidden="true"><?= $cardIco[$key] ?? $cardIco['topup'] ?></span>
             </div>
-            <strong class="wal-card-bal"><?= currency($balances[$key] ?? 0) ?></strong>
+            <strong class="wal-card-bal"><?= wallet_money((string) $key, (float) ($balances[$key] ?? 0)) ?></strong>
             <p><?= e($meta['desc']) ?></p>
             <span class="wal-card-cta">Open <?= e($meta['short']) ?> →</span>
         </a>
@@ -113,9 +113,9 @@ $toneGrad = ['green' => 'g-green', 'blue' => 'g-blue', 'purple' => 'g-purple'];
                         <td><?= e(wallet_label($r['wallet_type'])) ?></td>
                         <td><?= e(wallet_ledger_particular($r)) ?></td>
                         <td class="<?= $r['direction'] === 'credit' ? 'is-in' : 'is-out' ?>">
-                            <?= $r['direction'] === 'credit' ? '+' : '-' ?><?= currency((float) $r['amount']) ?>
+                            <?= $r['direction'] === 'credit' ? '+' : '-' ?><?= wallet_money((string) $r['wallet_type'], (float) $r['amount']) ?>
                         </td>
-                        <td><?= currency((float) $r['balance_after']) ?></td>
+                        <td><?= wallet_money((string) $r['wallet_type'], (float) $r['balance_after']) ?></td>
                     </tr>
                 <?php endforeach; endif; ?>
                 </tbody>

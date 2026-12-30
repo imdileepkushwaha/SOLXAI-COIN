@@ -47,7 +47,7 @@ $flash = get_flash();
 <div class="stats-grid">
     <div class="stat-card accent"><div class="label">ROI Date</div><div class="value"><?= e($roiDate) ?></div></div>
     <div class="stat-card"><div class="label">Eligible Members</div><div class="value"><?= (int) ($preview['members'] ?? 0) ?></div></div>
-    <div class="stat-card"><div class="label">Estimated ROI</div><div class="value"><?= currency((float) ($preview['total'] ?? 0)) ?></div></div>
+    <div class="stat-card"><div class="label">Estimated ROI</div><div class="value"><?= income_money((float) ($preview['total'] ?? 0)) ?></div></div>
     <div class="stat-card"><div class="label">Last Paid</div><div class="value"><?= $last ? e((string) $last['roi_date']) : '—' ?></div></div>
 </div>
 
@@ -55,7 +55,9 @@ $flash = get_flash();
     <div class="panel-header">
         <div>
             <h2>Daily ROI Closing</h2>
-            <p class="members-sub">Pays plan daily ROI into Withdrawal Wallet. Starts the day after activation and stops after validity / capping.</p>
+            <p class="members-sub"><?= solxai_installed()
+                ? e('Pays mining income into SOLX Wallet on ' . solxai_payout_days_label() . ' for ' . solxai_mining_days() . ' days, up to the mining cap.')
+                : 'Pays plan daily ROI into Withdrawal Wallet. Starts the day after activation and stops after validity / capping.' ?></p>
         </div>
     </div>
     <div class="panel-body">
@@ -101,7 +103,7 @@ $flash = get_flash();
                     <td><?= e($row['package_name']) ?></td>
                     <td><?= currency((float) $row['package_amount']) ?></td>
                     <td><?= number_format((float) $row['rate_percent'], 2) ?>%</td>
-                    <td><strong><?= currency((float) $row['amount']) ?></strong></td>
+                    <td><strong><?= income_money((float) $row['amount']) ?></strong></td>
                 </tr>
             <?php endforeach; endif; ?>
             </tbody>

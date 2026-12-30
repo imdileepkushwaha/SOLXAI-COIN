@@ -27,7 +27,10 @@ if (!empty($_SESSION['user_id'])) {
 
 ensure_member_registration_columns($pdo);
 
-$company = setting('company_name', 'Yuvan Crypto Trading');
+$company = setting('company_name', 'SOLXAI Coin');
+if (stripos($company, 'yuvan') !== false) {
+    $company = 'SOLXAI Coin';
+}
 $logoUrl = company_logo_url();
 $favUrl = company_favicon_url();
 $errors = [];
@@ -255,7 +258,7 @@ $months = [
     <script>
     (function () {
         try {
-            var saved = localStorage.getItem('yuvan-public-theme');
+            var saved = localStorage.getItem('solxai-public-theme');
             if (saved === 'light') document.documentElement.classList.remove('theme-dark');
             else document.documentElement.classList.add('theme-dark');
         } catch (e) {}
@@ -263,57 +266,65 @@ $months = [
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/user.css?v=<?= (int) @filemtime(__DIR__ . '/assets/css/user.css') ?>">
-    <link rel="stylesheet" href="assets/css/auth.css?v=<?= (int) @filemtime(__DIR__ . '/assets/css/auth.css') ?>">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/auth-solxai.css?v=<?= (int) @filemtime(__DIR__ . '/assets/css/auth-solxai.css') ?>">
+    <link rel="stylesheet" href="assets/css/register-solxai.css?v=<?= (int) @filemtime(__DIR__ . '/assets/css/register-solxai.css') ?>">
     <link rel="stylesheet" href="../assets/css/process-loader.css?v=<?= (int) @filemtime(__DIR__ . '/../assets/css/process-loader.css') ?>">
 </head>
-<body class="ulog-body ureg-body">
-<div class="ulog">
-    <span class="ulog-orb ulog-orb-a" aria-hidden="true"></span>
-    <span class="ulog-orb ulog-orb-b" aria-hidden="true"></span>
-
-    <header class="ulog-top">
-        <a href="../index.php" class="ulog-brand-link" aria-label="<?= e($company) ?> home">
-            <?php if ($logoUrl): ?>
-            <img src="<?= e($logoUrl) ?>" alt="<?= e($company) ?>">
-            <?php else: ?>
-            <span class="ulog-brand-fallback"><?= e($company) ?></span>
-            <?php endif; ?>
-        </a>
-        <div class="ulog-top-actions">
-            <button type="button" class="ulog-theme" id="ulogThemeToggle" aria-label="Switch to light mode"></button>
-            <a href="login.php" class="ulog-home">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
-                <span>Sign in</span>
+<body class="uauth-body sreg-body" data-theme-key="solxai-public-theme">
+<div class="sreg">
+    <header class="sreg-top">
+        <div class="sreg-top-inner">
+            <a href="../index.php" class="uauth-logo" aria-label="<?= e($company) ?> home">
+                <?php if ($logoUrl): ?>
+                <span class="uauth-mark"><img src="<?= e($logoUrl) ?>" alt=""></span>
+                <?php endif; ?>
+                <span class="uauth-word"><b>SOLX</b><i>AI</i></span>
             </a>
+            <div class="sreg-top-actions">
+                <button type="button" class="uauth-theme" id="ulogThemeToggle" aria-label="Switch to light mode"></button>
+                <a href="login.php" class="sreg-signin">Sign in</a>
+            </div>
         </div>
     </header>
 
     <main class="ureg">
-        <div class="ureg-intro">
-            <p class="ulog-kicker"><span></span> New member</p>
-            <h1>Create your <em>member account</em></h1>
-            <p>Join <?= e($company) ?> and start from one secure member workspace.</p>
-        </div>
+        <aside class="sreg-side">
+            <div class="ureg-intro">
+                <?php if ($logoUrl): ?>
+                <div class="uauth-coin" aria-hidden="true">
+                    <span class="uauth-orbit"></span>
+                    <span class="uauth-mark uauth-mark-lg"><img src="<?= e($logoUrl) ?>" alt=""></span>
+                </div>
+                <?php endif; ?>
+                <p class="uauth-hero-kicker"><span></span> New member</p>
+                <h1>Create your <em>SOLXAI account</em></h1>
+                <p class="sreg-lead">Join <?= e($company) ?> and start mining, building your team and earning rewards.</p>
+            </div>
 
-        <nav class="ureg-steps" aria-label="Registration steps">
-            <div class="ureg-step is-on" data-step="1">
-                <span class="ureg-step-num">1</span>
-                <span class="ureg-step-label">Sponsor</span>
-            </div>
-            <span class="ureg-step-line" aria-hidden="true"></span>
-            <div class="ureg-step" data-step="2">
-                <span class="ureg-step-num">2</span>
-                <span class="ureg-step-label">Personal</span>
-            </div>
-            <span class="ureg-step-line" aria-hidden="true"></span>
-            <div class="ureg-step" data-step="3">
-                <span class="ureg-step-num">3</span>
-                <span class="ureg-step-label">Security</span>
-            </div>
-        </nav>
+            <nav class="ureg-steps" aria-label="Registration steps">
+                <a href="#uregSection1" class="ureg-step is-on" data-step="1">
+                    <span class="ureg-step-num">1</span>
+                    <span class="ureg-step-label">Sponsor<small>Your referrer</small></span>
+                </a>
+                <a href="#uregSection2" class="ureg-step" data-step="2">
+                    <span class="ureg-step-num">2</span>
+                    <span class="ureg-step-label">Personal<small>Your details</small></span>
+                </a>
+                <a href="#uregSection3" class="ureg-step" data-step="3">
+                    <span class="ureg-step-num">3</span>
+                    <span class="ureg-step-label">Security<small>Password &amp; agreement</small></span>
+                </a>
+            </nav>
 
+            <ul class="sreg-perks">
+                <li><b>$100</b> starting mining package</li>
+                <li><b>10%</b> direct referral reward</li>
+                <li><b>15</b> levels of referral income</li>
+            </ul>
+        </aside>
+
+        <div class="sreg-main">
         <?php if ($errors): ?>
             <div class="up-alert up-alert-err ureg-alert"><?= e(implode(' ', $errors)) ?></div>
         <?php endif; ?>
@@ -409,7 +420,7 @@ $months = [
                             </select>
                             <div class="ureg-input-ico grow">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                                <input type="text" id="full_name" name="full_name" value="<?= e($form['full_name']) ?>" placeholder="Enter full name" required>
+                                <input type="text" id="full_name" name="full_name" value="<?= e($form['full_name']) ?>" placeholder="Full name" required>
                             </div>
                         </div>
                     </div>
@@ -493,23 +504,28 @@ $months = [
                         <label for="password">Password</label>
                         <div class="ureg-input-ico has-eye">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
-                            <input type="password" id="password" name="password" placeholder="Create password" required>
+                            <input type="password" id="password" name="password" placeholder="At least 6 characters" autocomplete="new-password" required>
                             <button type="button" class="up-eye" data-password-toggle aria-label="Show password">
                                 <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                                 <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
                             </button>
+                        </div>
+                        <div class="uauth-strength" data-strength aria-live="polite">
+                            <span><i></i><i></i><i></i><i></i></span>
+                            <small>Strength</small>
                         </div>
                     </div>
                     <div class="ureg-field">
                         <label for="password_confirm">Confirm Password</label>
                         <div class="ureg-input-ico has-eye">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
-                            <input type="password" id="password_confirm" name="password_confirm" placeholder="Confirm password" required>
+                            <input type="password" id="password_confirm" name="password_confirm" placeholder="Confirm password" autocomplete="new-password" required>
                             <button type="button" class="up-eye" data-password-toggle aria-label="Show password">
                                 <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                                 <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
                             </button>
                         </div>
+                        <small class="uauth-match" data-match aria-live="polite"></small>
                     </div>
                 </div>
 
@@ -533,10 +549,13 @@ $months = [
             </section>
 
             <div class="ureg-actions">
-                <button type="submit" class="ureg-submit">Create Account</button>
+                <button type="submit" class="ureg-submit">Create Account
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+                </button>
                 <p class="ureg-foot">Already have an account? <a href="login.php">Sign In</a></p>
             </div>
         </form>
+        </div>
     </main>
 </div>
 
@@ -581,10 +600,18 @@ $months = [
     const sponsorName = document.getElementById('sponsor_name');
     let timer = null;
 
+    const sponsorBox = sponsorName.closest('.ureg-input-ico');
+    function setSponsorState(state) {
+        sponsorBox.classList.toggle('is-ok', state === 'ok');
+        sponsorBox.classList.toggle('is-bad', state === 'bad');
+    }
+
     function lookupSponsor() {
         const id = (sponsorId.value || '').trim();
         if (id.length < 2) {
             sponsorName.value = '';
+            sponsorName.placeholder = 'Auto-filled sponsor name';
+            setSponsorState('');
             return;
         }
         fetch('ajax-sponsor.php?id=' + encodeURIComponent(id))
@@ -593,8 +620,9 @@ $months = [
                 sponsorName.value = data.ok ? (data.full_name || '') : '';
                 if (!data.ok) sponsorName.placeholder = data.error || 'Sponsor not found';
                 else sponsorName.placeholder = 'Auto-filled sponsor name';
+                setSponsorState(data.ok ? 'ok' : 'bad');
             })
-            .catch(() => { sponsorName.value = ''; });
+            .catch(() => { sponsorName.value = ''; setSponsorState(''); });
     }
 
     if (sponsorId) {
@@ -669,19 +697,30 @@ $months = [
         sel.addEventListener('change', () => syncSelectVisual(sel));
     });
 
-    /* Highlight step on scroll */
+    /* Highlight the active step and mark completed ones */
+    const form = document.getElementById('uregForm');
     const steps = document.querySelectorAll('.ureg-step');
-    const sections = document.querySelectorAll('[data-ureg-section]');
-    if ('IntersectionObserver' in window && sections.length) {
-        const io = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (!entry.isIntersecting) return;
-                const n = entry.target.getAttribute('data-ureg-section');
-                steps.forEach((s) => s.classList.toggle('is-on', s.getAttribute('data-step') === n));
-            });
-        }, { rootMargin: '-30% 0px -50% 0px', threshold: 0.1 });
-        sections.forEach((s) => io.observe(s));
+    const sections = [...document.querySelectorAll('[data-ureg-section]')];
+
+    function setActiveStep(n) {
+        steps.forEach((s) => s.classList.toggle('is-on', s.getAttribute('data-step') === String(n)));
     }
+    function syncDone() {
+        sections.forEach((section) => {
+            const fields = [...section.querySelectorAll('[required], input[name="agree"]')];
+            const done = fields.every((f) => (f.type === 'checkbox' ? f.checked : f.value.trim() !== ''));
+            const step = document.querySelector('.ureg-step[data-step="' + section.dataset.uregSection + '"]');
+            if (step) step.classList.toggle('is-done', done);
+        });
+    }
+    sections.forEach((section) => {
+        section.addEventListener('focusin', () => setActiveStep(section.dataset.uregSection));
+    });
+    steps.forEach((s) => s.addEventListener('click', () => setActiveStep(s.getAttribute('data-step'))));
+    form.addEventListener('input', syncDone);
+    form.addEventListener('change', syncDone);
+    if (acceptBtn) acceptBtn.addEventListener('click', syncDone);
+    syncDone();
 })();
 </script>
 </body>

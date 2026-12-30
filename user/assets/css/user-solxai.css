@@ -1,0 +1,571 @@
+/* SOLXAI user panel theme: navy + gold, matching the Add Money page. */
+html:root {
+    --sx-gold: linear-gradient(135deg, #ffe08a 0%, #f2bf3c 45%, #c98a12 100%);
+    --sx-on-gold: #1f1603;
+    --sx-gold-fg: #a8740a;
+    --sx-gold-soft: rgba(242, 191, 60, 0.14);
+    --sx-gold-line: rgba(214, 160, 30, 0.45);
+    --sx-blue: linear-gradient(135deg, #33d1ff 0%, #2f9bff 55%, #1d6fe0 100%);
+    --sx-blue-fg: #1d6fe0;
+    --sx-blue-soft: rgba(47, 155, 255, 0.12);
+    --sx-navy:
+        radial-gradient(circle at 92% 0%, rgba(47, 155, 255, 0.28), transparent 45%),
+        radial-gradient(circle at 0% 100%, rgba(242, 191, 60, 0.22), transparent 45%),
+        linear-gradient(135deg, #0b1120 0%, #111c33 100%);
+    --sx-bar:
+        radial-gradient(ellipse 60% 160% at 100% 0%, rgba(47, 155, 255, 0.26), transparent 60%),
+        radial-gradient(ellipse 50% 160% at 0% 100%, rgba(242, 191, 60, 0.16), transparent 60%),
+        linear-gradient(120deg, #0b1120 0%, #14213b 100%);
+    --sx-soft: #f8fafc;
+
+    --up-bg: #f2f4f8;
+    --up-ink: #0f172a;
+    --up-muted: #64748b;
+    --up-border: #e3e8f0;
+    --up-accent: #a8740a;
+    --up-accent-deep: #8a5e06;
+    --up-accent-soft: rgba(242, 191, 60, 0.16);
+    --up-gold: #f2bf3c;
+    --up-gold-soft: rgba(242, 191, 60, 0.13);
+    --up-gold-soft-2: rgba(242, 191, 60, 0.24);
+    --up-radius: 18px;
+    --up-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+html:root[data-theme="dark"] {
+    --sx-gold-fg: #f2bf3c;
+    --sx-gold-soft: rgba(242, 191, 60, 0.12);
+    --sx-gold-line: rgba(242, 191, 60, 0.4);
+    --sx-blue-fg: #6cc0ff;
+    --sx-blue-soft: rgba(47, 155, 255, 0.16);
+    --sx-soft: #0f172a;
+    --up-bg: #0b1220;
+    --up-ink: #e5e7eb;
+    --up-muted: #94a3b8;
+    --up-border: #243044;
+    --up-accent: #f2bf3c;
+    --up-accent-deep: #f6cd62;
+    --up-accent-soft: rgba(242, 191, 60, 0.14);
+    --up-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+}
+
+/* ---------- Shell ---------- */
+html:root:root body.up-body .up-sidebar { background: linear-gradient(180deg, #0b1120 0%, #0f1a30 100%); border-right-color: rgba(242, 191, 60, 0.14); }
+html:root:root body.up-body .up-brand-ico { background: var(--sx-gold); color: var(--sx-on-gold); }
+html:root:root body.up-body .up-nav-ico { background: rgba(255, 255, 255, 0.05); border-color: rgba(242, 191, 60, 0.22); }
+html:root:root body.up-body .up-nav-item.is-active { background: var(--up-gold-soft); box-shadow: inset 0 0 0 1px rgba(242, 191, 60, 0.22); }
+html:root:root body.up-body .up-nav-item.is-active .up-nav-ico { background: var(--sx-gold); border-color: transparent; color: var(--sx-on-gold); }
+html:root:root body.up-body .up-nav-sublink.is-active { background: rgba(242, 191, 60, 0.1); color: #ffe08a; }
+html:root:root body.up-body .up-avatar:not(.has-photo), html:root:root body.up-body .up-footer-logo { background: var(--sx-gold); color: var(--sx-on-gold); box-shadow: none; }
+html:root:root body.up-body .up-user-chip:hover, html:root:root body.up-body .up-user-dd.open .up-user-chip { background: var(--sx-gold-soft) !important; border-color: var(--sx-gold-line) !important; box-shadow: none; }
+html:root:root body.up-body .up-icon-btn:hover, html:root:root body.up-body .up-menu-btn:hover { border-color: var(--sx-gold-line) !important; color: var(--sx-gold-fg) !important; }
+html:root:root body.up-body .up-search:focus-within { border-color: #e0ad2c !important; }
+html:root:root body.up-body .up-search-drop a:hover, html:root:root body.up-body .up-search-drop a.is-on { background: var(--sx-gold-soft) !important; color: var(--sx-gold-fg) !important; }
+html:root:root body.up-body .up-notify-foot { color: var(--sx-gold-fg) !important; }
+html:not([data-theme="dark"]) body.up-body .up-footer-inner { background: radial-gradient(ellipse 50% 120% at 0% 50%, rgba(242, 191, 60, 0.1), transparent 55%), #fff; }
+html:root:root body.up-body .up-bn-item.active { color: var(--sx-gold-fg) !important; }
+html:root:root body.up-body .up-bn-item.active .up-bn-ico { background: var(--sx-gold-soft); }
+html:root:root body.up-body .up-bn-ico [stroke]:not([stroke="none"]) { stroke: currentColor; }
+html:root:root body.up-body .up-bn-ico [fill]:not([fill="none"]) { fill: currentColor; }
+html:root:root[data-theme="dark"] body.up-body .up-ref-badge,
+html:root:root[data-theme="dark"] body.up-body .wd-timeline strong { color: var(--up-ink) !important; }
+html:root:root[data-theme="dark"] body.up-body .up-ref-count { background: var(--sx-gold-soft) !important; color: var(--sx-gold-fg) !important; }
+html[data-theme="dark"] .up-content a:not(.up-btn):not(.btn) { color: #f6cd62; }
+html:root:root body.up-body .up-content input[type="checkbox"], html:root:root body.up-body .up-content input[type="radio"] { accent-color: #d9a21f; }
+
+/* ---------- Page header ---------- */
+html:root:root body.up-body .up-page-head {
+    position: relative;
+    padding: 1.5rem 1.7rem;
+    margin-bottom: 1rem;
+    border-radius: 20px;
+    border: 1px solid rgba(242, 191, 60, 0.22) !important;
+    background: var(--sx-navy) !important;
+    color: #fff !important;
+    box-shadow: 0 14px 34px rgba(11, 17, 32, 0.22) !important;
+}
+html:root:root body.up-body .up-page-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0 0 0.65rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 99px;
+    background: rgba(242, 191, 60, 0.12);
+    border: 1px solid rgba(242, 191, 60, 0.3);
+    color: #f6cd62 !important;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+}
+html:root:root body.up-body .up-page-kicker::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #f2bf3c; }
+html:root:root body.up-body .up-page-head h1 { font-size: 1.6rem; line-height: 1.15; letter-spacing: -0.02em; color: #fff !important; }
+html:root:root body.up-body .up-page-head p { margin-top: 0.4rem; font-size: 0.86rem; line-height: 1.55; color: #b6c2d6 !important; }
+html:root:root body.up-body .up-page-head .team-max-label { color: #cbd5e1 !important; }
+html:root:root body.up-body .up-page-head .up-btn-outline,
+html:root:root body.up-body .up-page-head .team-btn-ghost {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    color: #fff !important;
+}
+html:root:root body.up-body .up-page-head .up-btn-outline:hover,
+html:root:root body.up-body .up-page-head .team-btn-ghost:hover { border-color: #f2bf3c !important; color: #f6cd62 !important; }
+
+/* ---------- Buttons ---------- */
+html:root:root body.up-body .up-btn-primary,
+html:root:root body.up-body .pp-btn-teal,
+html:root:root body.up-body .tkf-submit,
+html:root:root body.up-body .tkv-send,
+html:root:root body.up-body .actx-submit,
+html:root:root body.up-body .actx-upbox-cta,
+html:root:root body.up-body .ck-cta,
+html:root:root body.up-body .ck-cta-sm,
+html:root:root body.up-body .wal-banner .up-btn:not(.up-btn-outline) {
+    background: var(--sx-gold) !important;
+    border-color: transparent !important;
+    color: var(--sx-on-gold) !important;
+    box-shadow: 0 8px 20px rgba(201, 138, 18, 0.22) !important;
+}
+html:root:root body.up-body .up-btn-primary:hover,
+html:root:root body.up-body .pp-btn-teal:hover,
+html:root:root body.up-body .tkf-submit:hover,
+html:root:root body.up-body .tkv-send:hover,
+html:root:root body.up-body .actx-submit:hover,
+html:root:root body.up-body .actx-upbox-cta:hover { filter: brightness(1.05); color: var(--sx-on-gold) !important; }
+html:root:root body.up-body .up-btn-outline:not(.team-btn-ghost):not(.up-activate-ghost),
+html:root:root body.up-body .pp-btn-outline,
+html:root:root body.up-body .tkf-cancel,
+html:root:root body.up-body .tkv-btn,
+html:root:root body.up-body .tk-view-btn,
+html:root:root body.up-body .ck-back {
+    background: var(--up-surface) !important;
+    border: 1px solid var(--up-border) !important;
+    color: var(--up-ink) !important;
+    box-shadow: none !important;
+}
+html:root:root body.up-body .up-btn-outline:not(.team-btn-ghost):not(.up-activate-ghost):hover,
+html:root:root body.up-body .pp-btn-outline:hover,
+html:root:root body.up-body .tkf-cancel:hover,
+html:root:root body.up-body .tkv-btn:hover,
+html:root:root body.up-body .tk-view-btn:hover,
+html:root:root body.up-body .ck-back:hover { border-color: #e0ad2c !important; color: var(--sx-gold-fg) !important; }
+html:root:root body.up-body .up-btn-soft { background: var(--sx-gold-soft) !important; border-color: var(--sx-gold-line) !important; color: var(--sx-gold-fg) !important; }
+html:root:root body.up-body .up-page-head .up-btn-outline:not(.team-btn-ghost),
+html:root:root body.up-body .wal-banner .up-btn-outline:not(.team-btn-ghost),
+html:root:root body.up-body .team-banner .up-btn-outline:not(.team-btn-ghost),
+html:root:root body.up-body .inc-banner .up-btn-outline:not(.team-btn-ghost),
+html:root:root body.up-body .wd-banner .up-btn-outline:not(.team-btn-ghost),
+html:root:root body.up-body .txn-banner .up-btn-outline:not(.team-btn-ghost),
+html:root:root body.up-body .tpin-banner:not(.is-muted) .up-btn-outline:not(.team-btn-ghost),
+html:root:root body.up-body .up-panel-head .up-btn-outline:not(.team-btn-ghost),
+html:root:root body.up-body .pp-panel-banner .up-btn-outline:not(.team-btn-ghost),
+html:root:root body.up-body .pp-panel-banner .pp-btn-outline {
+    background: rgba(255, 255, 255, 0.07) !important;
+    border-color: rgba(255, 255, 255, 0.2) !important;
+    color: #fff !important;
+}
+html:root:root body.up-body .up-page-head .up-btn-outline:not(.team-btn-ghost):hover,
+html:root:root body.up-body .wal-banner .up-btn-outline:not(.team-btn-ghost):hover,
+html:root:root body.up-body .team-banner .up-btn-outline:not(.team-btn-ghost):hover,
+html:root:root body.up-body .inc-banner .up-btn-outline:not(.team-btn-ghost):hover,
+html:root:root body.up-body .wd-banner .up-btn-outline:not(.team-btn-ghost):hover,
+html:root:root body.up-body .txn-banner .up-btn-outline:not(.team-btn-ghost):hover,
+html:root:root body.up-body .tpin-banner:not(.is-muted) .up-btn-outline:not(.team-btn-ghost):hover,
+html:root:root body.up-body .up-panel-head .up-btn-outline:not(.team-btn-ghost):hover,
+html:root:root body.up-body .pp-panel-banner .up-btn-outline:not(.team-btn-ghost):hover,
+html:root:root body.up-body .pp-panel-banner .pp-btn-outline:hover { border-color: #f2bf3c !important; color: #f6cd62 !important; }
+
+/* ---------- Cards ---------- */
+html:root:root body.up-body .up-card,
+html:root:root body.up-body .wal-panel,
+html:root:root body.up-body .team-card,
+html:root:root body.up-body .inc-card,
+html:root:root body.up-body .wd-card,
+html:root:root body.up-body .wd-guide,
+html:root:root body.up-body .txn-card,
+html:root:root body.up-body .tpin-card,
+html:root:root body.up-body .pp-card,
+html:root:root body.up-body .ep-profile-card,
+html:root:root body.up-body .ep-form-card,
+html:root:root body.up-body .cpw-tips-card,
+html:root:root body.up-body .cpw-form-card,
+html:root:root body.up-body .ph-preview-card,
+html:root:root body.up-body .ph-form-card,
+html:root:root body.up-body .kyc-side-card,
+html:root:root body.up-body .kyc-form-card,
+html:root:root body.up-body .awd-card,
+html:root:root body.up-body .shop-card,
+html:root:root body.up-body .ck-panel,
+html:root:root body.up-body .tkv-head,
+html:root:root body.up-body .tkv-chat,
+html:root:root body.up-body .tkv-side,
+html:root:root body.up-body .ad-preview-card,
+html:root:root body.up-body .mtx-card,
+html:root:root body.up-body .actx-pay-panel,
+html:root:root body.up-body .actx-hero-user {
+    background: var(--up-surface) !important;
+    border: 1px solid var(--up-border) !important;
+    border-radius: 18px;
+    box-shadow: var(--up-shadow) !important;
+}
+html:root:root body.up-body .awd-card.is-won { border-color: rgba(22, 163, 74, 0.45) !important; }
+
+/* ---------- Section banners ---------- */
+html:root:root body.up-body .up-panel-head,
+html:root:root body.up-body .wal-banner,
+html:root:root body.up-body .team-banner,
+html:root:root body.up-body .inc-banner,
+html:root:root body.up-body .wd-banner,
+html:root:root body.up-body .wd-guide-head,
+html:root:root body.up-body .txn-banner,
+html:root:root body.up-body .tpin-banner:not(.is-muted),
+html:root:root body.up-body .pp-panel-banner,
+html:root:root body.up-body .pp-profile-banner,
+html:root:root body.up-body .pp-contact-banner,
+html:root:root body.up-body .pp-txn-banner,
+html:root:root body.up-body .ep-side-banner,
+html:root:root body.up-body .ep-form-head,
+html:root:root body.up-body .cpw-side-banner,
+html:root:root body.up-body .cpw-form-head,
+html:root:root body.up-body .ph-side-banner,
+html:root:root body.up-body .ph-form-head,
+html:root:root body.up-body .kyc-side-head,
+html:root:root body.up-body .kyc-form-head,
+html:root:root body.up-body .actx-pay-head,
+html:root:root body.up-body .tkv-side-head,
+html:root:root body.up-body .wal-dialog-hero,
+html:root:root body.up-body .wal-bank-head,
+html:root:root body.up-body .ck-modal-hero {
+    background: var(--sx-bar) !important;
+    color: #fff !important;
+    border-bottom: 1px solid rgba(242, 191, 60, 0.25);
+}
+html:root:root body.up-body .up-panel-head :is(h2, h3), html:root:root body.up-body .wal-banner :is(h2, h3), html:root:root body.up-body .team-banner :is(h2, h3), html:root:root body.up-body .inc-banner :is(h2, h3),
+html:root:root body.up-body .wd-banner :is(h2, h3), html:root:root body.up-body .wd-guide-head :is(h2, h3), html:root:root body.up-body .txn-banner :is(h2, h3), html:root:root body.up-body .tpin-banner:not(.is-muted) :is(h2, h3),
+html:root:root body.up-body .pp-panel-banner :is(h2, h3), html:root:root body.up-body .pp-profile-banner :is(h2, h3), html:root:root body.up-body .pp-contact-banner :is(h2, h3), html:root:root body.up-body .pp-txn-banner :is(h2, h3),
+html:root:root body.up-body .ep-side-banner :is(h2, h3), html:root:root body.up-body .ep-form-head :is(h2, h3), html:root:root body.up-body .cpw-side-banner :is(h2, h3), html:root:root body.up-body .cpw-form-head :is(h2, h3), html:root:root body.up-body .ph-side-banner :is(h2, h3),
+html:root:root body.up-body .ph-form-head :is(h2, h3), html:root:root body.up-body .kyc-side-head :is(h2, h3), html:root:root body.up-body .kyc-form-head :is(h2, h3), html:root:root body.up-body .actx-pay-head :is(h2, h3),
+html:root:root body.up-body .tkv-side-head :is(h2, h3), html:root:root body.up-body .wal-dialog-hero h2, html:root:root body.up-body .ck-modal-hero :is(h2, h3) { color: #fff !important; }
+html:root:root body.up-body .up-panel-head p, html:root:root body.up-body .wal-banner p, html:root:root body.up-body .team-banner p, html:root:root body.up-body .inc-banner p, html:root:root body.up-body .wd-banner p, html:root:root body.up-body .wd-guide-head p, html:root:root body.up-body .txn-banner p,
+html:root:root body.up-body .tpin-banner:not(.is-muted) p, html:root:root body.up-body .pp-panel-banner p, html:root:root body.up-body .pp-profile-banner p, html:root:root body.up-body .pp-contact-banner p, html:root:root body.up-body .pp-txn-banner p,
+html:root:root body.up-body .ep-side-banner p, html:root:root body.up-body .cpw-side-banner p, html:root:root body.up-body .cpw-form-head p, html:root:root body.up-body .ph-side-banner p, html:root:root body.up-body .kyc-side-head p, html:root:root body.up-body .kyc-form-head p, html:root:root body.up-body .actx-pay-head p,
+html:root:root body.up-body .tkv-side-head p { color: #b6c2d6 !important; }
+html:root:root body.up-body .up-panel-kicker, html:root:root body.up-body .wal-kicker, html:root:root body.up-body .team-banner-kicker, html:root:root body.up-body .inc-kicker, html:root:root body.up-body .wd-kicker, html:root:root body.up-body .wd-guide-kicker, html:root:root body.up-body .txn-kicker,
+html:root:root body.up-body .tpin-banner:not(.is-muted) .tpin-kicker, html:root:root body.up-body .pp-panel-kicker, html:root:root body.up-body .pp-profile-kicker, html:root:root body.up-body .pp-contact-kicker, html:root:root body.up-body .pp-txn-kicker,
+html:root:root body.up-body .ep-side-kicker, html:root:root body.up-body .cpw-side-banner .cpw-kicker, html:root:root body.up-body .ph-kicker, html:root:root body.up-body .kyc-side-kicker, html:root:root body.up-body .actx-pay-kicker, html:root:root body.up-body .tkv-side-kicker,
+html:root:root body.up-body .up-activate-kicker, html:root:root body.up-body .actx-kicker { color: #f6cd62 !important; opacity: 1; }
+html:root:root body.up-body .up-panel-head-ico,
+html:root:root body.up-body .wal-banner-ico,
+html:root:root body.up-body .team-banner-ico,
+html:root:root body.up-body .inc-banner-ico,
+html:root:root body.up-body .wd-banner-ico,
+html:root:root body.up-body .wd-guide-ico,
+html:root:root body.up-body .tpin-banner:not(.is-muted) .tpin-banner-ico,
+html:root:root body.up-body .pp-panel-ico,
+html:root:root body.up-body .pp-txn-banner-ico,
+html:root:root body.up-body .cpw-shield,
+html:root:root body.up-body .kyc-side-ico,
+html:root:root body.up-body .actx-pay-head-ico,
+html:root:root body.up-body .tkv-side-ico,
+html:root:root body.up-body .up-activate-ico {
+    background: var(--sx-gold) !important;
+    border-color: transparent !important;
+    color: var(--sx-on-gold) !important;
+}
+html:root:root body.up-body .pp-profile-banner-orb, html:root:root body.up-body .ep-side-orb, html:root:root body.up-body .cpw-orb, html:root:root body.up-body .ph-orb { background: rgba(242, 191, 60, 0.08); }
+html:root:root body.up-body .pp-profile-id-tag, html:root:root body.up-body .actx-pay-chip, html:root:root body.up-body .up-news-count, html:root:root body.up-body .team-level.big, html:root:root body.up-body .pp-panel-banner .pp-chip.up {
+    background: rgba(242, 191, 60, 0.12) !important;
+    border-color: rgba(242, 191, 60, 0.3) !important;
+    color: #ffe08a !important;
+}
+html:root:root body.up-body .up-activate-banner, html:root:root body.up-body .actx-hero-copy {
+    background: var(--sx-navy) !important;
+    border: 1px solid rgba(242, 191, 60, 0.22) !important;
+    color: #fff !important;
+    box-shadow: 0 14px 34px rgba(11, 17, 32, 0.22) !important;
+}
+html:root:root body.up-body .up-activate-banner :is(h2, h3), html:root:root body.up-body .actx-hero-copy h2 { color: #fff !important; }
+html:root:root body.up-body .up-activate-banner p, html:root:root body.up-body .actx-hero-copy > p { color: #b6c2d6 !important; }
+html:root:root body.up-body .actx-steps li.is-on { background: var(--sx-gold) !important; border-color: transparent !important; color: var(--sx-on-gold) !important; }
+html:root:root body.up-body .actx-steps li.is-on span { background: rgba(31, 22, 3, 0.14) !important; color: var(--sx-on-gold) !important; }
+html:root:root body.up-body .actx-mode-tab:has(input:checked) strong { color: var(--sx-gold-fg) !important; }
+html:root:root[data-theme="dark"] body.up-body .actx-user-stat strong:not(.actx-pill) { color: var(--up-ink) !important; }
+
+/* ---------- Stat cards ---------- */
+html:root:root body.up-body .up-stat, html:root:root body.up-body .wal-stat, html:root:root body.up-body .team-stat, html:root:root body.up-body .inc-stat, html:root:root body.up-body .wd-stat, html:root:root body.up-body .txn-stat, html:root:root body.up-body .tpin-stat, html:root:root body.up-body .shop-stat, html:root:root body.up-body .tk-stat {
+    --sx-tone: var(--sx-gold);
+    --sx-tone-on: var(--sx-on-gold);
+    --sx-tone-solid: #f2bf3c;
+    background: var(--up-surface) !important;
+    border: 1px solid var(--up-border) !important;
+    border-radius: 16px;
+    box-shadow: var(--up-shadow) !important;
+}
+html:root:root body.up-body :is(.up-stat, .wal-stat, .team-stat, .inc-stat, .wd-stat, .txn-stat, .tpin-stat, .shop-stat):is(.g-blue, .g-purple, .g-teal, .g-slate, .g-navy) {
+    --sx-tone: var(--sx-blue);
+    --sx-tone-on: #fff;
+    --sx-tone-solid: #2f9bff;
+}
+html:root:root body.up-body :is(.up-stat, .wal-stat, .team-stat, .inc-stat, .wd-stat, .txn-stat, .tpin-stat, .shop-stat):is(.g-green, .g-mint) {
+    --sx-tone: linear-gradient(135deg, #34d399, #059669);
+    --sx-tone-on: #fff;
+    --sx-tone-solid: #10b981;
+}
+html:root:root body.up-body .up-stat-ico, html:root:root body.up-body .wal-stat-ico, html:root:root body.up-body .team-stat-ico, html:root:root body.up-body .inc-stat-ico, html:root:root body.up-body .wd-stat-ico, html:root:root body.up-body .txn-stat-ico, html:root:root body.up-body .tpin-stat-ico, html:root:root body.up-body .shop-stat-ico {
+    background: var(--sx-tone) !important;
+    color: var(--sx-tone-on) !important;
+    box-shadow: none !important;
+}
+html:root:root body.up-body .up-stat::before, html:root:root body.up-body .wal-stat::after, html:root:root body.up-body .team-stat::after, html:root:root body.up-body .inc-stat::after, html:root:root body.up-body .wd-stat::after, html:root:root body.up-body .txn-stat::after, html:root:root body.up-body .tpin-stat::after {
+    background: var(--sx-tone-solid) !important;
+}
+html:root:root body.up-body .up-stat .up-stat-bg { color: var(--sx-tone-solid) !important; }
+html:root:root body.up-body .up-stat-label, html:root:root body.up-body .wal-stat-label, html:root:root body.up-body .team-stat-label, html:root:root body.up-body .inc-stat-label, html:root:root body.up-body .wd-stat-label, html:root:root body.up-body .txn-stat-label, html:root:root body.up-body .tpin-stat-label, html:root:root body.up-body .shop-stat-label { color: var(--up-muted) !important; }
+html:root:root body.up-body .up-stat-value, html:root:root body.up-body .up-stat-copy strong, html:root:root body.up-body .wal-stat-copy strong, html:root:root body.up-body .team-stat strong, html:root:root body.up-body .inc-stat strong, html:root:root body.up-body .wd-stat strong, html:root:root body.up-body .txn-stat strong, html:root:root body.up-body .tpin-stat strong, html:root:root body.up-body .shop-stat strong { color: var(--up-ink) !important; }
+html:root:root body.up-body .up-stat-foot { color: var(--up-muted) !important; border-top-color: var(--up-border); }
+html:root:root body.up-body .up-stat-foot a { background: var(--sx-gold-soft) !important; color: var(--sx-gold-fg) !important; }
+html:root:root body.up-body .up-stat-foot a:hover { background: var(--sx-gold) !important; color: var(--sx-on-gold) !important; }
+html:root:root body.up-body .up-stat .up-stat-foot span { background: var(--sx-gold-soft) !important; color: var(--sx-gold-fg) !important; }
+html:root:root body.up-body .up-stat:is(.g-blue, .g-purple) .up-stat-foot span { background: var(--sx-blue-soft) !important; color: var(--sx-blue-fg) !important; }
+html:root:root body.up-body .up-stat.g-green .up-stat-foot span { background: rgba(16, 185, 129, 0.12) !important; color: #059669 !important; }
+html:root:root body.up-body .tk-stat.is-active { border-color: #e0ad2c !important; box-shadow: 0 0 0 3px var(--sx-gold-soft) !important; background: var(--sx-gold-soft) !important; }
+
+/* ---------- Forms ---------- */
+html:root:root body.up-body .up-field > label:first-child, html:root:root body.up-body .tkf-label { color: var(--up-ink) !important; font-weight: 700; }
+html:root:root body.up-body .tkf-label b { color: var(--sx-gold-fg) !important; }
+html:root:root body.up-body .up-field :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]), select, textarea),
+html:root:root body.up-body .tkf :is(select, input[type="text"], textarea),
+html:root:root body.up-body .tkv-reply textarea,
+html:root:root body.up-body .form-group :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea),
+html:root:root body.up-body .team-search:not(.on-dark) :is(input, select) {
+    background-color: var(--sx-soft) !important;
+    border: 1.5px solid var(--up-border) !important;
+    border-radius: 12px;
+    color: var(--up-ink) !important;
+}
+html:root:root body.up-body .up-field :is(input, select, textarea):focus,
+html:root:root body.up-body .tkf :is(select, input[type="text"], textarea):focus,
+html:root:root body.up-body .tkv-reply textarea:focus,
+html:root:root body.up-body .form-group :is(input, select, textarea):focus,
+html:root:root body.up-body .team-search :is(input, select):focus,
+html:root:root body.up-body .up-ref-field input:focus,
+html:root:root body.up-body .pp-ref-block .pp-ref-line input:focus,
+html:root:root body.up-body .shop-search input:focus,
+html:root:root body.up-body .shop-search-field input:focus,
+html:root:root body.up-body .ck-pay-note textarea:focus,
+html:root:root body.up-body .wd-amount:focus-within,
+html:root:root body.up-body .wd-textarea-wrap:focus-within {
+    border-color: #e0ad2c !important;
+    box-shadow: 0 0 0 3px var(--sx-gold-soft) !important;
+}
+html:root:root body.up-body .up-field.has-error input { border-color: #dc2626 !important; }
+html:root:root body.up-body .wd-amount input, html:root:root body.up-body .wd-amount input:focus { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+html:root:root body.up-body .wd-address textarea { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+html:root:root body.up-body .ep-input-wrap:focus-within .ep-input-ico, html:root:root body.up-body .cpw-input-wrap:focus-within .cpw-input-ico { color: var(--sx-gold-fg); }
+html:root:root body.up-body .inc-filters select, html:root:root body.up-body .wd-filters select, html:root:root body.up-body .txn-filters select,
+html:root:root body.up-body .team-search.on-dark :is(input, select) {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    color: #fff !important;
+}
+html:root:root body.up-body .inc-filters option, html:root:root body.up-body .wd-filters option, html:root:root body.up-body .txn-filters option, html:root:root body.up-body .team-search.on-dark option { color: #0f172a; background: #fff; }
+
+/* ---------- Tables ---------- */
+html:not([data-theme="dark"]) body.up-body :is(.wal-table, .inc-table, .wd-table, .txn-table, .tpin-table, .shop-table) th {
+    background: var(--sx-soft);
+    color: var(--up-muted);
+    border-bottom: 1px solid var(--up-border);
+}
+html:not([data-theme="dark"]) body.up-body :is(.wal-table, .inc-table, .wd-table, .txn-table, .tpin-table, .shop-table) tbody tr:hover td { background: rgba(242, 191, 60, 0.06); }
+html:root:root body.up-body .inc-amt, html:root:root body.up-body .wd-amt { color: var(--sx-gold-fg) !important; }
+
+/* ---------- Tabs, pagination, chips ---------- */
+html:root:root body.up-body .inc-tab { background: var(--up-surface) !important; border: 1px solid var(--up-border); color: var(--up-ink) !important; }
+html:root:root body.up-body .inc-tab:hover { border-color: #e0ad2c; color: var(--sx-gold-fg) !important; }
+html:root:root body.up-body .inc-tab.is-on, html:root:root body.up-body .team-leg-tabs a.is-on, html:root:root body.up-body .wd-pagination a.is-on, html:root:root body.up-body .inc-pagination a.is-on, html:root:root body.up-body .txn-pagination a.is-on,
+html:root:root body.up-body .wal-pager a.is-on, html:root:root body.up-body .list-pager .current, html:root:root body.up-body .tkf-type.is-on {
+    background: var(--sx-gold) !important;
+    border-color: transparent !important;
+    color: var(--sx-on-gold) !important;
+    box-shadow: none !important;
+}
+html:root:root body.up-body .tkf-type:focus-within { outline-color: var(--sx-gold-line); }
+html:root:root body.up-body .team-chip:not(.soft):not(.leg-l):not(.leg-r), html:root:root body.up-body .team-level:not(.big), html:root:root body.up-body .pp-contact-tag, html:root:root body.up-body .pp-txn-type:not(.withdraw),
+html:root:root body.up-body .up-snap-item .badge.is-date, html:root:root body.up-body .awd-status.is-open {
+    background: var(--sx-gold-soft) !important;
+    color: var(--sx-gold-fg) !important;
+}
+html:root:root body.up-body .ut-level, html:root:root body.up-body .wal-card-cta, html:root:root body.up-body .wal-panel-head a, html:root:root body.up-body .inc-type-link, html:root:root body.up-body .up-support-tips a, html:root:root body.up-body .awd-kicker { color: var(--sx-gold-fg) !important; }
+html:root:root body.up-body .wal-radio:has(input:checked), html:root:root body.up-body .wd-method.is-on, html:root:root body.up-body .wd-method:has(input:checked), html:root:root body.up-body .mg-tab.is-active,
+html:root:root body.up-body .kyc-otp-tab.is-on, html:root:root body.up-body .actx-mode-tab:has(input:checked), html:root:root body.up-body .wal-mode-chip.is-on, html:root:root body.up-body .wal-mode-chip:has(input:checked) {
+    background: var(--sx-gold-soft) !important;
+    border-color: #e0ad2c !important;
+    box-shadow: none !important;
+}
+html:root:root body.up-body .wal-radio:has(input:checked), html:root:root body.up-body .wd-method.is-on .wd-method-text, html:root:root body.up-body .wd-method:has(input:checked) .wd-method-text, html:root:root body.up-body .mg-tab.is-active strong { color: var(--sx-gold-fg) !important; }
+html:root:root body.up-body .wd-method.is-on .wd-method-ico, html:root:root body.up-body .wd-method:has(input:checked) .wd-method-ico, html:root:root body.up-body .wal-mode-chip.is-on .wal-mode-ico, html:root:root body.up-body .wal-mode-chip:has(input:checked) .wal-mode-ico {
+    background: var(--sx-gold) !important;
+    color: var(--sx-on-gold) !important;
+}
+
+/* ---------- Shared icons ---------- */
+html:root:root body.up-body .up-support-ico:not(.is-wa), html:root:root body.up-body .cpw-tip-ico, html:root:root body.up-body .tkv-row-ico, html:root:root body.up-body .wd-address-ico, html:root:root body.up-body .actx-bank-mark,
+html:root:root body.up-body .team-empty-ico, html:root:root body.up-body .up-news-empty-ico, html:root:root body.up-body .actx-empty-ico, html:root:root body.up-body .actx-upbox-ico, html:root:root body.up-body .pp-q-ico {
+    background: var(--sx-gold-soft) !important;
+    border-color: transparent !important;
+    color: var(--sx-gold-fg) !important;
+}
+html:root:root body.up-body .team-ava:not(.has-photo), html:root:root body.up-body .ut-avatar, html:root:root body.up-body .pp-sponsor-avatar:not(.has-photo), html:root:root body.up-body .cpw-account-avatar:not(.has-photo),
+html:root:root body.up-body .pp-avatar:not(.has-photo), html:root:root body.up-body .ep-avatar:not(.has-photo), html:root:root body.up-body .ph-avatar:not(.has-photo),
+html:root:root body.up-body .wd-step-num, html:root:root body.up-body .wd-timeline li .wd-tl-num, html:root:root body.up-body .ep-section-ico.is-edit, html:root:root body.up-body .ph-drop-ico, html:root:root body.up-body .kyc-drop-ico,
+html:root:root body.up-body .pp-txn-empty-ico, html:root:root body.up-body .wal-upbox:not(.has-file) .wal-upbox-ico, html:root:root body.up-body .shop-hero-ico, html:root:root body.up-body .ck-head-ico, html:root:root body.up-body .ck-sum-ico {
+    background: var(--sx-gold) !important;
+    color: var(--sx-on-gold) !important;
+}
+html:root:root body.up-body .ut-node.filled.is-no-plan .ut-avatar { background: linear-gradient(135deg, #ef4444, #f87171) !important; color: #fff !important; }
+html:root:root body.up-body .actx-copy-btn:not(.is-copied), html:root:root body.up-body .tpin-copy-btn:not(.is-copied) {
+    background: var(--sx-gold-soft) !important;
+    border-color: var(--sx-gold-line) !important;
+    color: var(--sx-gold-fg) !important;
+}
+html:root:root body.up-body .actx-copy-btn:not(.is-copied):hover { background: var(--sx-gold) !important; color: var(--sx-on-gold) !important; }
+html:root:root body.up-body .up-ref-copy:not(.is-copied):hover, html:root:root body.up-body .pp-copy:not(.is-copied):hover { background: var(--sx-gold-soft) !important; border-color: var(--sx-gold-line) !important; color: var(--sx-gold-fg) !important; }
+
+/* ---------- Dashboard ---------- */
+html:root:root body.up-body .up-q-tile { background: var(--sx-soft) !important; border-color: var(--up-border) !important; color: var(--up-ink) !important; }
+html:root:root body.up-body .up-q-tile:hover { border-color: var(--sx-gold-line) !important; background: var(--sx-gold-soft) !important; }
+html:root:root body.up-body .up-q-tile strong { color: var(--up-ink) !important; }
+html:root:root body.up-body .up-q-tile small { color: var(--up-muted) !important; }
+html:root:root body.up-body .up-q-tile .up-quick-ico { background: var(--sx-gold) !important; color: var(--sx-on-gold) !important; box-shadow: none; }
+html:root:root body.up-body .up-q-tile:is(.c1, .c4, .c5, .c7) .up-quick-ico { background: var(--sx-blue) !important; color: #fff !important; }
+html:root:root body.up-body .up-snap-item .dot.a { background: var(--sx-blue); box-shadow: none; }
+html:root:root body.up-body .up-snap-item .dot.b { background: linear-gradient(135deg, #34d399, #059669); box-shadow: none; }
+html:root:root body.up-body .up-snap-item .dot.c { background: var(--sx-gold); color: var(--sx-on-gold); box-shadow: none; }
+html:root:root body.up-body .up-ref-left::before, html:root:root body.up-body .pp-ref-left::before, html:root:root body.up-body .up-ref-side-ico.left, html:root:root body.up-body .pp-ref-leg-ico.left { background: var(--sx-blue) !important; }
+html:root:root body.up-body .up-ref-right::before, html:root:root body.up-body .pp-ref-right::before, html:root:root body.up-body .up-ref-side-ico.right, html:root:root body.up-body .pp-ref-leg-ico.right { background: var(--sx-gold) !important; color: var(--sx-on-gold) !important; }
+html:root:root body.up-body .up-ref-right .up-ref-count { background: var(--sx-gold-soft) !important; color: var(--sx-gold-fg) !important; }
+
+/* ---------- Wallets ---------- */
+html:root:root body.up-body .wal-card, html:root:root body.up-body .wal-quick-card { background: var(--up-surface) !important; border: 1px solid var(--up-border) !important; border-radius: 16px; box-shadow: var(--up-shadow) !important; }
+html:root:root body.up-body .wal-card:hover, html:root:root body.up-body .wal-quick-card:hover, html:root:root body.up-body .wal-quick-card.is-on { border-color: #e0ad2c !important; }
+html:root:root body.up-body .wal-quick-card.is-on { background: linear-gradient(135deg, var(--sx-gold-soft), var(--up-surface) 60%) !important; }
+html:root:root body.up-body .wal-card::before, html:root:root body.up-body .wal-quick-card::before { background: var(--sx-gold) !important; }
+html:root:root body.up-body .wal-card-ico, html:root:root body.up-body .wal-quick-ico { background: var(--sx-gold) !important; color: var(--sx-on-gold) !important; }
+html:root:root body.up-body :is(.wal-card, .wal-quick-card):is(.tone-blue, .tone-purple)::before { background: var(--sx-blue) !important; }
+html:root:root body.up-body :is(.wal-card, .wal-quick-card):is(.tone-blue, .tone-purple) :is(.wal-card-ico, .wal-quick-ico) { background: var(--sx-blue) !important; color: #fff !important; }
+html:root:root body.up-body :is(.wal-card, .wal-quick-card).tone-green::before { background: linear-gradient(90deg, #059669, #34d399) !important; }
+html:root:root body.up-body :is(.wal-card, .wal-quick-card).tone-green :is(.wal-card-ico, .wal-quick-ico) { background: linear-gradient(135deg, #34d399, #059669) !important; color: #fff !important; }
+html:root:root body.up-body .wal-quick-card.is-on .wal-quick-go { color: var(--sx-gold-fg) !important; }
+html:root:root body.up-body .wal-card-bal { color: var(--up-ink) !important; }
+
+/* ---------- Income ---------- */
+html:root:root body.up-body .inc-type-card { background: var(--up-surface) !important; border-color: var(--up-border) !important; }
+html:root:root body.up-body .inc-type-card:hover { border-color: var(--sx-gold-line) !important; }
+html:root:root body.up-body .inc-type-card::before { background: var(--sx-gold) !important; }
+html:root:root body.up-body .inc-type-card .inc-type-ico { background: var(--sx-gold-soft) !important; color: var(--sx-gold-fg) !important; }
+html:root:root body.up-body .inc-type-card:is(.tone-blue, .tone-purple)::before { background: var(--sx-blue) !important; }
+html:root:root body.up-body .inc-type-card:is(.tone-blue, .tone-purple) .inc-type-ico { background: var(--sx-blue-soft) !important; color: var(--sx-blue-fg) !important; }
+html:root:root body.up-body .inc-type-card .inc-type-amt { color: var(--up-ink) !important; }
+html:root:root body.up-body .inc-type-card:hover .inc-type-go { background: var(--sx-gold) !important; color: var(--sx-on-gold) !important; }
+
+/* ---------- Profile ---------- */
+html:root:root body.up-body .pp-q { background: var(--sx-soft) !important; border-color: var(--up-border) !important; color: var(--up-ink) !important; }
+html:root:root body.up-body .pp-q:hover { border-color: var(--sx-gold-line) !important; }
+html:root:root body.up-body .pp-ci, html:root:root body.up-body .pp-mini-ico, html:root:root body.up-body .pp-stat-ico { background: var(--sx-gold) !important; color: var(--sx-on-gold) !important; }
+html:root:root body.up-body .pp-ci:is(.purple, .teal, .indigo), html:root:root body.up-body .pp-mini-ico.blue, html:root:root body.up-body .pp-stat-ico.purple { background: var(--sx-blue) !important; color: #fff !important; }
+html:root:root body.up-body .pp-ci.green, html:root:root body.up-body .pp-mini-ico.green, html:root:root body.up-body .pp-stat-ico.green { background: linear-gradient(135deg, #34d399, #059669) !important; color: #fff !important; }
+html:root:root body.up-body .pp-level-top strong,
+html:root:root body.up-body .pp-chart-meta strong,
+html:root:root body.up-body .pp-txn-sum.all strong { color: var(--sx-gold-fg) !important; }
+html:root:root body.up-body .pp-sponsor-badge,
+html:root:root body.up-body .pp-ref-count { background: var(--sx-gold-soft) !important; color: var(--sx-gold-fg) !important; }
+html:root:root body.up-body .pp-chart svg polyline, html:root:root body.up-body .pp-chart svg .pp-chart-line, html:root:root body.up-body .pp-chart svg path[stroke="#2152ff"] { stroke: #d9a21f !important; }
+html:root:root body.up-body .pp-chart stop { stop-color: #f2bf3c !important; }
+html:root:root[data-theme="dark"] body.up-body .pp-sponsor-foot { background: linear-gradient(90deg, var(--sx-gold-soft) 0%, #0f172a 55%) !important; border-color: var(--sx-gold-line) !important; }
+html:root:root body.up-body .ph-avatar img[hidden] { display: none !important; }
+html:root:root body.up-body .ph-avatar:not(.has-photo) { box-shadow: 0 0 0 4px var(--up-surface), 0 8px 20px rgba(201, 138, 18, 0.28) !important; }
+html:root:root body.up-body .ph-drop-ico { box-shadow: 0 8px 18px rgba(201, 138, 18, 0.28) !important; }
+html:root:root body.up-body .ph-tips li::before { content: '\2713'; color: var(--sx-gold-fg); }
+html:root:root body.up-body .ph-file-name { background: var(--sx-gold-soft) !important; color: var(--sx-gold-fg) !important; }
+html:root:root body.up-body .pp-progress span { background: var(--sx-gold) !important; }
+html:root:root body.up-body .pp-dot-wrap.purple .pp-dot { background: #f2bf3c; box-shadow: 0 0 0 4px var(--sx-gold-soft); }
+html:not([data-theme="dark"]) body.up-body :is(.pp-level, .pp-chart, .pp-sponsor-foot) { background: var(--sx-soft); border-color: var(--up-border); }
+html:root:root body.up-body .ep-side-link svg { color: var(--sx-gold-fg); }
+html:root:root body.up-body .ep-side-link:hover, html:root:root body.up-body .cpw-side-link:hover { background: var(--sx-gold-soft) !important; border-color: var(--sx-gold-line) !important; color: var(--sx-gold-fg) !important; }
+html:root:root body.up-body .cpw-side-link:hover svg { color: var(--sx-gold-fg); }
+html:root:root body.up-body .cpw-form-head .up-panel-head-ico.is-teal { background: var(--sx-gold) !important; color: var(--sx-on-gold) !important; }
+
+/* ---------- Uploads ---------- */
+html:root:root body.up-body .kyc-drop:not(.has-file), html:root:root body.up-body .ph-drop:not(.has-file), html:root:root body.up-body .actx-upbox:not(.has-file), html:root:root body.up-body .wal-upbox:not(.has-file) {
+    background: var(--sx-soft) !important;
+    border-color: var(--sx-gold-line) !important;
+}
+html:root:root body.up-body .kyc-drop:not(.has-file):hover, html:root:root body.up-body .kyc-drop.is-drag, html:root:root body.up-body .ph-drop:not(.has-file):hover, html:root:root body.up-body .actx-upbox:not(.has-file):hover, html:root:root body.up-body .actx-upbox.is-drag, html:root:root body.up-body .wal-upbox:not(.has-file):hover {
+    background: var(--sx-gold-soft) !important;
+    border-color: #e0ad2c !important;
+}
+html:root:root body.up-body .kyc-drop-ico { box-shadow: 0 8px 18px rgba(201, 138, 18, 0.25) !important; }
+html:root:root body.up-body .actx-proof-tips { background: var(--sx-soft) !important; border-color: var(--up-border) !important; }
+html:root:root:not([data-theme="dark"]) body.up-body .up-field input:is(:disabled, [readonly]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]) { background-color: #eef1f6 !important; color: var(--up-muted) !important; }
+html:root:root body.up-body .kyc-drop-browse em { color: var(--sx-gold-fg) !important; }
+html:root:root body.up-body .actx-upbox-empty { background: var(--sx-gold-soft) !important; border-color: var(--sx-gold-line) !important; color: var(--sx-gold-fg) !important; }
+html:not([data-theme="dark"]) body.up-body .kyc-check-list li.is-current a,
+html:not([data-theme="dark"]) body.up-body .kyc-check-list a:hover { background: var(--sx-gold-soft); border-color: var(--sx-gold-line); }
+
+/* ---------- Activation ---------- */
+html:root:root body.up-body .actx-card { background: var(--up-surface) !important; border-color: var(--up-border) !important; }
+html:root:root body.up-body .actx-card::before { background: var(--sx-gold) !important; }
+html:root:root body.up-body .actx-card:is(.tone-b, .tone-d)::before { background: var(--sx-blue) !important; }
+html:root:root body.up-body .actx-card .actx-card-ico { background: var(--sx-gold) !important; color: var(--sx-on-gold) !important; }
+html:root:root body.up-body .actx-card:is(.tone-b, .tone-d) .actx-card-ico { background: var(--sx-blue) !important; color: #fff !important; }
+html:root:root body.up-body .actx-card.is-on { border-color: #e0ad2c !important; background: linear-gradient(180deg, var(--sx-gold-soft), var(--up-surface) 65%) !important; box-shadow: 0 0 0 3px var(--sx-gold-soft) !important; }
+html:root:root body.up-body .actx-card.is-on .actx-check, html:root:root body.up-body .actx-badge, html:root:root body.up-body .actx-card.is-on .actx-select-label { background: var(--sx-gold) !important; border-color: transparent !important; color: var(--sx-on-gold) !important; }
+html:root:root body.up-body .actx-price, html:root:root body.up-body .actx-card.is-on .actx-price { color: var(--sx-gold-fg) !important; }
+html:root:root body.up-body .actx-card:not(.is-on) .actx-select-label { background: var(--sx-gold-soft) !important; color: var(--sx-gold-fg) !important; }
+html:root:root body.up-body .actx-bar { background: var(--sx-navy) !important; border: 1px solid rgba(242, 191, 60, 0.22); }
+html:root:root body.up-body .actx-current-plan { background: var(--up-surface) !important; border-radius: 16px !important; }
+html:root:root body.up-body .actx-proof-tips li::before { background: #f2bf3c; }
+html:root:root body.up-body .actx-bank-tag { background: var(--sx-gold-soft) !important; border-color: var(--sx-gold-line) !important; color: var(--sx-gold-fg) !important; }
+
+/* ---------- Withdrawal ---------- */
+html:root:root body.up-body .wd-amount, html:root:root body.up-body .wd-address { background: var(--sx-soft) !important; border-color: var(--up-border) !important; }
+html:root:root body.up-body .wd-amount:focus-within { border-color: #e0ad2c !important; }
+html:root:root body.up-body .wd-amount-prefix { background: var(--sx-gold-soft) !important; color: var(--sx-gold-fg) !important; }
+html:root:root body.up-body .wd-amount-max:not(:disabled) { background: var(--sx-gold) !important; color: var(--sx-on-gold) !important; }
+html:root:root body.up-body .wd-break-row.is-net strong { color: var(--sx-gold-fg) !important; }
+html:root:root body.up-body .wd-form-v2 .wd-break-row.is-net { background: var(--sx-bar) !important; color: #fff !important; }
+html:root:root body.up-body .wd-form-v2 .wd-break-row.is-net span { color: #cbd5e1 !important; }
+html:root:root body.up-body .wd-form-v2 .wd-break-row.is-net strong { color: #ffe08a !important; }
+html:root:root body.up-body .wd-tip-ico { background: var(--sx-gold) !important; color: var(--sx-on-gold) !important; }
+html:root:root body.up-body .wd-tip-ico.t-blue { background: var(--sx-blue) !important; color: #fff !important; }
+html:root:root body.up-body .wd-guide-cta { background: var(--sx-bar) !important; color: #fff !important; }
+
+/* ---------- Team ---------- */
+html:not([data-theme="dark"]) body.up-body .ut-board { background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(242, 191, 60, 0.1), transparent 60%), var(--sx-soft); }
+html:root:root body.up-body .level-tile:not(.leg-l):not(.leg-r) { border-left-color: #f2bf3c !important; }
+
+/* ---------- Support ---------- */
+html:root:root body.up-body .sup-drop:not(.has-error) { background: var(--sx-soft) !important; border-color: var(--sx-gold-line) !important; }
+html:root:root body.up-body .sup-drop:not(.has-error):not(.has-file):hover,
+html:root:root body.up-body .sup-drop.is-drag { background: var(--sx-gold-soft) !important; border-color: #e0ad2c !important; box-shadow: none; }
+html:root:root body.up-body .sup-drop:focus-visible { box-shadow: 0 0 0 3px var(--sx-gold-soft); }
+html:root:root body.up-body .sup-drop-ico { background: var(--sx-gold) !important; color: var(--sx-on-gold) !important; box-shadow: none !important; }
+html:root:root body.up-body .sup-drop-link { color: var(--sx-gold-fg) !important; }
+html:root:root body.up-body .tkv-head::before { background: var(--sx-gold) !important; }
+html:root:root body.up-body .tkv-type { background: var(--sx-gold) !important; color: var(--sx-on-gold) !important; }
+html:root:root body.up-body .tkv-msg.is-me { background: var(--sx-gold-soft) !important; border-color: var(--sx-gold-line) !important; }
+html:not([data-theme="dark"]) body.up-body .tk-row.is-unread td { background: rgba(242, 191, 60, 0.08); }
+
+/* ---------- Shop ---------- */
+html:not([data-theme="dark"]) body.up-body .shop-banner { background: var(--up-surface); border-bottom-color: var(--up-border); }
+html:root:root body.up-body .shop-kicker, html:root:root body.up-body .shop-hero-kicker, html:root:root body.up-body .ck-head-kicker { color: var(--sx-gold-fg) !important; }
+html:root:root body.up-body .ck-sum-row.is-total { background: var(--sx-bar) !important; color: #fff !important; }
+html:root:root body.up-body .shop-inv-accent, html:root:root body.up-body .shop-inv-logo-fallback { background: var(--sx-gold) !important; color: var(--sx-on-gold) !important; }
+html:root:root body.up-body .idc-accent-bar { background: var(--sx-gold) !important; }
+
+@media (max-width: 720px) {
+    html:root:root body.up-body .up-page-head { padding: 1.2rem; border-radius: 16px; }
+    html:root:root body.up-body .up-page-head h1 { font-size: 1.35rem; }
+}
+@media print {
+    html:root:root body.up-body .up-page-head { background: none !important; box-shadow: none !important; }
+    html:root:root body.up-body .up-page-head h1, html:root:root body.up-body .up-page-head p { color: #000 !important; }
+}

@@ -78,6 +78,12 @@ function income_types_catalog(): array
 function income_types(): array
 {
     $all = income_types_catalog();
+    if (function_exists('solxai_installed') && solxai_installed()) {
+        $all['roi'] = array_merge($all['roi'], ['label' => 'Mining Income', 'short' => 'Mining', 'kicker' => 'Daily mining',
+            'desc' => 'Daily mining rewards from your package, credited in SOLX.']);
+        $all['other'] = array_merge($all['other'], ['label' => 'Rank & Other Income', 'short' => 'Rank & Other', 'kicker' => 'Rank rewards',
+            'desc' => 'Monthly rank rewards and other SOLX income.']);
+    }
     $out = [];
     if (feature_enabled('feature_binary_income') && plan_uses_binary()) {
         $out['binary'] = $all['binary'];

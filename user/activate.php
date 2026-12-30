@@ -305,7 +305,7 @@ $payHelp = $payLabels ? implode(' or ', $payLabels) : 'an enabled payment method
 <?php else: ?>
 <form method="post" class="actx-form" id="actxForm" enctype="multipart/form-data">
     <div class="actx-section-head">
-        <h3><?= $isUpgrade ? 'Upgrade plans' : ((function_exists('yuvan_enabled') && yuvan_enabled()) ? 'Starter plan' : 'Available trading plans') ?></h3>
+        <h3><?= $isUpgrade ? 'Upgrade plans' : ((function_exists('yuvan_enabled') && yuvan_enabled()) ? 'Starter plan' : (solxai_installed() ? 'Available mining packages' : 'Available trading plans')) ?></h3>
         <p><?= $isUpgrade
             ? (in_array('tpin', $allowedPayModes, true)
                 ? 'Only higher plans are listed. T-Pin must match the selected plan.'

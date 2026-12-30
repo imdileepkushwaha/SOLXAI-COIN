@@ -1,7 +1,10 @@
 <?php
 require_once __DIR__ . '/config/database.php';
 
-$company = setting('company_name', 'Yuvan Crypto Trading');
+$company = setting('company_name', 'SOLXAI Coin');
+if (stripos($company, 'yuvan') !== false) {
+    $company = 'SOLXAI Coin';
+}
 $formEnabled = setting('contact_form_enabled', '1') === '1';
 
 $contact = [
@@ -82,119 +85,194 @@ $pageTitle = 'Contact Us | ' . $company;
 $pageDescription = 'Contact ' . $company . ' — phone, WhatsApp, email, or send a message.';
 $lpBodyClass = 'lp lp-contact';
 $lpExtraCss = 'assets/css/contact.css';
+$socialIcons = [
+    'Facebook' => 'fa-facebook-f',
+    'Instagram' => 'fa-instagram',
+    'Twitter' => 'fa-x-twitter',
+    'YouTube' => 'fa-youtube',
+    'Telegram' => 'fa-telegram',
+];
+
+$channels = [];
+if ($contact['person']) {
+    $channels[] = ['Contact person', $contact['person'], '', 'fa-solid fa-user', 'violet', false];
+}
+if ($contact['phone']) {
+    $channels[] = ['Phone', $contact['phone'], 'tel:' . preg_replace('/\s+/', '', $contact['phone']), 'fa-solid fa-phone', 'gold', false];
+}
+if ($contact['whatsapp']) {
+    $channels[] = ['WhatsApp', 'Chat with support', 'https://wa.me/' . $contact['whatsapp'], 'fa-brands fa-whatsapp', 'green', true];
+}
+if ($contact['email']) {
+    $channels[] = ['Email', $contact['email'], 'mailto:' . $contact['email'], 'fa-solid fa-envelope', 'blue', false];
+}
+if ($contact['alt_phone']) {
+    $channels[] = ['Alternate', $contact['alt_phone'], 'tel:' . preg_replace('/\s+/', '', $contact['alt_phone']), 'fa-solid fa-mobile-screen', 'pink', false];
+}
+if ($fullAddress) {
+    $channels[] = ['Address', $fullAddress, (string) $contact['map_url'], 'fa-solid fa-location-dot', 'violet', true];
+}
+
+$topics = ['Mining', 'Referrals', 'Ranking', 'Goa tour', 'Account support'];
+$subjectValue = (string) ($_POST['subject'] ?? '');
+
 require __DIR__ . '/includes/site_header.php';
 ?>
     <main>
-        <section class="lp-contact-hero">
-            <div class="lp-contact-hero-stage" aria-hidden="true">
-                <div class="lp-contact-hero-wash"></div>
-            </div>
-            <div class="lp-shell">
-                <div class="lp-contact-hero-inner">
-                    <p class="lp-kicker lp-contact-kicker">Contact</p>
-                    <h1>Talk to <?= e($company) ?></h1>
-                    <p class="lp-contact-lead">Reach <?= e($contact['person'] ?: 'our team') ?> — questions on registration, activation, or support.</p>
-                </div>
+        <section class="sx-hero ct-hero">
+            <div class="sx-wrap ct-hero-inner">
+                <span class="sx-pill"><span></span> Contact us</span>
+                <h1>Talk to the team at <span><?= e($company) ?></span></h1>
+                <p class="sx-lede">Reach <?= e($contact['person'] ?: 'our team') ?> with questions on mining packages, referral income, rewards or support.</p>
             </div>
         </section>
 
-        <section class="lp-section lp-contact-body">
-            <div class="lp-shell">
-                <div class="lp-contact-layout">
-                    <aside class="lp-contact-reach">
-                        <p class="lp-kicker lp-kicker-dark">Get in touch</p>
-                        <h2>Direct lines</h2>
-                        <p class="lp-contact-reach-sub">Prefer a quick reply? Use phone, WhatsApp, or email below.</p>
+        <section class="ct-body">
+            <div class="sx-wrap">
+                <?php if ($channels): ?>
+                <div class="ct-channels">
+                    <?php foreach ($channels as [$label, $value, $href, $icon, $tone, $external]):
+                        $tag = $href !== '' ? 'a' : 'div'; ?>
+                    <<?= $tag ?> class="ct-channel tone-<?= e($tone) ?>"<?= $href !== '' ? ' href="' . e($href) . '"' . ($external ? ' target="_blank" rel="noopener"' : '') : '' ?>>
+                        <span class="sx-icon <?= e($tone) ?>"><i class="<?= e($icon) ?>" aria-hidden="true"></i></span>
+                        <span class="ct-channel-text">
+                            <small><?= e($label) ?></small>
+                            <b><?= e($value) ?></b>
+                            <?php if ($label === 'Address' && $href !== ''): ?><em>Open in Maps</em><?php endif; ?>
+                        </span>
+                    </<?= $tag ?>>
+                    <?php endforeach; ?>
+                </div>
+                <?php endif; ?>
 
-                        <div class="lp-contact-rows">
-                            <?php if ($contact['person']): ?>
-                            <div class="lp-contact-row">
-                                <span class="lp-contact-row-label">Contact person</span>
-                                <span class="lp-contact-row-value"><?= e($contact['person']) ?></span>
+                <div class="ct-layout">
+                    <aside class="ct-side">
+                        <div class="ct-brand">
+                            <?php if ($logoUrl): ?>
+                            <span class="sx-brand-mark ct-coin"><img src="<?= e($logoUrl) ?>" alt=""></span>
+                            <?php endif; ?>
+                            <div>
+                                <h2>How can we help?</h2>
+                                <p>Send us a message and our support team will get back to you.</p>
                             </div>
-                            <?php endif; ?>
-                            <?php if ($contact['phone']): ?>
-                            <a class="lp-contact-row" href="tel:<?= e(preg_replace('/\s+/', '', $contact['phone'])) ?>">
-                                <span class="lp-contact-row-label">Phone</span>
-                                <span class="lp-contact-row-value"><?= e($contact['phone']) ?></span>
+                        </div>
+
+                        <ol class="ct-steps">
+                            <li><span>1</span><div><b>Choose a topic</b><small>Tell us what your question is about.</small></div></li>
+                            <li><span>2</span><div><b>Describe your query</b><small>Add your member ID if you have one.</small></div></li>
+                            <li><span>3</span><div><b>Get a reply</b><small>Our team will contact you by email or phone.</small></div></li>
+                        </ol>
+
+                        <div class="ct-links">
+                            <a href="index.php#packages" class="ct-link tone-violet">
+                                <span class="sx-icon violet"><i class="fa-solid fa-microchip" aria-hidden="true"></i></span>
+                                <span><b>Mining packages</b><small>Compare packages and daily rewards</small></span>
+                                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                             </a>
-                            <?php endif; ?>
-                            <?php if ($contact['whatsapp']): ?>
-                            <a class="lp-contact-row" href="https://wa.me/<?= e($contact['whatsapp']) ?>" target="_blank" rel="noopener">
-                                <span class="lp-contact-row-label">WhatsApp</span>
-                                <span class="lp-contact-row-value">Chat with support</span>
+                            <a href="user/support.php" class="ct-link tone-blue">
+                                <span class="sx-icon blue"><i class="fa-solid fa-headset" aria-hidden="true"></i></span>
+                                <span><b>Member support</b><small>Log in to open and track a ticket</small></span>
+                                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                             </a>
-                            <?php endif; ?>
-                            <?php if ($contact['email']): ?>
-                            <a class="lp-contact-row" href="mailto:<?= e($contact['email']) ?>">
-                                <span class="lp-contact-row-label">Email</span>
-                                <span class="lp-contact-row-value"><?= e($contact['email']) ?></span>
+                            <a href="index.php#faq" class="ct-link tone-gold">
+                                <span class="sx-icon gold"><i class="fa-solid fa-circle-question" aria-hidden="true"></i></span>
+                                <span><b>Read the FAQ</b><small>Quick answers about the plan</small></span>
+                                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                             </a>
-                            <?php endif; ?>
-                            <?php if ($contact['alt_phone']): ?>
-                            <div class="lp-contact-row">
-                                <span class="lp-contact-row-label">Alternate</span>
-                                <span class="lp-contact-row-value"><?= e($contact['alt_phone']) ?></span>
-                            </div>
-                            <?php endif; ?>
-                            <?php if ($fullAddress): ?>
-                            <div class="lp-contact-row">
-                                <span class="lp-contact-row-label">Address</span>
-                                <span class="lp-contact-row-value"><?= e($fullAddress) ?></span>
-                                <?php if ($contact['map_url']): ?>
-                                <a class="lp-contact-map" href="<?= e($contact['map_url']) ?>" target="_blank" rel="noopener">Open in Maps →</a>
-                                <?php endif; ?>
-                            </div>
-                            <?php endif; ?>
                         </div>
 
                         <?php if ($social): ?>
-                        <div class="lp-contact-social">
-                            <?php foreach ($social as $label => $url): ?>
-                            <a href="<?= e($url) ?>" target="_blank" rel="noopener"><?= e($label) ?></a>
-                            <?php endforeach; ?>
+                        <div class="ct-social">
+                            <small>Follow us</small>
+                            <div>
+                                <?php foreach ($social as $label => $url): ?>
+                                <a href="<?= e($url) ?>" target="_blank" rel="noopener" aria-label="<?= e($label) ?>" title="<?= e($label) ?>"><i class="fa-brands <?= e($socialIcons[$label]) ?>" aria-hidden="true"></i></a>
+                                <?php endforeach; ?>
+                            </div>
                         </div>
                         <?php endif; ?>
                     </aside>
 
-                    <section class="lp-contact-form-panel" aria-labelledby="contact-form-title">
-                        <p class="lp-kicker lp-kicker-dark">Message</p>
-                        <h2 id="contact-form-title">Send a message</h2>
+                    <section class="ct-panel" aria-labelledby="contact-form-title">
+                        <div class="ct-panel-head">
+                            <span class="sx-icon gold"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></span>
+                            <div>
+                                <h2 id="contact-form-title">Send a message</h2>
+                                <p>Fields marked <i>*</i> are required.</p>
+                            </div>
+                        </div>
 
                         <?php if (!$formEnabled): ?>
-                            <div class="lp-alert lp-alert-info">Contact form is currently disabled. Please use phone or email.</div>
+                            <div class="ct-state">
+                                <span class="sx-icon blue"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span>
+                                <h3>Contact form is unavailable</h3>
+                                <p>Contact form is currently disabled. Please use phone or email.</p>
+                            </div>
                         <?php elseif ($success): ?>
-                            <div class="lp-alert lp-alert-ok">Thank you! Your message has been sent. Our team will contact you soon.</div>
-                            <a href="contact.php" class="lp-btn lp-btn-primary">Send another message</a>
+                            <div class="ct-state" role="status">
+                                <span class="sx-icon green"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+                                <h3>Message sent</h3>
+                                <p>Thank you! Your message has been sent. Our team will contact you soon.</p>
+                                <a href="contact.php" class="sx-btn sx-btn-gold">Send another message</a>
+                            </div>
                         <?php else: ?>
                             <?php if ($errors): ?>
-                            <div class="lp-alert lp-alert-err"><?= e(implode(' ', $errors)) ?></div>
+                            <div class="ct-alert" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i><span><?= e(implode(' ', $errors)) ?></span></div>
                             <?php endif; ?>
-                            <form method="post" class="lp-contact-form">
-                                <div class="lp-contact-form-grid">
-                                    <label class="lp-field">
-                                        <span>Your name *</span>
-                                        <input type="text" name="name" value="<?= e($_POST['name'] ?? '') ?>" required>
+                            <form method="post" class="ct-form">
+                                <div class="ct-topics" role="group" aria-label="Quick topics">
+                                    <?php foreach ($topics as $topic): ?>
+                                    <button type="button" data-topic="<?= e($topic) ?>" aria-pressed="<?= $subjectValue === $topic ? 'true' : 'false' ?>"><?= e($topic) ?></button>
+                                    <?php endforeach; ?>
+                                </div>
+                                <div class="ct-grid">
+                                    <label class="ct-field">
+                                        <span>Your name <i>*</i></span>
+                                        <span class="ct-input"><i class="fa-regular fa-user" aria-hidden="true"></i>
+                                            <input type="text" name="name" value="<?= e($_POST['name'] ?? '') ?>" placeholder="Full name" maxlength="100" autocomplete="name" required></span>
                                     </label>
-                                    <label class="lp-field">
-                                        <span>Email *</span>
-                                        <input type="email" name="email" value="<?= e($_POST['email'] ?? '') ?>" required>
+                                    <label class="ct-field">
+                                        <span>Email <i>*</i></span>
+                                        <span class="ct-input"><i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                                            <input type="email" name="email" value="<?= e($_POST['email'] ?? '') ?>" placeholder="you@email.com" maxlength="150" autocomplete="email" required></span>
                                     </label>
-                                    <label class="lp-field">
+                                    <label class="ct-field">
                                         <span>Phone</span>
-                                        <input type="text" name="phone" value="<?= e($_POST['phone'] ?? '') ?>">
+                                        <span class="ct-input"><i class="fa-solid fa-phone" aria-hidden="true"></i>
+                                            <input type="tel" name="phone" value="<?= e($_POST['phone'] ?? '') ?>" placeholder="Mobile number" maxlength="30" autocomplete="tel"></span>
                                     </label>
-                                    <label class="lp-field">
+                                    <label class="ct-field">
                                         <span>Subject</span>
-                                        <input type="text" name="subject" value="<?= e($_POST['subject'] ?? '') ?>">
+                                        <span class="ct-input"><i class="fa-solid fa-tag" aria-hidden="true"></i>
+                                            <input type="text" name="subject" id="ctSubject" value="<?= e($subjectValue) ?>" placeholder="What is this about?" maxlength="200"></span>
                                     </label>
                                 </div>
-                                <label class="lp-field">
-                                    <span>Message *</span>
-                                    <textarea name="message" rows="5" required><?= e($_POST['message'] ?? '') ?></textarea>
+                                <label class="ct-field">
+                                    <span>Message <i>*</i></span>
+                                    <span class="ct-input ct-area"><i class="fa-regular fa-comment-dots" aria-hidden="true"></i>
+                                        <textarea name="message" rows="6" placeholder="Write your message (at least 10 characters)" minlength="10" required><?= e($_POST['message'] ?? '') ?></textarea></span>
                                 </label>
-                                <button type="submit" class="lp-btn lp-btn-primary">Send message</button>
+                                <div class="ct-submit">
+                                    <p><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Never share your password in a message.</p>
+                                    <button type="submit" class="sx-btn sx-btn-gold">Send message <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+                                </div>
                             </form>
+                            <script>
+                            (function () {
+                                var subject = document.getElementById('ctSubject');
+                                var chips = document.querySelectorAll('[data-topic]');
+                                function sync() {
+                                    chips.forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.topic === subject.value ? 'true' : 'false'); });
+                                }
+                                chips.forEach(function (c) {
+                                    c.addEventListener('click', function () {
+                                        subject.value = subject.value === c.dataset.topic ? '' : c.dataset.topic;
+                                        sync();
+                                    });
+                                });
+                                subject.addEventListener('input', sync);
+                            })();
+                            </script>
                         <?php endif; ?>
                     </section>
                 </div>

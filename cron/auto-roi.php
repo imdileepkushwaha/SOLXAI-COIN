@@ -35,6 +35,11 @@ if (!$tokenOk) {
 }
 
 crypto_ensure_schema($pdo);
+if (solxai_installed()) {
+    $run = solxai_enabled() ? solxai_run_due($pdo) : ['ok' => true, 'message' => 'SOLXAI plan is paused.'];
+    echo ($run['ok'] ? 'OK ' : 'FAIL ') . $run['message'] . "\n";
+    exit($run['ok'] ? 0 : 1);
+}
 $run = roi_run($pdo, 0, true, date('Y-m-d'));
 echo ($run['ok'] || !empty($run['already']) ? 'OK' : 'FAIL') . ' ' . ($run['message'] ?? '') . "\n";
 exit(!empty($run['ok']) || !empty($run['already']) ? 0 : 1);

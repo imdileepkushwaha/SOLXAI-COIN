@@ -5,15 +5,15 @@
  */
 return array (
   'mode' => 'auto',
-  'online' =>
+  'online' => 
   array (
     'host' => 'localhost',
     'port' => '3306',
-    'name' => 'yuvanpro_db',
-    'user' => 'yuvanpro_db',
+    'name' => 'solxaicoin_db',
+    'user' => 'solxaicoin_db',
     'pass' => '7&K_Ukst4seqp7Pq',
   ),
-  'offline' =>
+  'offline' => 
   array (
     'host' => 'localhost',
     'port' => '3306',

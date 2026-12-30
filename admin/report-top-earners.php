@@ -108,8 +108,8 @@ require_once __DIR__ . '/../includes/header.php';
                         <span class="tpin-meta"><?= e($e['member_id']) ?></span>
                     </td>
                     <td><?= e($e['package_name'] ?? '—') ?></td>
-                    <td><strong><?= currency((float) ($e['period_earn'] ?? 0)) ?></strong></td>
-                    <td><?= currency((float) $e['total_earnings']) ?></td>
+                    <td><strong><?= income_money((float) ($e['period_earn'] ?? 0)) ?></strong></td>
+                    <td><?= income_money((float) $e['total_earnings']) ?></td>
                     <td><?= currency((float) $e['wallet_balance']) ?></td>
                     <td><?= status_badge((string) $e['status']) ?></td>
                 </tr>

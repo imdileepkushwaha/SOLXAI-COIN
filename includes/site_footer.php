@@ -1,5 +1,5 @@
 <?php
-$lpCompany = $company ?? setting('company_name', 'Yuvan Crypto Trading');
+$lpCompany = $company ?? setting('company_name', 'SOLXAI Coin');
 $lpLogo = $logoUrl ?? company_logo_url();
 $lpPhone = (string) setting('contact_phone', '');
 $lpWhatsapp = preg_replace('/\D+/', '', (string) setting('contact_whatsapp', ''));
@@ -27,13 +27,16 @@ foreach ([
 $lpFooterPage = basename($_SERVER['SCRIPT_NAME'] ?? 'index.php');
 $lpFooterHome = $lpFooterPage === 'index.php' ? '' : 'index.php';
 ?>
-        <section id="about-yuvan" class="public-footer">
+        <footer id="about-solxai" class="public-footer">
             <div class="public-footer-panel">
                 <div class="public-footer-brand">
-                    <?php if ($lpLogo): ?>
-                    <img src="<?= e($lpLogo) ?>" alt="<?= e($lpCompany) ?>">
-                    <?php endif; ?>
-                    <p>A member and network management portal for referrals, binary structure, and administrator-reviewed account activity.</p>
+                    <div class="sx-footer-logo">
+                        <?php if ($lpLogo): ?>
+                        <span class="sx-brand-mark"><img src="<?= e($lpLogo) ?>" alt=""></span>
+                        <?php endif; ?>
+                        <span class="sx-wordmark"><b>SOLX</b><i>AI</i></span>
+                    </div>
+                    <p>Smart Mining · Strong Team · Bright Future. Mining today, win tomorrow.</p>
                     <?php if ($lpSocial): ?>
                     <div class="public-footer-social" aria-label="Social media">
                         <?php foreach ($lpSocial as $item): ?>
@@ -44,9 +47,13 @@ $lpFooterHome = $lpFooterPage === 'index.php' ? '' : 'index.php';
                 </div>
                 <nav class="public-footer-col" aria-label="Explore">
                     <h2>Explore</h2>
-                    <a href="<?= e($lpFooterHome) ?>#study-model">Network</a>
-                    <a href="<?= e($lpFooterHome) ?>#tiers">Packages</a>
-                    <a href="<?= e($lpFooterHome) ?>#study-faq">FAQs</a>
+                    <a href="<?= e($lpFooterHome) ?>#coin">Coin Details</a>
+                    <a href="<?= e($lpFooterHome) ?>#packages">Mining Packages</a>
+                    <a href="<?= e($lpFooterHome) ?>#referrals">Referral Income</a>
+                    <a href="<?= e($lpFooterHome) ?>#ranking">Ranking Rewards</a>
+                    <a href="<?= e($lpFooterHome) ?>#tour">Tour Rewards</a>
+                    <a href="<?= e($lpFooterHome) ?>#roadmap">Roadmap</a>
+                    <a href="<?= e($lpFooterHome) ?>#faq">FAQs</a>
                     <a href="contact.php">Contact</a>
                 </nav>
                 <nav class="public-footer-col" aria-label="Portals">
@@ -57,16 +64,16 @@ $lpFooterHome = $lpFooterPage === 'index.php' ? '' : 'index.php';
                 </nav>
                 <div class="public-footer-cta">
                     <span class="public-eyebrow">MEMBER ACCESS</span>
-                    <h2>Open your workspace</h2>
-                    <p>Sign in to manage referrals, wallets, and network records.</p>
+                    <h2>Open your dashboard</h2>
+                    <p>Sign in to track your mining, referral and ranking rewards.</p>
                     <div class="public-footer-actions">
-                        <a class="public-login" href="user/login.php">Open member workspace <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                        <a class="public-login" href="user/login.php">Log in <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                         <a class="public-footer-link" href="user/register.php">Create member ID</a>
                     </div>
                 </div>
             </div>
             <div class="public-footer-meta">
-                <small>&copy; <?= date('Y') ?> <?= e($lpCompany) ?> · Member portal</small>
+                <small>&copy; <?= date('Y') ?> <?= e($lpCompany) ?> · All rights reserved</small>
                 <nav aria-label="Footer contact">
                     <?php if ($lpPhone !== ''): ?><a href="tel:<?= e(preg_replace('/\s+/', '', $lpPhone)) ?>"><?= e($lpPhone) ?></a><?php endif; ?>
                     <?php if ($lpWhatsapp !== ''): ?><a href="https://wa.me/<?= e($lpWhatsapp) ?>" target="_blank" rel="noopener">WhatsApp</a><?php endif; ?>
@@ -74,7 +81,7 @@ $lpFooterHome = $lpFooterPage === 'index.php' ? '' : 'index.php';
                     <a href="contact.php">Contact</a>
                 </nav>
             </div>
-        </section>
+        </footer>
     </div>
     <button type="button" class="lp-top" id="lpBackTop" aria-label="Back to top">
         <svg viewBox="0 0 48 48" aria-hidden="true">

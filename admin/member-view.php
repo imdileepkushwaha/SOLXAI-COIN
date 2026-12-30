@@ -210,7 +210,7 @@ $effectiveStatus = member_effective_status($member);
         <div class="mv-hero-wallet">
             <span>Wallet balance</span>
             <strong><?= currency((float)$member['wallet_balance']) ?></strong>
-            <small>Earnings <?= currency((float)$member['total_earnings']) ?></small>
+            <small>Earnings <?= income_money((float)$member['total_earnings']) ?></small>
         </div>
         <div class="mv-hero-actions">
             <a href="member-edit.php?id=<?= (int)$member['id'] ?>" class="btn btn-primary btn-sm">Edit Member</a>
@@ -307,33 +307,39 @@ $effectiveStatus = member_effective_status($member);
             <span class="mv-kpi-ico mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></span>
             <div>
                 <span class="mv-kpi-label">Total Earnings</span>
-                <strong><?= currency((float)$member['total_earnings']) ?></strong>
+                <strong><?= income_money((float)$member['total_earnings']) ?></strong>
             </div>
         </div>
         <div class="mv-kpi">
             <span class="mv-kpi-ico blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/></svg></span>
             <div>
                 <span class="mv-kpi-label">Commissions</span>
-                <strong><?= currency($commTotal) ?></strong>
+                <strong><?= income_money($commTotal) ?></strong>
             </div>
         </div>
     </div>
 </div>
 
-<div class="mv-grid">
+<div class="mv-grid mv-grid-full">
     <div class="panel mv-card">
         <div class="panel-header"><h2>Profile Details</h2></div>
         <div class="panel-body">
-            <div class="mv-detail-list">
-                <div class="mv-detail"><span>Username</span><strong><?= e($member['username']) ?></strong></div>
-                <div class="mv-detail"><span>Email</span><strong><?= e($member['email'] ?: '—') ?></strong></div>
-                <div class="mv-detail"><span>Phone</span><strong><?= e($member['phone'] ?: '—') ?></strong></div>
-                <div class="mv-detail">
+            <?php
+            $mvIco = static fn (string $d): string => '<i class="mv-detail-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' . $d . '</svg></i>';
+            $mvStatusTone = in_array($effectiveStatus, ['active', 'blocked'], true) ? $effectiveStatus : 'inactive';
+            ?>
+            <div class="mv-detail-list mv-profile-list">
+                <div class="mv-detail"><?= $mvIco('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>') ?><span>Username</span><strong><?= e($member['username']) ?></strong></div>
+                <div class="mv-detail"><?= $mvIco('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>') ?><span>Phone</span><strong><?= e($member['phone'] ?: '—') ?></strong></div>
+                <div class="mv-detail is-wide"><?= $mvIco('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>') ?><span>Email</span><strong><?= e($member['email'] ?: '—') ?></strong></div>
+                <div class="mv-detail is-wide">
+                    <?= $mvIco('<rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 10h20M16 15h2"/>') ?>
                     <span>USDT BEP20 address</span>
-                    <strong><?= !empty($member['usdt_payout_address']) ? e((string) $member['usdt_payout_address']) : 'Not saved' ?></strong>
+                    <strong class="<?= !empty($member['usdt_payout_address']) ? 'mv-mono' : 'mv-muted' ?>"><?= !empty($member['usdt_payout_address']) ? e((string) $member['usdt_payout_address']) : 'Not saved' ?></strong>
                 </div>
-                <div class="mv-detail"><span>Package</span><strong><?= e($member['package_name'] ?? '—') ?><?= $member['package_amount'] ? ' · ' . currency((float)$member['package_amount']) : '' ?></strong></div>
+                <div class="mv-detail is-wide is-accent"><?= $mvIco('<path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>') ?><span>Package</span><strong><?= e($member['package_name'] ?? '—') ?><?= $member['package_amount'] ? ' · ' . currency((float)$member['package_amount']) : '' ?></strong></div>
                 <div class="mv-detail">
+                    <?= $mvIco('<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M19 8v6M16 11h6"/>') ?>
                     <span>Sponsor</span>
                     <strong>
                         <?php if ($member['sponsor_mid']): ?>
@@ -342,6 +348,7 @@ $effectiveStatus = member_effective_status($member);
                     </strong>
                 </div>
                 <div class="mv-detail">
+                    <?= $mvIco('<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5V12M12 12l-5.5 5M12 12l5.5 5"/>') ?>
                     <span>Parent ID</span>
                     <strong>
                         <?php if ($member['placement_mid']): ?>
@@ -356,8 +363,8 @@ $effectiveStatus = member_effective_status($member);
                         <?php endif; ?>
                     </strong>
                 </div>
-                <div class="mv-detail"><span>Joined</span><strong><?= app_datetime($member['join_date'], 'd M Y, h:i A') ?></strong></div>
-                <div class="mv-detail"><span>Status</span><strong><?= e(ucfirst($effectiveStatus)) ?></strong></div>
+                <div class="mv-detail"><?= $mvIco('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>') ?><span>Joined</span><strong><?= app_datetime($member['join_date'], 'd M Y, h:i A') ?></strong></div>
+                <div class="mv-detail"><?= $mvIco('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>') ?><span>Status</span><strong><em class="mv-status-pill is-<?= e($mvStatusTone) ?>"><?= e(ucfirst($effectiveStatus)) ?></em></strong></div>
             </div>
         </div>
     </div>
@@ -375,15 +382,15 @@ $effectiveStatus = member_effective_status($member);
                     <span>Right</span>
                 </div>
                 <?php foreach ($pkgBvRows as $row): ?>
-                    <?php if (!(int) $row['is_active'] && (float) $row['left_bv'] <= 0 && (float) $row['right_bv'] <= 0) continue; ?>
+                    <?php if (!(int) $row['is_active'] && (int) $row['left_count'] <= 0 && (int) $row['right_count'] <= 0) continue; ?>
                     <div class="mv-pkg-bv-row<?= (int) $row['is_active'] ? ' is-on' : '' ?>">
                         <div>
                             <strong><?= e($row['name']) ?></strong>
                             <small><?= (int) $row['is_active'] ? 'Active package' : 'Waiting' ?></small>
                         </div>
                         <b><?= (int) $row['pairs_matched'] ?></b>
-                        <span><?= number_format((float) $row['left_bv'], 0) ?></span>
-                        <span><?= number_format((float) $row['right_bv'], 0) ?></span>
+                        <span><?= number_format((int) $row['left_count']) ?></span>
+                        <span><?= number_format((int) $row['right_count']) ?></span>
                     </div>
                 <?php endforeach; ?>
             </div>
@@ -470,7 +477,7 @@ $effectiveStatus = member_effective_status($member);
                             <br><small class="muted"><?= e($c['description']) ?></small>
                             <?php endif; ?>
                         </td>
-                        <td><strong><?= currency((float)$c['amount']) ?></strong></td>
+                        <td><strong><?= income_money((float)$c['amount']) ?></strong></td>
                         <td><?= status_badge((string) $c['status']) ?></td>
                         <td><span class="muted"><?= app_datetime($c['created_at'], 'd M Y') ?></span></td>
                     </tr>

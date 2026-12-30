@@ -203,6 +203,7 @@ $logs = $pdo->query("
     FROM activity_logs l
     LEFT JOIN admins a ON a.id = l.admin_id
     WHERE l.action NOT LIKE 'superadmin:%'
+      AND LOWER(CONCAT(l.action, ' ', COALESCE(l.details, ''))) NOT REGEXP 'super[ _-]?admin'
     ORDER BY l.id DESC
 ")->fetchAll();
 [$logs, $logPage, $logPages] = list_slice($logs, null, 'lpage');

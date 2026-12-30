@@ -607,11 +607,35 @@ function wallet_debit(PDO $pdo, int $memberId, string $type, float $amount, stri
     }
 }
 
+/** Coin unit for SOLXAI coin wallets, or null for currency wallets. */
+function wallet_coin_symbol(string $type): ?string
+{
+    return ['solx' => 'SOLX', 'sol' => 'SOL'][$type] ?? null;
+}
+
+function wallet_money(string $type, float $amount): string
+{
+    $coin = wallet_coin_symbol($type);
+    return $coin !== null ? number_format($amount, 2) . ' ' . $coin : currency($amount);
+}
+
+/** Value of a wallet balance in the base currency. SOL has no configured rate. */
+function wallet_base_value(string $type, float $amount): float
+{
+    if ($type === 'solx') {
+        return function_exists('solxai_to_usd') ? solxai_to_usd($amount) : 0.0;
+    }
+    return $type === 'sol' ? 0.0 : $amount;
+}
+
 /** @return array<string, list<string>> */
 function wallet_transfer_allowed_map(): array
 {
     $customKeys = [];
     foreach (wallet_custom_list() as $row) {
+        if (wallet_coin_symbol($row['key']) !== null) {
+            continue;
+        }
         if (($row['enabled'] ?? '0') === '1') {
             $customKeys[] = $row['key'];
         }
@@ -1063,6 +1087,11 @@ function wallet_ref_label(string $refType): string
 {
     return match ($refType) {
         'commission' => 'Commission',
+        'solxai_mining' => 'Mining Income',
+        'solxai_referral' => 'Direct Referral',
+        'solxai_level' => 'Level Income',
+        'solxai_rank' => 'Rank Reward',
+        'solxai_convert' => 'SOLX Conversion',
         'sponsor_bonus' => 'Sponsor Bonus',
         'withdrawal' => 'Withdrawal',
         'transfer_in' => 'Transfer In',

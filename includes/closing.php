@@ -204,6 +204,9 @@ function closing_pay_level_income(PDO $pdo, int $fromMemberId, string $memberCod
     if ($fromMemberId <= 0 || $packageAmount <= 0) {
         return 0.0;
     }
+    if (function_exists('solxai_installed') && solxai_installed()) {
+        return 0.0;
+    }
     if (!plan_uses_level()) {
         return 0.0;
     }
@@ -283,6 +286,10 @@ function closing_on_activation(PDO $pdo, array $user, array $pkg): void
     $code = (string) ($user['member_id'] ?? '');
     $packageId = isset($pkg['id']) ? (int) $pkg['id'] : null;
 
+    if (function_exists('solxai_installed') && solxai_installed()) {
+        solxai_on_activation($pdo, $user, $pkg);
+        return;
+    }
     if (function_exists('yuvan_enabled') && yuvan_enabled()) {
         $bv = 1.0;
     }
@@ -315,6 +322,11 @@ function closing_on_upgrade(PDO $pdo, array $user, array $oldPkg, array $newPkg,
     $code = (string) ($user['member_id'] ?? '');
     $packageId = isset($newPkg['id']) ? (int) $newPkg['id'] : null;
 
+    if (function_exists('solxai_installed') && solxai_installed()) {
+        $key = $eventKey !== null && $eventKey !== '' ? $eventKey : ('upgrade:' . $uid . ':' . ($packageId ?? 0));
+        solxai_on_upgrade($pdo, $user, $oldPkg, $newPkg, $key);
+        return;
+    }
     if (function_exists('yuvan_enabled') && yuvan_enabled()) {
         return;
     }
@@ -544,6 +556,9 @@ function closing_run_binary(PDO $pdo, ?int $adminId = null, bool $commit = true)
         ];
     };
 
+    if (function_exists('solxai_installed') && solxai_installed()) {
+        return $empty('Binary income is disabled for the SOLXAI plan.');
+    }
     if (function_exists('yuvan_enabled') && yuvan_enabled()) {
         return $commit
             ? yuvan_run_due_closings($pdo, $adminId, true)

@@ -120,7 +120,7 @@ require_once __DIR__ . '/../includes/header.php';
             <?php if (!empty($scheduleCfg['enabled']) && $scheduleNext): ?>
                 <span class="cls-schedule-next">Next ≈ <?= e($scheduleNext->format('D, d M Y · H:i')) ?> (<?= e($scheduleCfg['timezone']) ?>)</span>
             <?php elseif (empty($scheduleCfg['enabled'])): ?>
-                <span class="cls-schedule-next">Super Admin can enable daily/weekly auto closing.</span>
+                <span class="cls-schedule-next">Daily or weekly auto closing is currently off.</span>
             <?php endif; ?>
         </div>
         <?php if (!empty($scheduleCfg['enabled']) && $scheduleCfg['last_run_at'] !== ''): ?>
@@ -187,7 +187,7 @@ require_once __DIR__ . '/../includes/header.php';
                         Later pairs <?= e(function_exists('yuvan_match_ratio_label') ? yuvan_match_ratio_label(yuvan_later_pair_ratio()) : '1:1') ?>.
                         After upgrade pairs <?= e(function_exists('yuvan_match_ratio_label') ? yuvan_match_ratio_label(yuvan_after_pair_ratio()) : '1:1') ?>.
                         Needs 1 direct Left + 1 direct Right. Power leg carries forward.
-                        Wallet / upgrade split follows Super Admin plan settings.
+                        Wallet / upgrade split follows the plan settings.
                         <?php if (!empty($summary['cutoff_slot'])): ?> Current due cutoff: <strong><?= e((string) $summary['cutoff_slot']) ?></strong>.<?php endif; ?>
                     <?php else: ?>
                     Each pair = <strong><?= number_format((float) $summary['pair_bv'], 2) ?> BV</strong> matched on both legs.

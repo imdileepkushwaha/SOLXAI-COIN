@@ -130,6 +130,9 @@ function income_lapse_reason_label(string $reason): string
 
 function activation_pay_referral(PDO $pdo, int $sponsorId, int $fromMemberId, string $memberCode, float $packageAmount): void
 {
+    if (function_exists('solxai_installed') && solxai_installed()) {
+        return; // SOLXAI pays referral from closing_on_activation / closing_on_upgrade.
+    }
     if (!feature_enabled('feature_referral_income')) {
         return;
     }

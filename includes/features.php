@@ -56,8 +56,6 @@ function feature_defaults(): array
         'feature_withdraw_require_kyc' => '0',
         'feature_utility_enabled' => '1',
         'feature_reports_enabled' => '1',
-        'feature_franchise_enabled' => '0',
-        'feature_franchise_only' => '0',
         // Member → member wallet transfer, and transaction password gate on it
         'feature_p2p_transfer_enabled' => '1',
         'feature_txn_password_enabled' => '1',
@@ -114,7 +112,6 @@ function feature_presets(): array
                 'feature_kyc_enabled' => '1',
                 'feature_utility_enabled' => '1',
                 'feature_reports_enabled' => '1',
-                'feature_franchise_enabled' => '0',
             ],
         ],
         'binary_package_tpin' => [
@@ -312,13 +309,8 @@ function feature_ensure_defaults(PDO $pdo): void
             feature_save($pdo, 'feature_tpin_enabled', '0');
             feature_save($pdo, 'feature_utr_activation_enabled', '0');
         }
-        feature_save($pdo, 'feature_franchise_enabled', '0');
-        feature_save($pdo, 'feature_franchise_only', '0');
         feature_save($pdo, 'feature_kyc_bank_enabled', '0');
         feature_save($pdo, 'feature_kyc_upi_enabled', '0');
-        if (setting('feature_preset', '') === 'franchise_only') {
-            feature_save($pdo, 'feature_preset', 'custom');
-        }
     } catch (Throwable $e) {
         // ignore
     }
@@ -375,9 +367,6 @@ function feature_apply_preset(PDO $pdo, string $presetKey, ?array $overrides = n
     }
 
     $settings = $presets[$presetKey]['settings'];
-    if (!isset($settings['feature_franchise_only'])) {
-        $settings['feature_franchise_only'] = '0';
-    }
     if ($overrides) {
         $settings = array_merge($settings, $overrides);
     }
@@ -386,8 +375,6 @@ function feature_apply_preset(PDO $pdo, string $presetKey, ?array $overrides = n
         feature_save($pdo, $key, (string) $val);
     }
     feature_save($pdo, 'feature_preset', $presetKey);
-    feature_save($pdo, 'feature_franchise_enabled', '0');
-    feature_save($pdo, 'feature_franchise_only', '0');
     feature_save($pdo, 'feature_kyc_bank_enabled', '0');
     feature_save($pdo, 'feature_kyc_upi_enabled', '0');
 
@@ -508,8 +495,6 @@ function feature_save_from_post(PDO $pdo, array $post): void
     }
 
     $productOnly = isset($post['feature_product_only_activation']);
-    feature_save($pdo, 'feature_franchise_enabled', '0');
-    feature_save($pdo, 'feature_franchise_only', '0');
     feature_save($pdo, 'feature_kyc_bank_enabled', '0');
     feature_save($pdo, 'feature_kyc_upi_enabled', '0');
 
@@ -558,7 +543,7 @@ function feature_save_from_post(PDO $pdo, array $post): void
     $presets = feature_presets();
     if ($productOnly) {
         feature_save($pdo, 'feature_preset', 'product_only');
-    } elseif ($previousPreset === 'franchise_only' || $previousPreset === 'product_only') {
+    } elseif ($previousPreset === 'product_only') {
         // Left Product Only — pick a preset matching current plan_mode
         $fallback = 'hybrid_full';
         foreach ($presets as $pkey => $p) {
@@ -630,14 +615,6 @@ function feature_admin_page_map(): array
         'report-package-sales' => 'reports',
         'report-top-earners' => 'reports',
         'tds-report' => 'reports',
-        'franchisee-types' => 'franchise',
-        'franchisee-add' => 'franchise',
-        'franchisee-report' => 'franchise',
-        'franchisee-wallet' => 'franchise',
-        'franchisee-purchase' => 'franchise',
-        'franchisee-purchase-report' => 'franchise',
-        'franchisee-stock' => 'franchise',
-        'direct-franchise-login' => 'franchise',
     ];
 }
 
@@ -723,8 +700,6 @@ function feature_module_allowed(string $module): bool
             return feature_enabled('feature_utility_enabled');
         case 'reports':
             return feature_enabled('feature_reports_enabled');
-        case 'franchise':
-            return false;
         case 'p2p':
             return feature_enabled('feature_p2p_transfer_enabled');
         case 'txn_password':
@@ -785,8 +760,6 @@ function feature_summary(): array
         'wallet_topup' => feature_enabled('feature_wallet_topup_enabled'),
         'wallet_shopping' => feature_enabled('feature_wallet_shopping_enabled'),
         'products' => feature_enabled('feature_product_shop_enabled'),
-        'franchise' => false,
-        'franchise_only' => false,
         'product_activates' => feature_enabled('feature_product_activates_package'),
         'product_only' => feature_product_only_activation(),
         'product_min_amount' => product_activate_min_amount(),
@@ -922,8 +895,9 @@ function branding_asset_url(?string $path): ?string
     $baseName = str_replace('\\', '/', BASE_PATH);
     $inSubdir = (bool) preg_match('#/(admin|user|superadmin|member)(/|$)#i', $script);
     if (!$inSubdir && isset($_SERVER['SCRIPT_FILENAME'])) {
-        $dir = str_replace('\\', '/', dirname((string) $_SERVER['SCRIPT_FILENAME']));
-        $inSubdir = (rtrim($dir, '/') !== rtrim($baseName, '/'));
+        $dir = realpath(dirname((string) $_SERVER['SCRIPT_FILENAME'])) ?: dirname((string) $_SERVER['SCRIPT_FILENAME']);
+        $baseName = realpath(BASE_PATH) ?: $baseName;
+        $inSubdir = strcasecmp(rtrim(str_replace('\\', '/', $dir), '/'), rtrim(str_replace('\\', '/', $baseName), '/')) !== 0;
     }
     return ($inSubdir ? '../' : '') . $rel;
 }
@@ -982,12 +956,6 @@ function feature_admin_member_add_shows_package(): bool
         return false;
     }
     return feature_module_allowed('packages');
-}
-
-/** True when install is configured for Franchise Only mode. */
-function feature_franchise_only(): bool
-{
-    return false;
 }
 
 /** Minimum product unit price required to activate (0 = any linked product). */

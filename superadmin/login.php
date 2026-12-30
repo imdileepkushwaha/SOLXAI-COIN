@@ -91,11 +91,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 try {
-    $company = setting('company_name', 'Yuvan Crypto Trading');
+    $company = setting('company_name', 'SOLXAI Coin');
 } catch (Throwable $e) {
-    $company = 'Yuvan Crypto Trading';
+    $company = 'SOLXAI Coin';
     $needsSetup = true;
 }
+if (stripos((string) $company, 'yuvan') !== false) {
+    $company = 'SOLXAI Coin';
+}
+$logoUrl = function_exists('company_logo_url') ? company_logo_url() : null;
+$favUrl = function_exists('company_favicon_url') ? company_favicon_url() : null;
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -103,6 +108,7 @@ try {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Super Admin Login | <?= e($company) ?></title>
+    <?php if ($favUrl): ?><link rel="icon" href="<?= e($favUrl) ?>"><?php endif; ?>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
@@ -119,9 +125,13 @@ try {
 
 <div class="sa-login-shell">
     <aside class="sa-login-brand">
+        <?php if ($logoUrl): ?>
+        <div class="sa-login-mark has-logo" aria-hidden="true"><img src="<?= e($logoUrl) ?>" alt=""></div>
+        <?php else: ?>
         <div class="sa-login-mark">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
         </div>
+        <?php endif; ?>
         <p class="sa-login-kicker">Platform owner</p>
         <h1><?= e($company) ?></h1>
         <p class="sa-login-lead">Super Admin console for USDT deposits, ROI, wallets, license and what Admin &amp; User panels can use.</p>

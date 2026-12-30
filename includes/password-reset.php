@@ -109,7 +109,7 @@ function pw_reset_url(string $token, string $path = '/user/reset-password.php'):
     if ($base === '') {
         return '';
     }
-    return $base . $path . '?token=' . rawurlencode($token);
+    return $base . clean_app_path($path) . '?token=' . rawurlencode($token);
 }
 
 function pw_reset_send_mail(array $member, string $resetUrl, string $idLabel = 'Member ID'): bool

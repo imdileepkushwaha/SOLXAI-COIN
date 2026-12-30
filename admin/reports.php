@@ -33,7 +33,7 @@ if ($showWithdrawals) {
     $pendingWdCount = (int) $pendingWdRow[0];
     $pendingWdSum = (float) $pendingWdRow[1];
 }
-$net = $commTotal - $wdTotal;
+$net = (solxai_installed() ? solxai_to_usd($commTotal) : $commTotal) - $wdTotal;
 
 require_once __DIR__ . '/../includes/header.php';
 ?>
@@ -55,7 +55,7 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
             <div class="stat-card">
                 <div class="label">Commissions</div>
-                <div class="value" style="font-size:1.25rem"><?= currency($commTotal) ?></div>
+                <div class="value" style="font-size:1.25rem"><?= income_money($commTotal) ?></div>
             </div>
             <?php if ($showWithdrawals): ?>
             <div class="stat-card">

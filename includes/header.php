@@ -8,6 +8,9 @@ $company = setting('company_name', 'Yuvan Crypto Trading');
 $favUrl = company_favicon_url();
 $currentPage = basename($_SERVER['PHP_SELF'], '.php');
 $adminName = $_SESSION['admin_name'] ?? 'Admin';
+if (preg_match('/^super[\s_-]*admin$/i', trim((string) $adminName))) {
+    $adminName = $_SESSION['admin_name'] = 'Admin';
+}
 $adminAccess = admin_access();
 $isMainAdmin = $adminAccess['main'];
 $adminRoleLabel = $isMainAdmin ? 'Client Admin' : $adminAccess['role_name'];
@@ -147,6 +150,7 @@ $chevronDown = '<svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke=
     <link rel="stylesheet" href="../assets/css/admin.css?v=<?= (int) @filemtime(__DIR__ . '/../assets/css/admin.css') ?>">
     <link rel="stylesheet" href="../assets/css/theme-dark-admin.css?v=<?= (int) @filemtime(__DIR__ . '/../assets/css/theme-dark-admin.css') ?>">
     <link rel="stylesheet" href="../assets/css/process-loader.css?v=<?= (int) @filemtime(__DIR__ . '/../assets/css/process-loader.css') ?>">
+    <link rel="stylesheet" href="../assets/css/admin-gold.css?v=<?= (int) @filemtime(__DIR__ . '/../assets/css/admin-gold.css') ?>">
 </head>
 <body>
 <div class="app">

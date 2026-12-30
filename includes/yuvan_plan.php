@@ -9,7 +9,7 @@ require_once __DIR__ . '/closing.php';
 
 function yuvan_enabled(): bool
 {
-    return setting('yuvan_plan_enabled', '0') === '1';
+    return false; // Replaced by the SOLXAI plan.
 }
 
 function yuvan_normalize_match_ratio(?string $ratio): string

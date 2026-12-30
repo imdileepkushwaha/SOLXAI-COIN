@@ -101,8 +101,9 @@ $pageTitle = 'Member sign in';
 $authBackHref = '../index.php';
 $authBackLabel = 'Back to home';
 $authEyebrow = 'Member access';
-$authHeading = 'Member sign in';
-$authLead = 'Sign in to your member workspace.';
+$authHeading = 'Welcome back';
+$authLead = 'Sign in to access your SOLXAI dashboard.';
+$authIcon = 'login';
 require __DIR__ . '/includes/auth_frame_start.php';
 ?>
                 <?php if ($flash):
@@ -144,14 +145,14 @@ require __DIR__ . '/includes/auth_frame_start.php';
                     </div>
 
                     <button type="submit" class="uauth-submit"<?= $portalLocked ? ' disabled' : '' ?>>
-                        <span>Continue</span>
+                        <span>Sign in</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
                     </button>
                 </form>
 
                 <p class="uauth-note">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                    Member access · Role-specific secure session
+                    Secure session · Auto sign-out when idle
                 </p>
                 <?php if (ops_registration_open()): ?>
                 <p class="uauth-alt">New here? <a href="register.php">Create an account</a></p>

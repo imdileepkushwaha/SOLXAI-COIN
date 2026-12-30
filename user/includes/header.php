@@ -237,6 +237,7 @@ $chevron = '<svg class="up-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/user.css?v=<?= (int) @filemtime(__DIR__ . '/../assets/css/user.css') ?>">
     <link rel="stylesheet" href="assets/css/theme-dark.css?v=<?= (int) @filemtime(__DIR__ . '/../assets/css/theme-dark.css') ?>">
+    <link rel="stylesheet" href="assets/css/user-solxai.css?v=<?= (int) @filemtime(__DIR__ . '/../assets/css/user-solxai.css') ?>">
     <link rel="stylesheet" href="../assets/css/process-loader.css?v=<?= (int) @filemtime(__DIR__ . '/../../assets/css/process-loader.css') ?>">
 </head>
 <body class="up-body<?= !empty($bodyClass) ? ' ' . e($bodyClass) : '' ?>">
@@ -371,12 +372,19 @@ $chevron = '<svg class="up-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="
                             <a href="income-level.php" class="up-nav-sublink<?= $currentPage === 'income-level' ? ' is-active' : '' ?>">Level Income</a>
                             <?php endif; ?>
                             <?php if (feature_enabled('feature_roi_income', true)): ?>
-                            <a href="income-roi.php" class="up-nav-sublink<?= $currentPage === 'income-roi' ? ' is-active' : '' ?>">ROI Income</a>
+                            <a href="income-roi.php" class="up-nav-sublink<?= $currentPage === 'income-roi' ? ' is-active' : '' ?>"><?= solxai_installed() ? 'Mining Income' : 'ROI Income' ?></a>
                             <?php endif; ?>
-                            <a href="income-other.php" class="up-nav-sublink<?= $currentPage === 'income-other' ? ' is-active' : '' ?>">Other Income</a>
+                            <a href="income-other.php" class="up-nav-sublink<?= $currentPage === 'income-other' ? ' is-active' : '' ?>"><?= solxai_installed() ? 'Rank &amp; Other Income' : 'Other Income' ?></a>
                         </div>
                     </div>
                 </div> 
+
+                <?php if (solxai_installed()): ?>
+                <a href="mining.php" class="up-nav-item<?= $currentPage === 'mining' ? ' is-active' : '' ?>">
+                    <span class="up-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span>
+                    <span class="up-nav-text">Mining &amp; Rewards</span>
+                </a>
+                <?php endif; ?>
 
                 <?php if (function_exists('awards_enabled') && awards_enabled()): ?>
                 <a href="awards.php" class="up-nav-item<?= $currentPage === 'awards' ? ' is-active' : '' ?>">
@@ -539,7 +547,13 @@ $chevron = '<svg class="up-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="
                     <?php if ($featIncomeLevel): ?>
                     <a href="income-level.php" data-search="level income">Level Income</a>
                     <?php endif; ?>
+                    <?php if (solxai_installed()): ?>
+                    <a href="mining.php" data-search="mining rewards rank tour solx convert">Mining &amp; Rewards</a>
+                    <a href="income-roi.php" data-search="mining roi income">Mining Income</a>
+                    <a href="income-other.php" data-search="rank other income">Rank &amp; Other Income</a>
+                    <?php else: ?>
                     <a href="income-other.php" data-search="other income">Other Income</a>
+                    <?php endif; ?>
                     <?php if (function_exists('awards_enabled') && awards_enabled()): ?>
                     <a href="awards.php" data-search="awards rewards foreign trip">Awards &amp; Rewards</a>
                     <?php endif; ?>

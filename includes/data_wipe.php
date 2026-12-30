@@ -2,7 +2,7 @@
 /**
  * Super Admin one-click client handoff wipe.
  * Keeps: admins, super_admins, settings, catalog masters, root member.
- * Clears: all other members + wallets, income, reports, orders, franchise ops, logs.
+ * Clears: all other members + wallets, income, reports, orders, logs.
  */
 
 /** @return list<string> History tables safe to TRUNCATE (if they exist). */
@@ -15,6 +15,13 @@ function data_wipe_truncate_tables(): array
         'wallet_ledger',
         'wallet_p2p',
         'login_attempts',
+        'login_events',
+        'member_awards',
+        'member_kyc_otp',
+        'yuvan_cutoff_pairs',
+        'yuvan_member_packages',
+        'yuvan_package_bv',
+        'yuvan_package_bv_credits',
         'lapsed_income',
         'support_tickets',
         'support_ticket_replies',
@@ -34,14 +41,18 @@ function data_wipe_truncate_tables(): array
         'commissions',
         'stock_purchase_items',
         'stock_purchases',
-        'franchisee_purchase_items',
-        'franchisee_purchases',
-        'franchisee_stock',
-        'franchisees',
         'activity_logs',
         'contact_inquiries',
         'matrix_placements',
         'matrix_spillover',
+        'member_wallet_balances',
+        'roi_payouts',
+        'roi_runs',
+        'solxai_mining',
+        'solxai_business',
+        'solxai_rank_runs',
+        'solxai_rank_rewards',
+        'solxai_tour_rewards',
     ];
 }
 
@@ -188,7 +199,7 @@ function data_wipe_run(PDO $pdo): array
         ];
     }
 
-    // Best-effort cleanup of uploaded member / franchise docs (keep branding assets).
+    // Best-effort cleanup of uploaded member docs (keep branding assets).
     data_wipe_clean_upload_dirs();
 
     // Closing auto last-run markers (settings) — clear so next schedule is fresh
@@ -199,6 +210,10 @@ function data_wipe_run(PDO $pdo): array
             feature_save($pdo, 'closing_auto_last_message', '');
             feature_save($pdo, 'db_backup_last_download', '');
             feature_save($pdo, 'db_backup_last_restore', '');
+            if (function_exists('solxai_installed') && solxai_installed()) {
+                feature_save($pdo, 'solxai_last_auto_date', date('Y-m-d'));
+                solxai_adopt_existing_members($pdo);
+            }
             if (function_exists('clear_setting_cache')) {
                 clear_setting_cache();
             }
@@ -229,7 +244,6 @@ function data_wipe_clean_upload_dirs(): void
     $base = dirname(__DIR__) . '/uploads';
     $dirs = [
         $base . '/kyc',
-        $base . '/franchisee',
         $base . '/members',
         $base . '/payments',
         $base . '/wallet',

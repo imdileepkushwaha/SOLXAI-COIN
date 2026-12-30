@@ -54,7 +54,7 @@ $types = income_types();
         <span class="inc-stat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
         <div>
             <span class="inc-stat-label">Paid</span>
-            <strong class="is-sm"><?= currency($paidSum) ?></strong>
+            <strong class="is-sm"><?= income_money($paidSum) ?></strong>
             <small><?= $paidCount ?> entries</small>
         </div>
     </article>
@@ -62,7 +62,7 @@ $types = income_types();
         <span class="inc-stat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
         <div>
             <span class="inc-stat-label">Pending</span>
-            <strong class="is-sm"><?= currency($pendingSum) ?></strong>
+            <strong class="is-sm"><?= income_money($pendingSum) ?></strong>
             <small><?= $pendingCount ?> entries</small>
         </div>
     </article>
@@ -70,7 +70,7 @@ $types = income_types();
         <span class="inc-stat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12"/><path d="M6 8h12"/><path d="m6 13 8.5 8"/><path d="M6 13h3"/><path d="M9 13c6.667 0 6.667-10 0-10"/></svg></span>
         <div>
             <span class="inc-stat-label">Type Total</span>
-            <strong class="is-sm"><?= currency($grandTotal) ?></strong>
+            <strong class="is-sm"><?= income_money($grandTotal) ?></strong>
             <small><?= $allCount ?> records</small>
         </div>
     </article>
@@ -78,7 +78,7 @@ $types = income_types();
         <span class="inc-stat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span>
         <div>
             <span class="inc-stat-label">Wallet Now</span>
-            <strong class="is-sm"><?= currency(($meta['key'] ?? '') === 'upgrade' && function_exists('wallet_balance') ? wallet_balance($pdo, $uid, 'upgrade') : (float) $user['wallet_balance']) ?></strong>
+            <strong class="is-sm"><?= income_money(solxai_installed() ? wallet_balance($pdo, $uid, SOLXAI_WALLET) : (($meta['key'] ?? '') === 'upgrade' && function_exists('wallet_balance') ? wallet_balance($pdo, $uid, 'upgrade') : (float) $user['wallet_balance'])) ?></strong>
         </div>
     </article>
 </div>
@@ -129,7 +129,7 @@ $types = income_types();
             <?php else: foreach ($rows as $r): ?>
                 <tr>
                     <td><strong>#<?= (int) $r['id'] ?></strong></td>
-                    <td><strong class="inc-amt"><?= currency((float) $r['amount']) ?></strong></td>
+                    <td><strong class="inc-amt"><?= income_money((float) $r['amount']) ?></strong></td>
                     <td>
                         <?php if (!empty($r['from_mid'])): ?>
                             <div class="inc-from">

@@ -93,23 +93,32 @@ if ($activeNetworks && !isset($activeNetworks[$form['payment_mode']])) {
     $form['payment_mode'] = (string) array_key_first($activeNetworks);
 }
 
-$modeHints = [
-    'BEP20' => 'Scan BEP20',
-];
-$modeIcons = [
-    'BEP20' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>',
-];
+
+$walletHref = 'wallet-topup.php' . ($next !== '' ? '?next=' . rawurlencode($next) : '');
+$chipModes = $activeNetworks ?: $modes;
+$quickAmounts = array_values(array_filter([100, 250, 500, 1000], static fn ($v) => $v >= $minDeposit));
+
+$utrErr = false;
+foreach ($errors as $err) {
+    if (stripos($err, 'UTR') !== false || stripos($err, 'hash') !== false || stripos($err, 'reference') !== false) {
+        $utrErr = true;
+        break;
+    }
+}
 
 require_once __DIR__ . '/includes/header.php';
 $flash = get_flash();
 ?>
+<link rel="stylesheet" href="assets/css/add-money.css?v=<?= (int) @filemtime(__DIR__ . '/assets/css/add-money.css') ?>">
+
 <div class="up-page-head">
     <div>
+        <span class="up-page-kicker">Main Wallet deposit</span>
         <h1>Add Money</h1>
-        <p>Scan the company USDT wallet, send USDT, then submit the transaction hash and screenshot.</p>
+        <p>Send USDT to the company wallet, then share your transaction hash and screenshot for approval.</p>
     </div>
     <div class="up-head-actions">
-        <a href="wallet-topup.php<?= $next !== '' ? '?next=' . rawurlencode($next) : '' ?>" class="up-btn up-btn-outline">Main Wallet</a>
+        <a href="<?= e($walletHref) ?>" class="up-btn up-btn-primary">Main Wallet</a>
         <a href="wallet.php" class="up-btn up-btn-outline">All Wallets</a>
     </div>
 </div>
@@ -132,7 +141,7 @@ $flash = get_flash();
         <div class="wal-stat-copy">
             <span class="wal-stat-label">Main Balance</span>
             <strong><?= currency($balance) ?></strong>
-            <small>Available after approval</small>
+            <small>Available to use</small>
         </div>
     </article>
     <article class="wal-stat g-orange">
@@ -140,243 +149,339 @@ $flash = get_flash();
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
         </span>
         <div class="wal-stat-copy">
-            <span class="wal-stat-label">Pending requests</span>
+            <span class="wal-stat-label">Pending approval</span>
             <strong><?= currency($pendingSum) ?></strong>
             <small>Awaiting admin approval</small>
         </div>
     </article>
 </div>
 
-<section class="wal-panel wal-add-page" id="walAddMoneyPage">
-    <div class="wal-banner is-blue">
-        <div class="wal-banner-main">
-            <span class="wal-banner-ico" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
-            </span>
-            <div>
-                <span class="wal-kicker">Fund wallet</span>
-                <h2>Deposit USDT</h2>
-            </div>
-        </div>
-    </div>
+<div class="am" id="amPage">
+    <ol class="am-steps">
+        <li><b>1</b><span><strong>Scan &amp; send</strong><small>Transfer USDT to the company wallet</small></span></li>
+        <li><b>2</b><span><strong>Submit proof</strong><small>Add the tx hash and screenshot</small></span></li>
+        <li><b>3</b><span><strong>Get credited</strong><small>Balance updates after approval</small></span></li>
+    </ol>
 
-    <form method="post" enctype="multipart/form-data" class="wal-form-body" id="walAddMoneyForm">
+    <form method="post" enctype="multipart/form-data" class="am-grid" id="amForm">
         <input type="hidden" name="action" value="add_money">
         <?php if ($next !== ''): ?><input type="hidden" name="next" value="<?= e($next) ?>"><?php endif; ?>
 
-        <?php if ($errors): ?>
-        <div class="wal-dialog-alert" role="alert" id="walAddMoneyError">
-            <?php foreach ($errors as $err): ?>
-                <p><?= e($err) ?></p>
-            <?php endforeach; ?>
-        </div>
-        <?php endif; ?>
+        <section class="am-card am-pay">
+            <div class="wal-banner am-card-head">
+                <div class="wal-banner-main">
+                    <span class="wal-banner-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM21 14v.01M14 21h.01M18 21h3v-3"/></svg></span>
+                    <div>
+                        <span class="wal-kicker">Step 1</span>
+                        <h2>Send USDT</h2>
+                        <p>Scan the QR code or copy the wallet address.</p>
+                    </div>
+                </div>
+            </div>
 
-        <div class="up-form-grid">
-            <div class="up-field full">
-                <label>USDT network</label>
-                <div class="wal-mode-grid" data-wal-mode-grid>
-                    <?php
-                    $chipModes = $activeNetworks ?: $modes;
-                    foreach ($chipModes as $k => $label):
+            <div class="am-nets" role="radiogroup" aria-label="USDT network">
+                <?php foreach ($chipModes as $k => $label): ?>
+                    <label class="am-net<?= $form['payment_mode'] === $k ? ' is-on' : '' ?>">
+                        <input type="radio" name="payment_mode" value="<?= e($k) ?>" <?= $form['payment_mode'] === $k ? 'checked' : '' ?> data-am-mode>
+                        <span class="am-coin" aria-hidden="true">₮</span>
+                        <span class="am-net-text">
+                            <strong><?= e($label) ?></strong>
+                            <small><?= $k === 'BEP20' ? 'BNB Smart Chain' : 'USDT network' ?></small>
+                        </span>
+                        <span class="am-tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></span>
+                    </label>
+                <?php endforeach; ?>
+            </div>
+
+            <?php if (!$payWallets): ?>
+                <div class="am-nowallet">
+                    <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM21 14v.01M14 21h.01M18 21h3v-3"/></svg></span>
+                    <strong>Deposit wallet not available</strong>
+                    <p>The company USDT wallet has not been added yet. Please contact support before sending funds.</p>
+                </div>
+            <?php else: ?>
+                <?php foreach ($payWallets as $walletRow):
+                    $net = strtoupper((string) ($walletRow['network'] ?? ''));
+                    $addr = trim((string) ($walletRow['address'] ?? ''));
+                    $qrUrl = usdt_qr_url($walletRow['qr_code'] ?? null);
                     ?>
-                        <label class="wal-mode-chip<?= $form['payment_mode'] === $k ? ' is-on' : '' ?>">
-                            <input type="radio" name="payment_mode" value="<?= e($k) ?>" <?= $form['payment_mode'] === $k ? 'checked' : '' ?> data-wal-mode>
-                            <span class="wal-mode-ico" aria-hidden="true"><?= $modeIcons[$k] ?? '' ?></span>
-                            <span class="wal-mode-text">
-                                <strong><?= e($label) ?></strong>
-                                <small><?= e($modeHints[$k] ?? 'Scan wallet') ?></small>
-                            </span>
-                        </label>
+                    <div class="am-wallet" data-am-wallet="<?= e($net) ?>">
+                        <div class="am-qr">
+                            <?php if ($qrUrl): ?>
+                                <img src="<?= e($qrUrl) ?>" alt="USDT wallet QR">
+                            <?php else: ?>
+                                <div data-usdt-qr="<?= e($addr) ?>"></div>
+                            <?php endif; ?>
+                        </div>
+                        <span class="am-qr-cap">Scan to pay USDT</span>
+                        <div class="am-addr">
+                            <small><?= e(usdt_network_label($net)) ?> address</small>
+                            <code><?= e($addr) ?></code>
+                            <button type="button" class="am-copy" data-am-copy="<?= e($addr) ?>">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg>
+                                <span>Copy address</span>
+                            </button>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            <?php endif; ?>
+
+            <?php if ($payWallets): ?>
+            <div class="am-warn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
+                <p>Send only <strong data-am-net-label><?= e($chipModes[$form['payment_mode']] ?? 'USDT BEP20') ?></strong> to this address. Funds sent on another network can be lost.</p>
+            </div>
+            <?php endif; ?>
+        </section>
+
+        <section class="am-card am-details">
+            <div class="wal-banner am-card-head">
+                <div class="wal-banner-main">
+                    <span class="wal-banner-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span>
+                    <div>
+                        <span class="wal-kicker">Step 2</span>
+                        <h2>Payment details</h2>
+                        <p>Enter the same amount you transferred.</p>
+                    </div>
+                </div>
+            </div>
+
+            <?php if ($errors): ?>
+            <div class="am-alert" role="alert" id="amError">
+                <?php foreach ($errors as $err): ?>
+                    <p><?= e($err) ?></p>
+                <?php endforeach; ?>
+            </div>
+            <?php endif; ?>
+
+            <div class="am-field">
+                <label for="amount">Amount</label>
+                <div class="am-input am-amount">
+                    <input type="number" name="amount" id="amount" min="<?= e((string) $minDeposit) ?>" step="0.01" inputmode="decimal" required value="<?= e((string) $form['amount']) ?>" placeholder="0.00">
+                    <span>USDT</span>
+                </div>
+                <?php if ($quickAmounts): ?>
+                <div class="am-quick">
+                    <?php foreach ($quickAmounts as $qa): ?>
+                        <button type="button" data-am-quick="<?= (int) $qa ?>"><?= number_format($qa) ?></button>
                     <?php endforeach; ?>
                 </div>
-            </div>
-        </div>
-
-        <div class="wal-pay-split" data-wal-pay-split>
-            <div class="wal-pay-side">
-                <div class="wal-pay-section-title">Scan company USDT wallet</div>
-                <div class="wal-upi-grid">
-                    <?php if (!$payWallets): ?>
-                        <div class="wal-upi-empty">No company USDT wallet added yet. Ask admin to add a wallet address.</div>
-                    <?php else: ?>
-                        <?php foreach ($payWallets as $walletRow):
-                            $net = strtoupper((string) ($walletRow['network'] ?? ''));
-                            $addr = trim((string) ($walletRow['address'] ?? ''));
-                            $qrUrl = usdt_qr_url($walletRow['qr_code'] ?? null);
-                            ?>
-                            <div class="wal-upi-card" data-wal-wallet="<?= e($net) ?>">
-                                <div class="wal-upi-qr-wrap">
-                                    <?php if ($qrUrl): ?>
-                                        <img src="<?= e($qrUrl) ?>" alt="USDT wallet QR" class="wal-pay-qr">
-                                    <?php else: ?>
-                                        <div class="wal-pay-qr" data-usdt-qr="<?= e($addr) ?>"></div>
-                                    <?php endif; ?>
-                                    <span>Scan to pay USDT</span>
-                                </div>
-                                <div class="wal-upi-id">
-                                    <small><?= e(usdt_network_label($net)) ?></small>
-                                    <strong><?= e($addr) ?></strong>
-                                    <button type="button" class="wal-bank-copy" data-wal-copy="<?= e($addr) ?>">Copy address</button>
-                                </div>
-                            </div>
-                        <?php endforeach; ?>
-                    <?php endif; ?>
-                </div>
+                <?php endif; ?>
+                <small class="am-hint">Minimum deposit <?= e(number_format($minDeposit, 2)) ?> USDT.</small>
             </div>
 
-            <div class="wal-form-side">
-                <div class="wal-pay-section-title">Payment details</div>
-                <div class="up-form-grid wal-form-grid">
-                    <div class="up-field full">
-                        <label for="amount">Amount (USDT)</label>
-                        <input type="number" name="amount" id="amount" min="<?= e((string) $minDeposit) ?>" step="0.01" required value="<?= e((string) $form['amount']) ?>" placeholder="Enter USDT amount">
-                        <small>Minimum <?= e(number_format($minDeposit, 2)) ?> USDT. Send the same USDT amount to the scanned wallet.</small>
-                    </div>
-                    <?php
-                    $utrErr = false;
-                    foreach ($errors as $err) {
-                        if (stripos($err, 'UTR') !== false || stripos($err, 'hash') !== false || stripos($err, 'reference') !== false) {
-                            $utrErr = true;
-                            break;
-                        }
-                    }
-                    ?>
-                    <div class="up-field full<?= $utrErr ? ' has-error' : '' ?>" data-wal-utr-wrap>
-                        <label for="utr_reference">Transaction hash</label>
-                        <input type="text" name="utr_reference" id="utr_reference" maxlength="120" required value="<?= e($form['utr_reference']) ?>" placeholder="64-character tx hash"<?= $utrErr ? ' aria-invalid="true"' : '' ?>>
-                        <small>BEP20 hash is 64 characters and can start with 0x.</small>
-                    </div>
-                    <div class="up-field full" data-wal-proof-wrap>
-                        <label>Payment proof</label>
-                        <label class="wal-upbox">
-                            <input type="file" name="payment_proof" id="payment_proof" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required>
-                            <span class="wal-upbox-ico" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                            </span>
-                            <span class="wal-upbox-text">
-                                <strong>Upload USDT transfer screenshot</strong>
-                                <span>JPG, PNG or WebP · max 3MB</span>
-                                <span data-wal-file-name class="wal-upbox-file"></span>
-                            </span>
-                        </label>
-                    </div>
-                    <div class="up-field full">
-                        <label for="note">Note (optional)</label>
-                        <input type="text" name="note" id="note" maxlength="200" value="<?= e($form['note']) ?>" placeholder="Optional remark">
-                    </div>
+            <div class="am-field<?= $utrErr ? ' has-error' : '' ?>">
+                <label for="utr_reference">Transaction hash</label>
+                <div class="am-input am-hash">
+                    <input type="text" name="utr_reference" id="utr_reference" maxlength="120" required autocomplete="off" spellcheck="false" value="<?= e($form['utr_reference']) ?>" placeholder="0x…"<?= $utrErr ? ' aria-invalid="true"' : '' ?>>
+                    <button type="button" class="am-paste" data-am-paste hidden>Paste</button>
                 </div>
-                <div class="wal-add-actions">
-                    <a href="wallet-topup.php<?= $next !== '' ? '?next=' . rawurlencode($next) : '' ?>" class="up-btn up-btn-outline">Cancel</a>
-                    <button type="submit" class="up-btn up-btn-primary">Submit Request</button>
+                <small class="am-hint">64-character hash from your wallet. It can start with 0x.</small>
+            </div>
+
+            <div class="am-field">
+                <label for="payment_proof">Payment proof</label>
+                <label class="am-upload" for="payment_proof" data-am-upload>
+                    <input type="file" name="payment_proof" id="payment_proof" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required>
+                    <span class="am-upload-ico" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                        <img alt="" data-am-preview hidden>
+                    </span>
+                    <span class="am-upload-text">
+                        <strong data-am-file>Upload transfer screenshot</strong>
+                        <small data-am-file-meta>JPG, PNG or WebP · max 3MB</small>
+                    </span>
+                    <span class="am-browse" data-am-browse>Browse</span>
+                </label>
+            </div>
+
+            <div class="am-field">
+                <label for="note">Note <em>(optional)</em></label>
+                <div class="am-input">
+                    <input type="text" name="note" id="note" maxlength="200" value="<?= e($form['note']) ?>" placeholder="Any remark for admin">
                 </div>
             </div>
-        </div>
+
+            <div class="am-actions">
+                <a href="<?= e($walletHref) ?>" class="am-btn am-btn-line">Cancel</a>
+                <button type="submit" class="am-btn am-btn-gold">
+                    Submit Request
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+            </div>
+        </section>
     </form>
-</section>
 
-<section class="wal-panel" style="margin-top:1rem">
-    <div class="wal-banner is-navy">
-        <div class="wal-banner-main">
-            <span class="wal-banner-ico" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-            </span>
-            <div>
-                <span class="wal-kicker">Tracking</span>
-                <h2>Recent deposit requests</h2>
+    <section class="am-card am-history">
+        <div class="wal-banner am-card-head">
+            <div class="wal-banner-main">
+                <span class="wal-banner-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+                <div>
+                    <span class="wal-kicker">History</span>
+                    <h2>Recent deposit requests</h2>
+                    <p>Your latest 5 deposit requests.</p>
+                </div>
+            </div>
+            <div class="wal-banner-actions">
+                <a href="<?= e($walletHref) ?>" class="up-btn up-btn-outline">View all</a>
             </div>
         </div>
-        <div class="wal-banner-actions">
-            <a href="wallet-topup.php" class="up-btn">View all</a>
-        </div>
-    </div>
-    <div class="wal-table-wrap">
-        <table class="wal-table">
-            <thead>
-                <tr>
-                    <th>#</th>
-                    <th>Amount</th>
-                    <th>Network</th>
-                    <th>Status</th>
-                    <th>Date</th>
-                </tr>
-            </thead>
-            <tbody>
-            <?php if (!$recentRequests): ?>
-                <tr><td colspan="5" class="wal-empty">No deposit requests yet.</td></tr>
-            <?php else: foreach ($recentRequests as $rq): ?>
-                <tr>
-                    <td><?= (int) $rq['id'] ?></td>
-                    <td><strong><?= currency(wallet_topup_credit_amount($rq)) ?></strong></td>
-                    <td><?= e((string) ($rq['payment_mode'] ?? '—')) ?></td>
-                    <td><span class="wal-badge is-<?= e((string) ($rq['status'] ?? 'pending')) ?>"><?= e(ucfirst((string) ($rq['status'] ?? 'pending'))) ?></span></td>
-                    <td><?= e(app_datetime($rq['created_at'], 'd M Y, h:i A')) ?></td>
-                </tr>
-            <?php endforeach; endif; ?>
-            </tbody>
-        </table>
-    </div>
-</section>
+
+        <?php if (!$recentRequests): ?>
+            <div class="am-empty">
+                <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span>
+                <strong>No deposit requests yet</strong>
+                <p>Your submitted deposits will show up here.</p>
+            </div>
+        <?php else: ?>
+            <ul class="am-list">
+                <?php foreach ($recentRequests as $rq):
+                    $st = (string) ($rq['status'] ?? 'pending');
+                    $hash = trim((string) ($rq['utr_reference'] ?? ''));
+                    $short = strlen($hash) > 18 ? substr($hash, 0, 8) . '…' . substr($hash, -6) : $hash;
+                    ?>
+                    <li class="am-row">
+                        <span class="am-row-ico is-<?= e($st) ?>" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
+                        <div class="am-row-main">
+                            <strong><?= currency(wallet_topup_credit_amount($rq)) ?></strong>
+                            <small>#<?= (int) $rq['id'] ?> · <?= e((string) ($rq['payment_mode'] ?? '—')) ?></small>
+                        </div>
+                        <code class="am-row-hash" title="<?= e($hash) ?>"><?= e($short !== '' ? $short : '—') ?></code>
+                        <span class="am-row-date"><?= e(app_datetime($rq['created_at'], 'd M Y, h:i A')) ?></span>
+                        <span class="am-badge is-<?= e($st) ?>"><?= e(ucfirst($st)) ?></span>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        <?php endif; ?>
+    </section>
+</div>
 
 <script>
 (function () {
-    var root = document.getElementById('walAddMoneyPage');
+    var root = document.getElementById('amPage');
     if (!root) return;
-    var modeInputs = root.querySelectorAll('[data-wal-mode]');
-    var chips = root.querySelectorAll('.wal-mode-chip');
-    var utrInput = document.getElementById('utr_reference');
-    var proofInput = document.getElementById('payment_proof');
-    var fileName = root.querySelector('[data-wal-file-name]');
-
-    function currentMode() {
-        var checked = root.querySelector('[data-wal-mode]:checked');
-        return checked ? checked.value : 'BEP20';
-    }
+    var amount = document.getElementById('amount');
+    var utr = document.getElementById('utr_reference');
+    var proof = document.getElementById('payment_proof');
+    var netLabel = root.querySelector('[data-am-net-label]');
 
     function syncMode() {
-        var mode = currentMode();
-        chips.forEach(function (chip) {
-            var inp = chip.querySelector('input');
-            chip.classList.toggle('is-on', !!(inp && inp.checked));
+        var checked = root.querySelector('[data-am-mode]:checked');
+        var mode = checked ? checked.value : 'BEP20';
+        root.querySelectorAll('.am-net').forEach(function (chip) {
+            chip.classList.toggle('is-on', chip.querySelector('input').checked);
         });
-        root.querySelectorAll('[data-wal-wallet]').forEach(function (card) {
-            card.hidden = card.getAttribute('data-wal-wallet') !== mode;
+        root.querySelectorAll('[data-am-wallet]').forEach(function (card) {
+            card.hidden = card.getAttribute('data-am-wallet') !== mode;
         });
-        if (utrInput) utrInput.required = true;
-        if (proofInput) proofInput.required = true;
+        if (checked && netLabel) netLabel.textContent = checked.closest('.am-net').querySelector('strong').textContent;
+    }
+    root.querySelectorAll('[data-am-mode]').forEach(function (el) { el.addEventListener('change', syncMode); });
+    syncMode();
+
+    function copyText(value) {
+        if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(value);
+        return new Promise(function (resolve, reject) {
+            var t = document.createElement('textarea');
+            t.value = value;
+            t.style.position = 'fixed';
+            t.style.opacity = '0';
+            document.body.appendChild(t);
+            t.select();
+            var ok = false;
+            try { ok = document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(t);
+            ok ? resolve() : reject();
+        });
+    }
+    root.querySelectorAll('[data-am-copy]').forEach(function (btn) {
+        var label = btn.querySelector('span');
+        btn.addEventListener('click', function () {
+            copyText(btn.getAttribute('data-am-copy') || '').then(function () {
+                label.textContent = 'Copied!';
+                btn.classList.add('is-copied');
+                setTimeout(function () { label.textContent = 'Copy address'; btn.classList.remove('is-copied'); }, 1400);
+            }).catch(function () {});
+        });
+    });
+
+    var quick = root.querySelectorAll('[data-am-quick]');
+    function syncQuick() {
+        quick.forEach(function (b) {
+            b.classList.toggle('is-on', amount.value !== '' && Number(amount.value) === Number(b.getAttribute('data-am-quick')));
+        });
+    }
+    quick.forEach(function (b) {
+        b.addEventListener('click', function () {
+            amount.value = b.getAttribute('data-am-quick');
+            amount.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+    });
+    amount.addEventListener('input', syncQuick);
+    syncQuick();
+
+    var paste = root.querySelector('[data-am-paste]');
+    if (paste && navigator.clipboard && navigator.clipboard.readText && window.isSecureContext) {
+        paste.hidden = false;
+        paste.addEventListener('click', function () {
+            navigator.clipboard.readText().then(function (t) {
+                utr.value = (t || '').trim().slice(0, 120);
+                utr.focus();
+            }).catch(function () { utr.focus(); });
+        });
     }
 
-    modeInputs.forEach(function (el) {
-        el.addEventListener('change', syncMode);
-    });
-    root.querySelectorAll('[data-wal-copy]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-            var value = btn.getAttribute('data-wal-copy') || '';
-            if (!value || !navigator.clipboard) return;
-            navigator.clipboard.writeText(value).then(function () {
-                var prev = btn.textContent;
-                btn.textContent = 'Copied';
-                btn.classList.add('is-copied');
-                setTimeout(function () {
-                    btn.textContent = prev;
-                    btn.classList.remove('is-copied');
-                }, 1200);
-            });
-        });
-    });
-    if (proofInput && fileName) {
-        var upbox = proofInput.closest('.wal-upbox');
-        proofInput.addEventListener('change', function () {
-            var name = proofInput.files && proofInput.files[0] ? proofInput.files[0].name : '';
-            fileName.textContent = name;
-            if (upbox) upbox.classList.toggle('has-file', !!name);
-        });
+    var box = root.querySelector('[data-am-upload]');
+    var nameEl = root.querySelector('[data-am-file]');
+    var metaEl = root.querySelector('[data-am-file-meta]');
+    var browse = root.querySelector('[data-am-browse]');
+    var preview = root.querySelector('[data-am-preview]');
+    var url = null;
+    function syncFile() {
+        var f = proof.files && proof.files[0];
+        if (url) { URL.revokeObjectURL(url); url = null; }
+        box.classList.toggle('has-file', !!f);
+        box.classList.toggle('is-big', !!f && f.size > 3 * 1024 * 1024);
+        if (f) {
+            nameEl.textContent = f.name;
+            var size = f.size >= 1048576 ? (f.size / 1048576).toFixed(2) + ' MB' : Math.max(1, Math.round(f.size / 1024)) + ' KB';
+            metaEl.textContent = f.size > 3 * 1024 * 1024 ? size + ' · File is larger than 3MB' : size + ' · Ready to submit';
+            browse.textContent = 'Change';
+            if (/^image\//.test(f.type)) {
+                url = URL.createObjectURL(f);
+                preview.src = url;
+                preview.hidden = false;
+            } else {
+                preview.hidden = true;
+            }
+        } else {
+            nameEl.textContent = 'Upload transfer screenshot';
+            metaEl.textContent = 'JPG, PNG or WebP · max 3MB';
+            browse.textContent = 'Browse';
+            preview.hidden = true;
+            preview.removeAttribute('src');
+        }
     }
-    syncMode();
-    var errBox = document.getElementById('walAddMoneyError');
-    if (errBox && utrInput) {
-        try { errBox.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
-        setTimeout(function () { try { utrInput.focus(); } catch (e2) {} }, 80);
+    proof.addEventListener('change', syncFile);
+    ['dragenter', 'dragover'].forEach(function (ev) {
+        box.addEventListener(ev, function (e) { e.preventDefault(); box.classList.add('is-drag'); });
+    });
+    ['dragleave', 'drop'].forEach(function (ev) {
+        box.addEventListener(ev, function (e) { e.preventDefault(); box.classList.remove('is-drag'); });
+    });
+    box.addEventListener('drop', function (e) {
+        if (e.dataTransfer && e.dataTransfer.files.length) {
+            var dt = new DataTransfer();
+            dt.items.add(e.dataTransfer.files[0]);
+            proof.files = dt.files;
+            syncFile();
+        }
+    });
+
+    var errBox = document.getElementById('amError');
+    if (errBox) {
+        try { errBox.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
+        if (utr.getAttribute('aria-invalid') === 'true') setTimeout(function () { utr.focus({ preventScroll: true }); }, 80);
     }
 })();
 </script>

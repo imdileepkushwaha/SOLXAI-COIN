@@ -2,7 +2,10 @@
 /**
  * Public website header. Set $pageTitle, $pageDescription, $lpBodyClass, $lpExtraCss before including.
  */
-$company = $company ?? setting('company_name', 'Yuvan Crypto Trading');
+$company = $company ?? setting('company_name', 'SOLXAI Coin');
+if (stripos($company, 'yuvan') !== false) {
+    $company = 'SOLXAI Coin';
+}
 $logoUrl = $logoUrl ?? company_logo_url();
 $favUrl = $favUrl ?? company_favicon_url();
 $lpBodyClass = $lpBodyClass ?? 'lp';
@@ -10,6 +13,20 @@ $lpPage = basename($_SERVER['SCRIPT_NAME'] ?? 'index.php');
 $lpHome = $lpPage === 'index.php' ? '' : 'index.php';
 $lpOnContact = $lpPage === 'contact.php';
 $lpOnHome = $lpPage === 'index.php';
+$lpNav = [
+    'coin' => 'Coin',
+    'packages' => 'Packages',
+    'how-it-works' => 'How it works',
+    'roadmap' => 'Roadmap',
+    'faq' => 'FAQs',
+];
+$lpNavIcons = [
+    'coin' => 'fa-coins',
+    'roadmap' => 'fa-route',
+    'packages' => 'fa-microchip',
+    'how-it-works' => 'fa-list-check',
+    'faq' => 'fa-circle-question',
+];
 ?>
 <!DOCTYPE html>
 <html lang="en" class="theme-dark">
@@ -22,7 +39,7 @@ $lpOnHome = $lpPage === 'index.php';
     <script>
     (function () {
         try {
-            var saved = localStorage.getItem('yuvan-public-theme');
+            var saved = localStorage.getItem('solxai-public-theme');
             if (saved === 'light') document.documentElement.classList.remove('theme-dark');
             else document.documentElement.classList.add('theme-dark');
         } catch (e) {}
@@ -30,7 +47,7 @@ $lpOnHome = $lpPage === 'index.php';
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="assets/css/landing.css?v=<?= (int) @filemtime(__DIR__ . '/../assets/css/landing.css') ?>">
     <?php if (!empty($lpExtraCss)): ?>
@@ -38,44 +55,38 @@ $lpOnHome = $lpPage === 'index.php';
     <?php endif; ?>
 </head>
 <body class="<?= e($lpBodyClass) ?>">
-    <div class="public-sticky">
-        <div class="prelaunch-bar" role="status">
-            <b>LIVE MEMBER PORTAL</b>
-            <span>· USDT wallet deposits, trading plans, and admin-reviewed withdrawals</span>
-        </div>
+    <header class="public-sticky">
         <nav class="public-nav" id="lpHeader" aria-label="Primary">
-            <a href="<?= $lpOnHome ? '#home' : 'index.php' ?>" class="public-brand" aria-label="<?= e($company) ?> home">
-                <?php if ($logoUrl): ?>
-                <img src="<?= e($logoUrl) ?>" alt="<?= e($company) ?>">
-                <?php else: ?>
-                <span class="public-brand-fallback"><?= e($company) ?></span>
-                <?php endif; ?>
-            </a>
-            <div class="public-links">
-                <a href="<?= e($lpHome) ?>#study-model" data-nav="study-model">Network</a>
-                <a href="<?= e($lpHome) ?>#how-it-works" data-nav="how-it-works">How it works</a>
-                <a href="<?= e($lpHome) ?>#tiers" data-nav="tiers">Packages</a>
-                <a href="<?= e($lpHome) ?>#workspace-tools" data-nav="workspace-tools">Tools</a>
-                <a href="<?= e($lpHome) ?>#study-faq" data-nav="study-faq">FAQs</a>
-                <a href="contact.php"<?= $lpOnContact ? ' data-active aria-current="page"' : '' ?>>Contact</a>
-            </div>
-            <div class="public-nav-actions">
-                <button type="button" class="theme-public" id="lpThemeToggle" aria-label="Switch to light mode">
-                    <i class="fa-regular fa-sun" aria-hidden="true"></i>
-                </button>
-                <a class="public-login" href="user/login.php">Member Login <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <div class="sx-nav-inner">
+                <a href="<?= $lpOnHome ? '#home' : 'index.php' ?>" class="public-brand" aria-label="<?= e($company) ?> home">
+                    <?php if ($logoUrl): ?>
+                    <span class="sx-brand-mark"><img src="<?= e($logoUrl) ?>" alt=""></span>
+                    <?php endif; ?>
+                    <span class="sx-wordmark"><b>SOLX</b><i>AI</i></span>
+                </a>
+                <div class="public-links">
+                    <?php foreach ($lpNav as $id => $label): ?>
+                    <a href="<?= e($lpHome) ?>#<?= e($id) ?>" data-nav="<?= e($id) ?>"><?= e($label) ?></a>
+                    <?php endforeach; ?>
+                    <a href="contact.php"<?= $lpOnContact ? ' data-active aria-current="page"' : '' ?>>Contact</a>
+                </div>
+                <div class="public-nav-actions">
+                    <button type="button" class="theme-public" id="lpThemeToggle" aria-label="Switch to light mode">
+                        <i class="fa-regular fa-sun" aria-hidden="true"></i>
+                    </button>
+                    <a class="sx-nav-login" href="user/login.php"><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>Log in</a>
+                    <a class="public-login" href="user/register.php">Get started <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </div>
             </div>
             <div class="v19-nav-chips" aria-label="Page sections">
-                <a href="<?= $lpOnHome ? '#home' : 'index.php' ?>" data-nav="home">Home</a>
-                <a href="<?= e($lpHome) ?>#study-model" data-nav="study-model">Network</a>
-                <a href="<?= e($lpHome) ?>#how-it-works" data-nav="how-it-works">Process</a>
-                <a href="<?= e($lpHome) ?>#tiers" data-nav="tiers">Packages</a>
-                <a href="<?= e($lpHome) ?>#workspace-tools" data-nav="workspace-tools">Tools</a>
-                <a href="<?= e($lpHome) ?>#study-faq" data-nav="study-faq">FAQs</a>
-                <a href="contact.php"<?= $lpOnContact ? ' data-active' : '' ?>>Contact</a>
+                <a href="<?= $lpOnHome ? '#home' : 'index.php' ?>" data-nav="home"><i class="fa-solid fa-house" aria-hidden="true"></i>Home</a>
+                <?php foreach ($lpNav as $id => $label): ?>
+                <a href="<?= e($lpHome) ?>#<?= e($id) ?>" data-nav="<?= e($id) ?>"><i class="fa-solid <?= e($lpNavIcons[$id] ?? 'fa-circle') ?>" aria-hidden="true"></i><?= e($label) ?></a>
+                <?php endforeach; ?>
+                <a href="contact.php"<?= $lpOnContact ? ' data-active aria-current="page"' : '' ?>><i class="fa-solid fa-headset" aria-hidden="true"></i>Contact</a>
             </div>
         </nav>
         <div class="lp-scroll-progress" id="lpScrollProgress" aria-hidden="true"><i></i></div>
-    </div>
+    </header>
 
     <div class="public-home">

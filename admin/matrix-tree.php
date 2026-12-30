@@ -92,7 +92,7 @@ $render = static function (array $branch) use (&$render, $width): void {
 }
 .mtx-card strong { display:block; font-size:.9rem; }
 .mtx-card span { display:block; font-size:.75rem; color:#64748b; }
-.mtx-card em { display:block; font-size:.7rem; color:#e11d48; font-style:normal; margin-top:.2rem; }
+.mtx-card em { display:block; font-size:.7rem; color:var(--brand); font-style:normal; margin-top:.2rem; }
 .mtx-row {
     display: grid;
     grid-template-columns: repeat(var(--mtx-cols, 3), minmax(120px, 1fr));
