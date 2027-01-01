@@ -286,9 +286,9 @@ function db_admin_default_credentials(): array
         'online' => [
             'host' => 'localhost',
             'port' => '3306',
-            'name' => 'yuvanpro_db',
-            'user' => 'yuvanpro_db',
-            'pass' => '7&K_Ukst4seqp7Pq',
+            'name' => 'solxaicoin_db',
+            'user' => 'solxaicoin_db',
+            'pass' => '%91q#UhipdMYq7zq',
         ],
         'offline' => [
             'host' => 'localhost',

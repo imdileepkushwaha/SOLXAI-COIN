@@ -7,6 +7,7 @@ function usdt_networks(): array
 {
     return [
         'BEP20' => 'USDT BEP20',
+        'SOLANA' => 'USDT Solana',
     ];
 }
 
@@ -17,6 +18,7 @@ function usdt_known_networks(): array
         'TRC20' => 'USDT TRC20',
         'BEP20' => 'USDT BEP20',
         'ERC20' => 'USDT ERC20',
+        'SOLANA' => 'USDT Solana',
     ];
 }
 
@@ -35,14 +37,28 @@ function usdt_network_from_label(string $label): string
             return $key;
         }
     }
+    if (in_array($label, ['SOL', 'SPL', 'USDT SOL', 'USDT SPL', 'SOLANA'], true)) {
+        return 'SOLANA';
+    }
     return '';
 }
 
-function usdt_extract_address(string $raw): string
+function usdt_extract_address(string $raw, string $network = ''): string
 {
     $raw = trim($raw);
     if ($raw === '') {
         return '';
+    }
+    $network = usdt_network_from_label($network) ?: strtoupper(trim($network));
+    if ($network === 'SOLANA') {
+        $compact = preg_replace('/\s+/', '', $raw) ?? $raw;
+        if (stripos($compact, '0x') === 0) {
+            return $compact;
+        }
+        if (preg_match('/(?<![1-9A-HJ-NP-Za-km-z])[1-9A-HJ-NP-Za-km-z]{32,44}(?![1-9A-HJ-NP-Za-km-z])/', $compact, $m)) {
+            return $m[0];
+        }
+        return $compact;
     }
     if (preg_match('/0x[a-fA-F0-9]{40}/', $raw, $m)) {
         return $m[0];
@@ -56,14 +72,29 @@ function usdt_extract_address(string $raw): string
 function usdt_address_ok(string $network, string $address): bool
 {
     $network = usdt_network_from_label($network) ?: strtoupper(trim($network));
-    $address = usdt_extract_address($address);
+    $address = usdt_extract_address($address, $network);
     if ($network === 'TRC20') {
         return (bool) preg_match('/^T[1-9A-HJ-NP-Za-km-z]{33}$/', $address);
     }
     if ($network === 'BEP20' || $network === 'ERC20') {
         return (bool) preg_match('/^0x[a-fA-F0-9]{40}$/', $address);
     }
+    if ($network === 'SOLANA') {
+        return stripos($address, '0x') !== 0 && (bool) preg_match('/^[1-9A-HJ-NP-Za-km-z]{32,44}$/', $address);
+    }
     return false;
+}
+
+function usdt_address_error(string $network): string
+{
+    $network = usdt_network_from_label($network) ?: strtoupper(trim($network));
+    if ($network === 'SOLANA') {
+        return 'Enter a valid Solana wallet address.';
+    }
+    if ($network === 'TRC20') {
+        return 'Enter a valid TRC20 address starting with T.';
+    }
+    return 'Enter a valid BEP20 address starting with 0x.';
 }
 
 function usdt_tx_hash_ok(string $hash, string $network = ''): bool
@@ -72,6 +103,9 @@ function usdt_tx_hash_ok(string $hash, string $network = ''): bool
     $network = usdt_network_from_label($network) ?: strtoupper(trim($network));
     if ($network === 'TRC20') {
         return (bool) preg_match('/^[A-Fa-f0-9]{64}$/', $hash);
+    }
+    if ($network === 'SOLANA') {
+        return (bool) preg_match('/^[1-9A-HJ-NP-Za-km-z]{80,90}$/', $hash);
     }
     if ($network === 'BEP20' || $network === 'ERC20') {
         return (bool) preg_match('/^(0x)?[A-Fa-f0-9]{64}$/', $hash);

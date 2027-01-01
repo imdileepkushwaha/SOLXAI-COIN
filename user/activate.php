@@ -90,10 +90,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$pending) {
     } else {
         $method = trim((string) ($_POST['payment_method'] ?? 'USDT BEP20'));
         $methodNetwork = usdt_network_from_label($method);
-        if ($methodNetwork !== 'BEP20' || !company_usdt_wallet_active($pdo, 'BEP20')) {
+        if ($methodNetwork === '' || !company_usdt_wallet_active($pdo, $methodNetwork)) {
             $errors[] = 'Select a USDT network that has an active company wallet.';
+        } else {
+            $method = usdt_network_label($methodNetwork);
         }
-        $method = 'USDT BEP20';
         $utr = trim((string) ($_POST['utr_reference'] ?? ''));
         $note = trim((string) ($_POST['note'] ?? ''));
 
@@ -372,7 +373,7 @@ $payHelp = $payLabels ? implode(' or ', $payLabels) : 'an enabled payment method
                     </span>
                 <?php endif; ?>
                 <span class="actx-stats">
-                    <span><small>Daily ROI</small><strong><?= number_format((float) ($pkg['daily_roi'] ?? 0), 2) ?>%</strong></span>
+                    <span><small>Daily ROI</small><strong><?= number_format((float) ($pkg['daily_roi'] ?? 0), 2) ?>%<?php if (solxai_installed()): $pkgUsd = solxai_daily_roi_usd((float) $pkg['amount'], (float) ($pkg['daily_roi'] ?? 0)); ?> · <?= solxai_coin_text(solxai_to_coin($pkgUsd)) ?><?php endif; ?></strong></span>
                     <span>
                         <small>Validity</small>
                         <strong><?= (int) ($pkg['validity_days'] ?? 0) > 0 ? ((int) $pkg['validity_days'] . 'd') : 'Open' ?></strong>

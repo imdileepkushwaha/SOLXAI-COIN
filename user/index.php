@@ -75,6 +75,69 @@ try {
     $depositBal = 0.0;
     $tradingBal = 0.0;
 }
+
+$dashMining = null;
+$mineLive = false;
+$mineStatus = 'Idle';
+$mineStatusKey = 'idle';
+$minePackage = '';
+$mineDailyCoin = 0.0;
+$mineDailyUsd = 0.0;
+$mineMonthCoin = 0.0;
+$mineMonthDays = 0;
+$mineMined = 0.0;
+$mineElapsed = 0;
+$mineTotalDays = 0;
+$mineStart = '';
+$mineEnd = '';
+$mineProgress = 0.0;
+$coinPrice = solxai_installed() ? solxai_price() : 0.5;
+$solxWalletBal = (float) (($dashBals ?? [])[SOLXAI_WALLET] ?? 0);
+if (solxai_installed()) {
+    try {
+        $dashMining = solxai_member_mining($pdo, (int) $user['id']);
+    } catch (Throwable $e) {
+        $dashMining = null;
+    }
+    $todayMine = date('Y-m-d');
+    if ($dashMining) {
+        $minePackage = (string) ($dashMining['package_name'] ?? '');
+        $mineMined = (float) ($dashMining['mined_solx'] ?? 0);
+        $mineDailyUsd = solxai_daily_roi_usd((float) ($dashMining['amount'] ?? 0), (float) ($dashMining['daily_rate'] ?? 0));
+        $mineDailyCoin = solxai_to_coin($mineDailyUsd);
+        $mineStart = (string) ($dashMining['start_date'] ?? '');
+        $mineEnd = (string) ($dashMining['end_date'] ?? '');
+        if ($mineStart !== '' && $mineEnd !== '') {
+            $mineTotalDays = max(1, (int) round((strtotime($mineEnd) - strtotime($mineStart)) / 86400) + 1);
+            $mineElapsed = max(0, min($mineTotalDays, (int) round((strtotime($todayMine) - strtotime($mineStart)) / 86400) + 1));
+            $mineProgress = min(100, round(($mineElapsed / $mineTotalDays) * 100, 1));
+        }
+        $monthFrom = max($mineStart !== '' ? $mineStart : date('Y-m-01'), date('Y-m-01'));
+        $monthTo = min($mineEnd !== '' ? $mineEnd : date('Y-m-t'), date('Y-m-t'));
+        $mineMonthDays = solxai_count_payout_days($monthFrom, $monthTo);
+        $mineMonthCoin = round($mineDailyCoin * $mineMonthDays, 2);
+        $mineRowStatus = (string) ($dashMining['status'] ?? '');
+        $planLive = solxai_enabled() && member_is_active($user) && (float) ($dashMining['daily_rate'] ?? 0) > 0;
+        if ($mineRowStatus === 'active' && $mineStart !== '' && $todayMine < $mineStart) {
+            $mineStatus = 'Starting soon';
+            $mineStatusKey = 'soon';
+        } elseif ($mineRowStatus === 'active' && $planLive && $mineStart !== '' && $mineEnd !== '' && $todayMine >= $mineStart && $todayMine <= $mineEnd) {
+            $mineLive = true;
+            $mineStatus = 'Mining live';
+            $mineStatusKey = 'live';
+        } elseif ($mineRowStatus === 'capped') {
+            $mineStatus = 'Cap reached';
+            $mineStatusKey = 'capped';
+        } elseif ($mineRowStatus !== '') {
+            $mineStatus = ucfirst($mineRowStatus);
+            $mineStatusKey = 'idle';
+        }
+    } elseif ($needsActivation) {
+        $mineStatus = $actPending ? 'Pending approval' : 'Activate to mine';
+        $mineStatusKey = 'wait';
+    }
+}
+
 $newsItems = [];
 try {
     $newsItems = $pdo->query("
@@ -299,6 +362,130 @@ try {
         </div>
     </article>
 </div>
+
+<?php if (solxai_installed()): ?>
+<section class="up-card up-panel-card up-mine-panel<?= $mineLive ? ' is-live' : ' is-idle' ?>" id="upMinePanel" aria-labelledby="mineTitle"
+    data-live="<?= $mineLive ? '1' : '0' ?>"
+    data-daily="<?= e(number_format($mineDailyCoin, 6, '.', '')) ?>"
+    data-mined="<?= e(number_format($mineMined, 2, '.', '')) ?>">
+    <div class="up-panel-head is-gold">
+        <div class="up-panel-head-main">
+            <span class="up-panel-head-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>
+            </span>
+            <div>
+                <span class="up-panel-kicker">Live miner</span>
+                <h2 id="mineTitle">SOLX Coin Mining</h2>
+                <p>Your mining rig keeps running while your package is active.</p>
+            </div>
+        </div>
+        <span class="up-mine-status is-<?= e($mineStatusKey) ?>">
+            <i aria-hidden="true"></i>
+            <?= e($mineStatus) ?>
+        </span>
+    </div>
+
+    <div class="up-mine-body">
+        <div class="up-mine-stage" aria-hidden="true">
+            <div class="up-mine-stars"></div>
+            <div class="up-mine-beam"></div>
+            <span class="up-mine-orbit is-a"></span>
+            <span class="up-mine-orbit is-b"></span>
+            <span class="up-mine-orbit is-c"></span>
+            <div class="up-coin-float">
+                <div class="up-coin-scene">
+                    <div class="up-coin3d">
+                        <?php for ($slice = 0; $slice < 36; $slice++): ?>
+                            <span class="up-coin-slice" style="transform:translateZ(<?= e((string) (($slice - 17.5) * 0.52)) ?>px)"></span>
+                        <?php endfor; ?>
+                        <div class="up-coin-face is-front">
+                            <img src="assets/img/solxai-coin-face.jpg?v=<?= (int) @filemtime(__DIR__ . '/assets/img/solxai-coin-face.jpg') ?>" alt="">
+                            <span class="up-coin-shine"></span>
+                        </div>
+                        <div class="up-coin-face is-back">
+                            <img src="assets/img/solxai-coin-face.jpg?v=<?= (int) @filemtime(__DIR__ . '/assets/img/solxai-coin-face.jpg') ?>" alt="">
+                            <span class="up-coin-shine"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="up-mine-platform"><span></span><span></span><span></span></div>
+            <div class="up-mine-hash">
+                <small>Hash stream</small>
+                <strong id="upMineHash"><?= $mineLive ? '0x0000000000000000' : 'Miner paused' ?></strong>
+            </div>
+        </div>
+
+        <div class="up-mine-stats">
+            <div class="up-mine-livebox">
+                <span>Today’s mining</span>
+                <strong id="upMineToday"><?= $mineLive ? '0.000000 SOLX' : '0.00 SOLX' ?></strong>
+                <small id="upMineRate"><?php
+                    if ($mineLive) {
+                        echo 'Daily ROI ' . currency($mineDailyUsd) . ' = ' . solxai_coin_text($mineDailyCoin) . ' @ $' . e(number_format($coinPrice, 2)) . ' / SOLX';
+                    } elseif ($mineStatusKey === 'soon' && $mineStart !== '') {
+                        echo 'Mining starts on ' . e(date('d M Y', strtotime($mineStart)));
+                    } elseif ($dashMining) {
+                        echo 'Miner is paused for this package';
+                    } else {
+                        echo 'Mining starts after package activation';
+                    }
+                ?></small>
+            </div>
+            <div class="up-mine-grid">
+                <div>
+                    <small>Total mined</small>
+                    <strong><?= solxai_coin_text($mineMined) ?></strong>
+                </div>
+                <div>
+                    <small>SOLX wallet</small>
+                    <strong><?= solxai_coin_text($solxWalletBal) ?></strong>
+                </div>
+                <div>
+                    <small>Daily ROI</small>
+                    <strong><?= $mineDailyCoin > 0 ? (currency($mineDailyUsd) . ' · ' . solxai_coin_text($mineDailyCoin)) : '—' ?></strong>
+                </div>
+                <div>
+                    <small>This month mining</small>
+                    <strong><?= $mineMonthCoin > 0 ? solxai_coin_text($mineMonthCoin) : '—' ?></strong>
+                </div>
+                <div>
+                    <small>SOLX price</small>
+                    <strong>$<?= e(number_format($coinPrice, 2)) ?> · half dollar</strong>
+                </div>
+                <div>
+                    <small>Package</small>
+                    <strong><?= e($minePackage !== '' ? $minePackage : ($needsActivation ? 'Not activated' : '—')) ?></strong>
+                </div>
+            </div>
+            <?php if ($mineTotalDays > 0): ?>
+            <div class="up-mine-progress">
+                <div class="up-mine-progress-top">
+                    <span>Mining period</span>
+                    <strong>Day <?= (int) $mineElapsed ?> of <?= (int) $mineTotalDays ?></strong>
+                </div>
+                <div class="up-mine-bar"><span style="width:<?= e((string) $mineProgress) ?>%"></span></div>
+                <p><?= e(date('d M', strtotime($mineStart))) ?> to <?= e(date('d M Y', strtotime($mineEnd))) ?> · <?= (int) $mineMonthDays ?> payout day<?= $mineMonthDays === 1 ? '' : 's' ?> this month · Income is paid <?= e(solxai_payout_days_label()) ?> at 1 SOLX = $<?= e(number_format($coinPrice, 2)) ?>.</p>
+            </div>
+            <?php else: ?>
+            <p class="up-mine-note"><?= $needsActivation
+                ? 'Activate a mining package to start this rig and earn daily SOLX.'
+                : 'Mining package details will appear here once your plan is live.' ?></p>
+            <?php endif; ?>
+            <div class="up-mine-actions">
+                <?php if ($needsActivation && $featActivations): ?>
+                    <a href="activate.php" class="up-btn up-btn-primary"><?= $actPending ? 'View request' : 'Activate package' ?></a>
+                <?php elseif ($showShopActivateHint): ?>
+                    <a href="<?= e($shopActivateHref) ?>" class="up-btn up-btn-primary"><?= e($shopActivateBtn) ?></a>
+                <?php else: ?>
+                    <a href="mining.php" class="up-btn up-btn-primary">Mining &amp; Rewards</a>
+                <?php endif; ?>
+                <a href="wallet.php" class="up-btn up-btn-outline">Open wallets</a>
+            </div>
+        </div>
+    </div>
+</section>
+<?php endif; ?>
 
 <section class="up-card up-panel-card up-referral" aria-labelledby="referralTitle">
     <div class="up-panel-head is-coral">
@@ -591,5 +778,8 @@ try {
 <?php
 require_once __DIR__ . '/../includes/website.php';
 website_render_popup_sequence($pdo);
+if (solxai_installed()): ?>
+<script src="assets/js/dash-mining.js?v=<?= (int) @filemtime(__DIR__ . '/assets/js/dash-mining.js') ?>"></script>
+<?php endif;
 require_once __DIR__ . '/includes/footer.php';
 ?>

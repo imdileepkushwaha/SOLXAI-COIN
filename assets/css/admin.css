@@ -8632,6 +8632,7 @@ body.cfm-open { overflow: hidden; }
 .uw-net-trc20 .uw-net-pill { background: #ecfdf5; color: #047857; }
 .uw-net-bep20 .uw-net-pill { background: #fff7ed; color: #c2410c; }
 .uw-net-erc20 .uw-net-pill { background: #eff6ff; color: #1d4ed8; }
+.uw-net-solana .uw-net-pill { background: #f5f3ff; color: #6d28d9; }
 .uw-status.on { background: var(--ok-bg); color: #047857; }
 .uw-status.off { background: #f1f5f9; color: #64748b; }
 .uw-wallet-body h3 {

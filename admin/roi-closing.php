@@ -91,19 +91,21 @@ $flash = get_flash();
                     <th>Plan</th>
                     <th>Plan Amount</th>
                     <th>ROI %</th>
+                    <?php if (solxai_installed()): ?><th>ROI USD</th><?php endif; ?>
                     <th>Payout</th>
                 </tr>
             </thead>
             <tbody>
             <?php if (empty($preview['rows'])): ?>
-                <tr><td colspan="5">No eligible members for this date.</td></tr>
+                <tr><td colspan="<?= solxai_installed() ? '6' : '5' ?>">No eligible members for this date.</td></tr>
             <?php else: foreach ($preview['rows'] as $row): ?>
                 <tr>
                     <td><?= e($row['full_name']) ?><br><small><?= e($row['mid']) ?></small></td>
                     <td><?= e($row['package_name']) ?></td>
                     <td><?= currency((float) $row['package_amount']) ?></td>
                     <td><?= number_format((float) $row['rate_percent'], 2) ?>%</td>
-                    <td><strong><?= income_money((float) $row['amount']) ?></strong></td>
+                    <?php if (solxai_installed()): ?><td><?= currency((float) ($row['usd'] ?? solxai_to_usd((float) $row['amount']))) ?></td><?php endif; ?>
+                    <td><strong><?= income_money((float) $row['amount']) ?></strong><?php if (solxai_installed()): ?><br><small>@ $<?= e(number_format(solxai_price(), 2)) ?> / SOLX</small><?php endif; ?></td>
                 </tr>
             <?php endforeach; endif; ?>
             </tbody>

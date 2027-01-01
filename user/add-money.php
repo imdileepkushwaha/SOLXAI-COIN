@@ -68,9 +68,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'add_m
 
     $form['amount'] = $_POST['amount'] ?? '';
     $form['payment_mode'] = usdt_network_from_label($mode) ?: 'BEP20';
-    if ($form['payment_mode'] !== 'BEP20') {
-        $form['payment_mode'] = 'BEP20';
-    }
     $form['utr_reference'] = $utr;
     $form['note'] = $note;
 }
@@ -186,7 +183,7 @@ $flash = get_flash();
                         <span class="am-coin" aria-hidden="true">₮</span>
                         <span class="am-net-text">
                             <strong><?= e($label) ?></strong>
-                            <small><?= $k === 'BEP20' ? 'BNB Smart Chain' : 'USDT network' ?></small>
+                            <small><?= $k === 'BEP20' ? 'BNB Smart Chain' : ($k === 'SOLANA' ? 'Solana' : 'USDT network') ?></small>
                         </span>
                         <span class="am-tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></span>
                     </label>
@@ -276,7 +273,7 @@ $flash = get_flash();
                     <input type="text" name="utr_reference" id="utr_reference" maxlength="120" required autocomplete="off" spellcheck="false" value="<?= e($form['utr_reference']) ?>" placeholder="0x…"<?= $utrErr ? ' aria-invalid="true"' : '' ?>>
                     <button type="button" class="am-paste" data-am-paste hidden>Paste</button>
                 </div>
-                <small class="am-hint">64-character hash from your wallet. It can start with 0x.</small>
+                <small class="am-hint" data-am-hash-hint>64-character hash from your wallet. It can start with 0x.</small>
             </div>
 
             <div class="am-field">
@@ -364,6 +361,7 @@ $flash = get_flash();
     var utr = document.getElementById('utr_reference');
     var proof = document.getElementById('payment_proof');
     var netLabel = root.querySelector('[data-am-net-label]');
+    var hashHint = root.querySelector('[data-am-hash-hint]');
 
     function syncMode() {
         var checked = root.querySelector('[data-am-mode]:checked');
@@ -375,6 +373,10 @@ $flash = get_flash();
             card.hidden = card.getAttribute('data-am-wallet') !== mode;
         });
         if (checked && netLabel) netLabel.textContent = checked.closest('.am-net').querySelector('strong').textContent;
+        if (utr) utr.placeholder = mode === 'SOLANA' ? 'Solana signature' : '0x…';
+        if (hashHint) hashHint.textContent = mode === 'SOLANA'
+            ? 'Solana transaction signature from your wallet.'
+            : '64-character hash from your wallet. It can start with 0x.';
     }
     root.querySelectorAll('[data-am-mode]').forEach(function (el) { el.addEventListener('change', syncMode); });
     syncMode();

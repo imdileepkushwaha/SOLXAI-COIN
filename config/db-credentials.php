@@ -11,7 +11,7 @@ return array (
     'port' => '3306',
     'name' => 'solxaicoin_db',
     'user' => 'solxaicoin_db',
-    'pass' => '7&K_Ukst4seqp7Pq',
+    'pass' => '%91q#UhipdMYq7zq',
   ),
   'offline' => 
   array (

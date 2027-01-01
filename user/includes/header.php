@@ -238,6 +238,9 @@ $chevron = '<svg class="up-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="
     <link rel="stylesheet" href="assets/css/user.css?v=<?= (int) @filemtime(__DIR__ . '/../assets/css/user.css') ?>">
     <link rel="stylesheet" href="assets/css/theme-dark.css?v=<?= (int) @filemtime(__DIR__ . '/../assets/css/theme-dark.css') ?>">
     <link rel="stylesheet" href="assets/css/user-solxai.css?v=<?= (int) @filemtime(__DIR__ . '/../assets/css/user-solxai.css') ?>">
+    <?php if ($currentPage === 'index' && function_exists('solxai_installed') && solxai_installed()): ?>
+    <link rel="stylesheet" href="assets/css/dash-mining.css?v=<?= (int) @filemtime(__DIR__ . '/../assets/css/dash-mining.css') ?>">
+    <?php endif; ?>
     <link rel="stylesheet" href="../assets/css/process-loader.css?v=<?= (int) @filemtime(__DIR__ . '/../../assets/css/process-loader.css') ?>">
 </head>
 <body class="up-body<?= !empty($bodyClass) ? ' ' . e($bodyClass) : '' ?>">

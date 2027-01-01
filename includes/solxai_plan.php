@@ -92,6 +92,29 @@ function solxai_payout_days_label(): string
     return implode(', ', array_map(static fn ($d) => $names[$d], $days)) ?: 'None';
 }
 
+function solxai_daily_roi_usd(float $amount, float $rate): float
+{
+    return round($amount * $rate / 100, 2);
+}
+
+/** Count payout weekdays from $from to $to, inclusive. */
+function solxai_count_payout_days(string $from, string $to): int
+{
+    if ($from === '' || $to === '' || $from > $to) {
+        return 0;
+    }
+    $n = 0;
+    $t = strtotime($from);
+    $end = strtotime($to);
+    while ($t !== false && $end !== false && $t <= $end) {
+        if (solxai_is_payout_day(date('Y-m-d', $t))) {
+            $n++;
+        }
+        $t = strtotime('+1 day', $t);
+    }
+    return $n;
+}
+
 function solxai_level_count(): int
 {
     return max(1, min(20, (int) setting('level_income_levels', '15')));

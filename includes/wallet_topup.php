@@ -174,7 +174,7 @@ function wallet_topup_submit_request(
         return ['ok' => false, 'error' => 'Enter the USDT transaction hash.', 'id' => null];
     }
     if (!usdt_tx_hash_ok($utr, $network)) {
-        return ['ok' => false, 'error' => 'Enter a valid BEP20 transaction hash.', 'id' => null];
+        return ['ok' => false, 'error' => $network === 'SOLANA' ? 'Enter a valid Solana transaction signature.' : 'Enter a valid BEP20 transaction hash.', 'id' => null];
     }
     if ($proofPath === null || $proofPath === '') {
         return ['ok' => false, 'error' => 'Upload the USDT transfer screenshot.', 'id' => null];

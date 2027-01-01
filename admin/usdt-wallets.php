@@ -50,17 +50,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id = (int) ($_POST['id'] ?? 0);
     $label = trim((string) ($_POST['label'] ?? ''));
     $network = strtoupper(trim((string) ($_POST['network'] ?? '')));
-    $address = usdt_extract_address((string) ($_POST['address'] ?? ''));
+    $address = usdt_extract_address((string) ($_POST['address'] ?? ''), $network);
     $status = ($_POST['status'] ?? 'active') === 'inactive' ? 'inactive' : 'active';
 
     if ($label === '') {
         $label = usdt_network_label($network);
     }
     if (!isset(usdt_networks()[$network])) {
-        $errors[] = 'Select a USDT network.';
+        $errors[] = 'Select a network.';
     }
     if (!usdt_address_ok($network, $address)) {
-        $errors[] = 'Enter a valid BEP20 address starting with 0x.';
+        $errors[] = usdt_address_error($network);
     }
 
     $qrPath = null;
@@ -132,7 +132,7 @@ require_once __DIR__ . '/../includes/header.php';
             <div>
                 <p class="rpt-kicker">Company deposit</p>
                 <h1>USDT Wallets</h1>
-                <p class="rpt-sub">Members scan these wallets, send USDT, then submit the transaction hash.</p>
+                <p class="rpt-sub">Members scan these wallets, send USDT on BEP20 or Solana, then submit the transaction hash.</p>
             </div>
         </div>
         <div class="rpt-hero-actions">
@@ -232,7 +232,7 @@ require_once __DIR__ . '/../includes/header.php';
                     </div>
                     <div class="form-group uw-span">
                         <label for="uw_address">Wallet address *</label>
-                        <input id="uw_address" type="text" name="address" required maxlength="120" value="<?= e((string) ($edit['address'] ?? '')) ?>" placeholder="0x...">
+                        <input id="uw_address" type="text" name="address" required maxlength="120" value="<?= e((string) ($edit['address'] ?? '')) ?>" placeholder="0x..." autocomplete="off" spellcheck="false">
                     </div>
                     <div class="form-group">
                         <label for="uw_status">Status</label>
@@ -328,6 +328,17 @@ require_once __DIR__ . '/../includes/header.php';
 
 <script>
 (function () {
+    var networkSelect = document.getElementById('uw_network');
+    var addressInput = document.getElementById('uw_address');
+    function syncAddressHint() {
+        if (!networkSelect || !addressInput) return;
+        addressInput.placeholder = networkSelect.value === 'SOLANA' ? 'Solana address' : '0x...';
+    }
+    if (networkSelect) {
+        networkSelect.addEventListener('change', syncAddressHint);
+        syncAddressHint();
+    }
+
     document.querySelectorAll('.uw-net-toggle input').forEach(function (input) {
         var row = input.closest('.uw-net-toggle');
         var state = row ? row.querySelector('em') : null;

@@ -1,0 +1,418 @@
+/* Dashboard SOLX mining rig */
+
+.up-mine-panel { margin-bottom: 1.05rem; }
+
+.up-mine-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.38rem 0.72rem;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+.up-mine-status i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #94a3b8;
+    box-shadow: 0 0 0 4px rgba(148, 163, 184, 0.2);
+}
+.up-mine-status.is-live i {
+    background: #4ade80;
+    box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.22);
+    animation: upMinePulse 1.4s ease-out infinite;
+}
+.up-mine-status.is-soon i,
+.up-mine-status.is-wait i { background: #f2bf3c; box-shadow: 0 0 0 4px rgba(242, 191, 60, 0.22); }
+.up-mine-status.is-capped i { background: #60a5fa; }
+
+.up-mine-body {
+    display: grid;
+    grid-template-columns: minmax(240px, 0.95fr) 1.15fr;
+    align-items: stretch;
+    gap: 1.15rem;
+    padding: 1.15rem 1.2rem 1.25rem;
+}
+
+.up-mine-stage {
+    position: relative;
+    height: auto;
+    min-height: 100%;
+    overflow: hidden;
+    border-radius: 18px;
+    border: 1px solid rgba(242, 191, 60, 0.28);
+    background:
+        radial-gradient(circle at 50% 38%, rgba(47, 155, 255, 0.18), transparent 42%),
+        radial-gradient(circle at 50% 78%, rgba(242, 191, 60, 0.16), transparent 38%),
+        #020617;
+}
+
+.up-mine-stars,
+.up-mine-beam {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+.up-mine-stars {
+    background-image:
+        radial-gradient(1.5px 1.5px at 12% 18%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 82% 22%, #9ad8ff, transparent),
+        radial-gradient(1px 1px at 28% 72%, #ffe08a, transparent),
+        radial-gradient(1.5px 1.5px at 70% 64%, #fff, transparent),
+        radial-gradient(1px 1px at 48% 14%, #7dd3fc, transparent),
+        radial-gradient(1px 1px at 90% 48%, #fff, transparent),
+        radial-gradient(1px 1px at 8% 52%, #fde68a, transparent);
+    opacity: 0.85;
+}
+.up-mine-beam {
+    width: 3px;
+    left: 18%;
+    right: auto;
+    background: linear-gradient(180deg, transparent, rgba(56, 189, 248, 0.95), transparent);
+    box-shadow: 0 0 18px 6px rgba(56, 189, 248, 0.45);
+    animation: upMineBeam 2.8s ease-in-out infinite;
+}
+
+.up-mine-orbit {
+    position: absolute;
+    left: 50%;
+    top: 43%;
+    border-radius: 50%;
+    pointer-events: none;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+}
+.up-mine-orbit.is-a {
+    width: 278px;
+    height: 86px;
+    margin: -43px 0 0 -139px;
+    border: 2px solid rgba(56, 189, 248, 0.85);
+    transform: rotate(-18deg);
+    animation: upOrbitA 5.5s linear infinite;
+}
+.up-mine-orbit.is-b {
+    width: 256px;
+    height: 78px;
+    margin: -39px 0 0 -128px;
+    border: 2px solid rgba(242, 191, 60, 0.9);
+    transform: rotate(16deg);
+    animation: upOrbitB 7s linear infinite;
+}
+.up-mine-orbit.is-c {
+    width: 300px;
+    height: 94px;
+    margin: -47px 0 0 -150px;
+    border: 1px solid rgba(125, 211, 252, 0.45);
+    transform: rotate(8deg);
+    animation: upOrbitC 9s linear infinite;
+}
+
+.up-coin-float {
+    position: absolute;
+    left: 50%;
+    top: 42%;
+    width: 198px;
+    height: 198px;
+    transform: translate(-50%, -50%);
+    animation: upCoinFloat 3.4s ease-in-out infinite;
+}
+.up-coin-scene {
+    width: 100%;
+    height: 100%;
+    perspective: 920px;
+}
+.up-coin3d {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    animation: upCoinSpin 5.8s linear infinite;
+}
+.up-coin-slice {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background:
+        repeating-conic-gradient(
+            from 0deg,
+            #6a4507 0deg 3.4deg,
+            #f6d36a 3.4deg 4.8deg,
+            #c9921a 4.8deg 7.4deg,
+            #ffe7a0 7.4deg 8.6deg
+        );
+}
+.up-coin-face {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 50%;
+    background: #000;
+    backface-visibility: hidden;
+    box-shadow: 0 0 28px rgba(56, 189, 248, 0.28);
+}
+.up-coin-face::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    box-shadow:
+        inset 0 0 0 3px #f3cf63,
+        inset 0 0 0 7px #b8860b,
+        inset 0 0 0 9px #6a4507;
+    pointer-events: none;
+}
+.up-coin-face.is-front { transform: translateZ(10px); }
+.up-coin-face.is-back { transform: rotateY(180deg) translateZ(10px); }
+.up-coin-face img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center center;
+    padding: 11px;
+    box-sizing: border-box;
+}
+.up-coin-shine {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, 0.38) 48%, transparent 62%);
+    mix-blend-mode: screen;
+    animation: upCoinShine 3.6s ease-in-out infinite;
+}
+
+.up-mine-platform {
+    position: absolute;
+    left: 50%;
+    bottom: 52px;
+    width: 210px;
+    height: 46px;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+.up-mine-platform span {
+    position: absolute;
+    left: 50%;
+    border-radius: 50%;
+    transform: translateX(-50%);
+    border: 2px solid rgba(56, 189, 248, 0.7);
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.45), inset 0 0 12px rgba(242, 191, 60, 0.25);
+}
+.up-mine-platform span:nth-child(1) { width: 210px; height: 42px; bottom: 0; }
+.up-mine-platform span:nth-child(2) {
+    width: 156px;
+    height: 30px;
+    bottom: 6px;
+    border-color: rgba(242, 191, 60, 0.85);
+}
+.up-mine-platform span:nth-child(3) {
+    width: 92px;
+    height: 16px;
+    bottom: 12px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.55), rgba(56, 189, 248, 0.15) 60%, transparent 72%);
+    border: 0;
+}
+
+.up-mine-hash {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding: 0.4rem 0.65rem;
+    border-radius: 10px;
+    background: rgba(11, 17, 32, 0.72);
+    border: 1px solid rgba(242, 191, 60, 0.2);
+    color: #dbe4f0;
+}
+.up-mine-hash small {
+    font-size: 0.64rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #f6cd62;
+}
+.up-mine-hash strong {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #9ae6b4;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.up-mine-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    min-width: 0;
+    min-height: 100%;
+}
+
+.up-mine-livebox {
+    padding: 0.95rem 1rem;
+    border-radius: 16px;
+    border: 1px solid var(--up-border);
+    background:
+        radial-gradient(ellipse 70% 120% at 100% 0%, rgba(242, 191, 60, 0.16), transparent 55%),
+        var(--sx-soft, #f8fafc);
+}
+.up-mine-livebox span {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--up-muted);
+}
+.up-mine-livebox strong {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 1.45rem;
+    letter-spacing: -0.03em;
+    color: var(--sx-gold-fg, #a8740a);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+.up-mine-livebox small {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--up-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.up-mine-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.7rem;
+}
+.up-mine-grid > div {
+    padding: 0.7rem 0.8rem;
+    border-radius: 14px;
+    border: 1px solid var(--up-border);
+    background: var(--up-surface, #fff);
+}
+.up-mine-grid small {
+    display: block;
+    color: var(--up-muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+.up-mine-grid strong {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 0.86rem;
+    line-height: 1.3;
+    color: var(--up-ink);
+}
+
+.up-mine-progress-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.6rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--up-muted);
+}
+.up-mine-progress-top strong { color: var(--up-ink); }
+.up-mine-bar {
+    height: 8px;
+    margin: 0.45rem 0;
+    border-radius: 99px;
+    background: rgba(148, 163, 184, 0.25);
+    overflow: hidden;
+}
+.up-mine-bar span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(135deg, #ffe08a 0%, #f2bf3c 45%, #c98a12 100%);
+}
+.up-mine-progress p,
+.up-mine-note {
+    margin: 0;
+    color: var(--up-muted);
+    font-size: 0.8rem;
+    line-height: 1.45;
+}
+
+.up-mine-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: auto;
+}
+
+.up-mine-panel.is-idle .up-coin3d,
+.up-mine-panel.is-idle .up-coin-float,
+.up-mine-panel.is-idle .up-mine-orbit,
+.up-mine-panel.is-idle .up-mine-beam,
+.up-mine-panel.is-idle .up-coin-shine { animation-play-state: paused; }
+.up-mine-panel.is-idle .up-mine-stage { filter: saturate(0.72); }
+.up-mine-panel.is-idle .up-mine-hash strong { color: #94a3b8; }
+
+@keyframes upMinePulse {
+    0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.45); }
+    100% { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
+}
+@keyframes upCoinSpin {
+    from { transform: rotateY(0deg) rotateX(10deg); }
+    to { transform: rotateY(360deg) rotateX(10deg); }
+}
+@keyframes upCoinFloat {
+    0%, 100% { transform: translate(-50%, -50%); }
+    50% { transform: translate(-50%, calc(-50% - 8px)); }
+}
+@keyframes upCoinShine {
+    0%, 100% { transform: translateX(-30%); opacity: 0.15; }
+    50% { transform: translateX(30%); opacity: 0.7; }
+}
+@keyframes upOrbitA {
+    from { transform: rotate(-18deg) rotateZ(0deg); }
+    to { transform: rotate(-18deg) rotateZ(360deg); }
+}
+@keyframes upOrbitB {
+    from { transform: rotate(16deg) rotateZ(360deg); }
+    to { transform: rotate(16deg) rotateZ(0deg); }
+}
+@keyframes upOrbitC {
+    from { transform: rotate(8deg); }
+    to { transform: rotate(368deg); }
+}
+@keyframes upMineBeam {
+    0%, 100% { opacity: 0.35; }
+    50% { opacity: 1; }
+}
+
+html[data-theme="dark"] .up-mine-livebox,
+html[data-theme="dark"] .up-mine-grid > div {
+    background: #0f172a;
+    border-color: #243044;
+}
+
+@media (max-width: 860px) {
+    .up-mine-body { grid-template-columns: 1fr; }
+    .up-mine-stage { min-height: 320px; }
+    .up-panel-head { flex-wrap: wrap; }
+    .up-coin-float { width: 168px; height: 168px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .up-mine-status.is-live i,
+    .up-coin3d,
+    .up-coin-float,
+    .up-mine-orbit,
+    .up-mine-beam,
+    .up-coin-shine { animation: none !important; }
+}

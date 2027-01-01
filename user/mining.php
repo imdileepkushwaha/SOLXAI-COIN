@@ -67,7 +67,7 @@ $bar = static fn (float $v, float $max): string => '<div class="sxm-bar"><span s
     <div>
         <span class="up-page-kicker">SOLXAI</span>
         <h1>Mining &amp; Rewards</h1>
-        <p>1 SOLX = $<?= e(number_format(solxai_price(), 2)) ?> · Mining income is paid <?= e(solxai_payout_days_label()) ?>.</p>
+        <p>1 SOLX = $<?= e(number_format(solxai_price(), 2)) ?> (half dollar). Daily ROI is converted to SOLX at this price. Mining income is paid <?= e(solxai_payout_days_label()) ?>.</p>
     </div>
     <a href="income-summary.php" class="up-btn up-btn-outline">My Income</a>
 </div>
@@ -116,7 +116,7 @@ $bar = static fn (float $v, float $max): string => '<div class="sxm-bar"><span s
                     <div><small>Package</small><strong><?= e($mining['package_name']) ?></strong></div>
                     <div><small>Amount</small><strong><?= currency((float) $mining['amount']) ?></strong></div>
                     <div><small>Daily rate</small><strong><?= e(solxai_num((float) $mining['daily_rate'])) ?>%</strong></div>
-                    <div><small>Daily reward</small><strong><?= solxai_coin_text(solxai_to_coin((float) $mining['amount'] * (float) $mining['daily_rate'] / 100)) ?></strong></div>
+                    <div><small>Daily ROI</small><strong><?= currency(solxai_daily_roi_usd((float) $mining['amount'], (float) $mining['daily_rate'])) ?> = <?= solxai_coin_text(solxai_to_coin(solxai_daily_roi_usd((float) $mining['amount'], (float) $mining['daily_rate']))) ?></strong></div>
                     <div><small>Mined</small><strong><?= solxai_coin_text((float) $mining['mined_solx']) ?></strong></div>
                     <div><small>Status</small><strong><?= e($status) ?></strong></div>
                 </div>
